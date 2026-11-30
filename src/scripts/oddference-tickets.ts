@@ -27,7 +27,7 @@ const STATUS_LABEL: Record<CatalogTicketType['status'], string> = {
   active: 'On sale now',
   upcoming: 'Not on sale yet',
   sold_out: 'Sold out',
-  sale_ended: 'Sale closed',
+  sale_ended: 'Sold out',
   hidden: '',
 };
 

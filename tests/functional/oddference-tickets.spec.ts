@@ -113,7 +113,7 @@ test('the sale-phase boundary moves the conversion emphasis with it', async ({ p
   await tickets(page);
 
   await expect(page.locator('[data-ticket-slug="blind-bird"] .pricing-status')).toHaveText(
-    'Sale closed',
+    'Sold out',
   );
   await expect(page.locator('[data-ticket-slug="blind-bird"] .pricing-badge')).toBeHidden();
 
