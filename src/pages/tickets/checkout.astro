@@ -98,9 +98,49 @@ import Pill from '../../components/primitives/Pill.astro';
                 />
               </div>
               <div class="field">
-                <label for="tixc-vat">VAT ID</label>
+                <label for="tixc-vat">Business ID / VAT number</label>
                 <input id="tixc-vat" name="vatId" type="text" />
               </div>
+              <div class="field">
+                <label for="tixc-address">Street address</label>
+                <input
+                  id="tixc-address"
+                  name="billingAddress"
+                  type="text"
+                  autocomplete="billing address-line1"
+                />
+              </div>
+              <div class="field">
+                <label for="tixc-postal-code">Postal code</label>
+                <input
+                  id="tixc-postal-code"
+                  name="billingPostalCode"
+                  type="text"
+                  autocomplete="billing postal-code"
+                />
+              </div>
+              <div class="field">
+                <label for="tixc-city">City</label>
+                <input
+                  id="tixc-city"
+                  name="billingCity"
+                  type="text"
+                  autocomplete="billing address-level2"
+                />
+              </div>
+              <div class="field">
+                <label for="tixc-country">Country</label>
+                <input
+                  id="tixc-country"
+                  name="billingCountry"
+                  type="text"
+                  value="Finland"
+                  autocomplete="billing country-name"
+                />
+              </div>
+              <p class="tixc-company-note">
+                These go on the receipt that comes with your confirmation email.
+              </p>
             </div>
             <p class="tixc-status" id="tixcStatus" role="status" aria-live="polite"></p>
             <p class="tixc-not-connected" id="tixcNotConnected" hidden>
@@ -317,6 +357,11 @@ import Pill from '../../components/primitives/Pill.astro';
      the company fields showed with the box unticked until 2026-10-08. */
   .tixc-company-fields[hidden] {
     display: none;
+  }
+  .tixc-company-note {
+    margin: 0;
+    font: var(--text-small);
+    color: var(--color-paper-60);
   }
   .tixc-status {
     margin: 0;

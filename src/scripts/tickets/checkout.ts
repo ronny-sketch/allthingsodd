@@ -160,8 +160,13 @@ if (
     return div.innerHTML;
   }
 
+  // Required only while shown: a required field inside the hidden block
+  // would make reportValidity() point at something the buyer can't see.
   companyToggle.addEventListener('change', () => {
     companyFields.hidden = !companyToggle.checked;
+    companyFields.querySelectorAll('input').forEach((input) => {
+      input.required = companyToggle.checked;
+    });
   });
 
   invoiceToggle.addEventListener('click', () => {
@@ -238,12 +243,16 @@ if (
       lastName,
       name: `${firstName} ${lastName}`,
       phone,
-      companyName: companyToggle.checked
-        ? String(formData.get('companyName') ?? '').trim() || undefined
-        : undefined,
-      vatId: companyToggle.checked
-        ? String(formData.get('vatId') ?? '').trim() || undefined
-        : undefined,
+      // Company details only when buying as a company; they go on the
+      // receipt in the confirmation email.
+      ...(companyToggle.checked && {
+        companyName: field('companyName'),
+        vatId: field('vatId'),
+        billingAddress: field('billingAddress'),
+        billingPostalCode: field('billingPostalCode'),
+        billingCity: field('billingCity'),
+        billingCountry: field('billingCountry'),
+      }),
     };
 
     const result = await createCheckout(

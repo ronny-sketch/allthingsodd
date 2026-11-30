@@ -56,6 +56,9 @@ export interface CheckoutBuyer {
   phone: string;
   companyName?: string;
   vatId?: string;
+  billingAddress?: string;
+  billingPostalCode?: string;
+  billingCity?: string;
   billingCountry?: string;
 }
 

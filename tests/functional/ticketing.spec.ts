@@ -225,6 +225,24 @@ test.describe('/tickets/checkout', () => {
     await expect(page.locator('#tixcCompanyFields')).toBeHidden();
     await page.locator('#tixc-company-toggle').check();
     await expect(page.locator('#tixcCompanyFields')).toBeVisible();
+    // Company details for the receipt: required once shown, optional again
+    // when the box is unticked.
+    const companyIds = [
+      'tixc-company',
+      'tixc-vat',
+      'tixc-address',
+      'tixc-postal-code',
+      'tixc-city',
+      'tixc-country',
+    ];
+    for (const id of companyIds) {
+      await expect(page.locator(`#${id}`)).toHaveAttribute('required', '');
+    }
+    await page.locator('#tixc-company-toggle').uncheck();
+    await expect(page.locator('#tixcCompanyFields')).toBeHidden();
+    for (const id of companyIds) {
+      await expect(page.locator(`#${id}`)).not.toHaveAttribute('required', '');
+    }
 
     expect(errors, `console/page errors: ${errors.join('; ')}`).toEqual([]);
   });
