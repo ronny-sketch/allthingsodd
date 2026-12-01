@@ -481,6 +481,14 @@ const saleCouldOpen = STRIPE_PUBLISHABLE_KEY?.startsWith('pk_live_') ?? false;
     font: var(--text-small);
     color: var(--color-paper-40);
   }
+  /* Under the checkout button: the payment choice comes on the next step. */
+  .tix-summary :global(.tix-summary-pay-note),
+  .tix-sheet :global(.tix-summary-pay-note) {
+    margin: var(--space-3) 0 0;
+    font: var(--text-small);
+    color: var(--color-paper-60);
+    text-align: center;
+  }
   .tix-summary :global(.tix-checkout-btn) {
     display: block;
     width: 100%;

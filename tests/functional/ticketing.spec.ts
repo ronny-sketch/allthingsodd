@@ -229,50 +229,85 @@ test.describe('/tickets/checkout', () => {
     expect(errors, `console/page errors: ${errors.join('; ')}`).toEqual([]);
   });
 
-  test('invoice-request form requires its own fields and builds a real mailto', async ({
+  test('pay-method choice: card by default, invoice posts the cart to /api/contact', async ({
     page,
   }) => {
     const errors = collectConsoleErrors(page);
+    // Turnstile answered with an empty script: api.js "loads" but defines
+    // nothing, so the request goes without a token and no Cloudflare frame
+    // runs. (Aborting it, as tests/base.ts does, logs net::ERR_FAILED, which
+    // this file's console check counts as an error.)
+    await page.route(/challenges\.cloudflare\.com/, (route) =>
+      route.fulfill({ status: 200, contentType: 'text/javascript', body: '' }),
+    );
     await mockCatalog(page);
+    const posted: Array<Record<string, string>> = [];
+    await page.route(`${API_BASE}/api/contact`, async (route) => {
+      posted.push(route.request().postDataJSON());
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({ ok: true, message: "Thanks — we'll get back to you soon." }),
+      });
+    });
     await page.addInitScript(
       (cart) => {
-        localStorage.setItem('odd_tickets_cart_v1', JSON.stringify(cart));
+        if (!sessionStorage.getItem('seeded')) {
+          localStorage.setItem('odd_tickets_cart_v1', JSON.stringify(cart));
+          sessionStorage.setItem('seeded', '1');
+        }
       },
       { tt_blind_bird: 2 },
     );
     await page.goto('/tickets/checkout');
     await page.waitForLoadState('load');
 
-    const form = page.locator('#tixcInvoiceForm');
-    const submit = page.locator('#tixcInvoiceSubmit');
-    await expect(form).toBeHidden();
+    // Both options are up front, card chosen.
+    const card = page.getByRole('radio', { name: /pay by card/i });
+    const invoice = page.getByRole('radio', { name: /request an invoice/i });
+    await expect(card).toBeChecked();
+    await expect(invoice).toBeVisible();
+    await expect(page.locator('#tixcContinueBtn')).toHaveText(/continue to payment/i);
+    await expect(page.locator('#tixcCompanyFields')).toBeHidden();
 
-    await page.locator('#tixcInvoiceToggle').click();
-    await expect(form).toBeVisible();
+    await invoice.check();
+    await expect(page.locator('#tixcContinueBtn')).toHaveText(/send invoice request/i);
+    await expect(page.locator('#tixcCompanyFields')).toBeVisible();
+    await expect(page.locator('#tixcCompanyToggleLabel')).toBeHidden();
+    // Company stays optional: a private person can ask for an invoice too.
+    await expect(page.locator('#tixc-company')).not.toHaveAttribute('required', '');
 
-    // Pre-filled from the real cart (2 x Blind Bird).
-    await expect(page.locator('#tixc-inv-ticket')).toHaveValue('tt_blind_bird');
-    await expect(page.locator('#tixc-inv-qty')).toHaveValue('2');
+    // Empty required fields: the browser stops it, nothing is posted.
+    await page.locator('#tixcContinueBtn').click();
+    expect(posted).toHaveLength(0);
 
-    // Required buyer fields aren't filled yet — the link stays disabled
-    // rather than pointing at an incomplete request.
-    await expect(submit).toHaveAttribute('aria-disabled', 'true');
+    await page.locator('#tixc-first-name').fill('Test');
+    await page.locator('#tixc-last-name').fill('Buyer');
+    await page.locator('#tixc-email').fill('buyer@example.com');
+    await page.locator('#tixc-phone').fill('+358 40 123 4567');
+    await page.locator('#tixc-company').fill('Acme Oy');
+    await page.locator('#tixc-invoice-details').fill('E-invoice 003712345678, ref 42');
+    await page.locator('#tixcContinueBtn').click();
 
-    await page.locator('#tixc-inv-name').fill('Test Buyer');
-    await page.locator('#tixc-inv-email').fill('buyer@example.com');
-    await expect(submit).toHaveAttribute('aria-disabled', 'false');
+    await expect(page.locator('#tixcInvoiceSent')).toBeVisible();
+    await expect(page.locator('#tixcInvoiceSentEmail')).toHaveText('buyer@example.com');
+    await expect(page.locator('#tixcBuyerForm')).toBeHidden();
 
-    const href = await submit.getAttribute('href');
-    // hello@, not a personal address: the commerce path must not publish one
-    // person's inbox, and hello@oddfest.co is the verified shared inbox
-    // (2026-09-21). Changed alongside the same swap in checkout.ts,
-    // storefront.ts, confirmation.ts and checkout.astro.
-    expect(href).toMatch(/^mailto:hello@oddfest\.co\?/);
-    const decoded = decodeURIComponent(href ?? '');
-    expect(decoded).toContain('Blind Bird');
-    expect(decoded).toContain('Name: Test Buyer');
-    expect(decoded).toContain('Email: buyer@example.com');
-    expect(decoded).toContain('subject=ODDference 2027 — invoice request');
+    expect(posted).toHaveLength(1);
+    const body = posted[0];
+    expect(body.name).toBe('Test Buyer');
+    expect(body.email).toBe('buyer@example.com');
+    expect(body.topic).toBe('partnering');
+    expect(body.regarding).toBe('ODDference 2027 — invoice request');
+    expect(body.message).toContain('2 x Blind Bird');
+    expect(body.message).toContain('Company: Acme Oy');
+    expect(body.message).toContain('Phone: +358 40 123 4567');
+    expect(body.message).toContain('E-invoice 003712345678, ref 42');
+    // The Worker turns line breaks into spaces, so the message is one line.
+    expect(body.message).not.toContain('\n');
+
+    // The cart is emptied, so the same seats can't be paid for twice by mistake.
+    expect(await page.evaluate(() => localStorage.getItem('odd_tickets_cart_v1'))).toBe('{}');
 
     expect(errors, `console/page errors: ${errors.join('; ')}`).toEqual([]);
   });
