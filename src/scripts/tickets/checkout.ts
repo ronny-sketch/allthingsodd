@@ -3,12 +3,14 @@
 // "Stripe flow" for the sequence this drives.
 import { fetchCatalog, createCheckout, type CatalogTicketType } from './api';
 import { loadCart, saveCart, revalidateCart, cartTotalQuantity, type Cart } from './cart';
-import { formatMinor, formatRate, previewOrder, vatSuffix, type OrderPreview } from './money';
+import { formatMinor, formatRate, previewOrder, type OrderPreview } from './money';
 import { EVENT_SLUG, STRIPE_PUBLISHABLE_KEY, salesEnabled } from './config';
 import { loadStripe, type EmbeddedCheckout } from './stripe-loader';
 import { captureSubmitSource } from '../utm';
 import { trackEvent } from '../analytics';
 import { turnstileHeaders } from '../turnstile';
+import { API_BASE } from '../api-base';
+import { postJson, failureText } from '../post-json';
 import { itemFor, toMajor } from './ecommerce';
 
 const emptyNotice = document.getElementById('tixcEmptyNotice')!;
@@ -24,11 +26,10 @@ const paymentError = document.getElementById('tixcPaymentError')!;
 const summary = document.getElementById('tixcSummary')!;
 const notConnectedNotice = document.getElementById('tixcNotConnected');
 const closedNotice = document.getElementById('tixcClosed');
-const invoiceToggle = document.getElementById('tixcInvoiceToggle');
-const invoiceForm = document.getElementById('tixcInvoiceForm');
-const invoiceTicketSelect = document.getElementById('tixc-inv-ticket');
-const invoiceQtyInput = document.getElementById('tixc-inv-qty');
-const invoiceSubmit = document.getElementById('tixcInvoiceSubmit');
+const companyToggleLabel = document.getElementById('tixcCompanyToggleLabel');
+const invoiceDetails = document.getElementById('tixcInvoiceDetails');
+const invoiceSent = document.getElementById('tixcInvoiceSent');
+const invoiceSentEmail = document.getElementById('tixcInvoiceSentEmail');
 
 if (
   emptyNotice &&
@@ -42,11 +43,10 @@ if (
   checkoutMount &&
   paymentError &&
   summary &&
-  invoiceToggle instanceof HTMLButtonElement &&
-  invoiceForm instanceof HTMLFormElement &&
-  invoiceTicketSelect instanceof HTMLSelectElement &&
-  invoiceQtyInput instanceof HTMLInputElement &&
-  invoiceSubmit instanceof HTMLAnchorElement
+  companyToggleLabel &&
+  invoiceDetails &&
+  invoiceSent &&
+  invoiceSentEmail
 ) {
   let ticketTypes: CatalogTicketType[] = [];
   let currency = 'EUR';
@@ -108,51 +108,103 @@ if (
     `;
   }
 
-  // No invoicing backend exists yet (email delivery infrastructure is an
-  // open item — see ../../../../odd-growth-os/ops/TICKETING_IMPLEMENTATION_PLAN.md's
-  // launch checklist), so submitting #tixcInvoiceForm builds a plain
-  // mailto: to Ronny rather than calling a server — same "honest
-  // placeholder, zero new infra" pattern as #tixcNotConnected above. The
-  // buyer's own mail client sends it. Deliberately independent of the
-  // cart's own ticket type/quantity (though pre-filled from it below) —
-  // Ronny asked for this to require its own explicit ticket-type +
-  // quantity entry, not silently reuse whatever's in the cart.
-  function buildInvoiceMailtoHref(
-    ticketTypeId: string,
-    quantity: number,
-    name: string,
-    email: string,
-    company: string,
-  ): string {
-    const tt = ticketById(ticketTypeId);
-    const line = tt
-      ? `${quantity} x ${tt.name} - ${formatMinor(tt.displayPriceMinor * quantity, tt.currency)}`
-      : `${quantity} x (ticket type unavailable)`;
-    const totals = preview([[ticketTypeId, quantity]]);
-    const total = tt ? formatMinor(totals.totalMinor, tt.currency) : '—';
-    const body = [
-      'Hi Ronny,',
-      '',
-      "I'd like to request an invoice for the following ODDference 2027 tickets:",
-      '',
-      line,
-      ...(tt
-        ? totals.vat.map(
-            (v) => `VAT ${formatRate(v.rateBps)}: ${formatMinor(v.amountMinor, tt.currency)}`,
-          )
-        : []),
-      '',
-      `Total: ${total}${pricesIncludeTax ? ' (VAT included where applicable)' : ''}`,
-      '',
-      `Name: ${name}`,
-      `Email: ${email}`,
-      `Company: ${company || '-'}`,
-      '',
-      'Thanks!',
-    ].join('\n');
-    const subject = 'ODDference 2027 — invoice request';
-    return `mailto:hello@oddfest.co?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  // The invoice request is the cart itself (the summary beside the form
+  // shows exactly what is asked for), sent as the message of a /api/contact
+  // submission; name and email go in their own fields. No invoicing backend
+  // exists, so a person on hello@ writes the invoice from this text. One
+  // line with " | " between parts, because the Worker turns every line
+  // break into a space (validate.ts str(), header-injection guard).
+  // Billing details go last: the Worker cuts the message at 2,000 chars.
+  function invoiceMessage(fields: Record<string, string>): string {
+    const entries = Object.entries(cart).filter(([, qty]) => qty > 0);
+    const totals = preview(entries);
+    return [
+      'Invoice request, ODDference 2027',
+      ...entries.map(([id, qty]) => {
+        const tt = ticketById(id);
+        return tt
+          ? `${qty} x ${tt.name}: ${formatMinor(tt.displayPriceMinor * qty, tt.currency)}`
+          : `${qty} x ${id}`;
+      }),
+      ...totals.vat.map(
+        (v) => `VAT ${formatRate(v.rateBps)}: ${formatMinor(v.amountMinor, currency)}`,
+      ),
+      `Total: ${formatMinor(totals.totalMinor, currency)}${pricesIncludeTax ? ' (VAT included where applicable)' : ''}`,
+      `Phone: ${fields.phone}`,
+      `Company: ${fields.companyName || '-'}`,
+      `VAT or Business ID: ${fields.vatId || '-'}`,
+      `Billing details: ${fields.invoiceDetails || '-'}`,
+    ].join(' | ');
   }
+
+  const payMethod = (): 'card' | 'invoice' =>
+    new FormData(buyerForm).get('payMethod') === 'invoice' ? 'invoice' : 'card';
+
+  // Invoice: the company fields are always shown, so the toggle has nothing
+  // to do. Card: back to the toggle's own state. Company stays optional
+  // either way: a private person can ask for an invoice too.
+  const applyPayMethod = (): void => {
+    const invoice = payMethod() === 'invoice';
+    companyToggleLabel.hidden = invoice;
+    companyFields.hidden = !(invoice || companyToggle.checked);
+    invoiceDetails.hidden = !invoice;
+    continueBtn.textContent = invoice ? 'Send invoice request' : 'Continue to payment';
+    status.textContent = '';
+  };
+
+  buyerForm.addEventListener('change', (e) => {
+    if ((e.target as HTMLInputElement | null)?.name === 'payMethod') applyPayMethod();
+  });
+  // A back/forward navigation can restore "invoice" as the checked radio.
+  applyPayMethod();
+
+  const sendInvoiceRequest = async (): Promise<void> => {
+    const fields = Object.fromEntries(
+      [...new FormData(buyerForm)].map(([k, v]) => [k, String(v).trim()]),
+    );
+    continueBtn.disabled = true;
+    continueBtn.setAttribute('aria-busy', 'true');
+    status.textContent = 'Sending…';
+
+    const result = await postJson(
+      `${API_BASE}/api/contact`,
+      {
+        name: `${fields.firstName} ${fields.lastName}`,
+        email: fields.email,
+        topic: 'partnering',
+        regarding: 'ODDference 2027 — invoice request',
+        message: invoiceMessage(fields),
+        ...captureSubmitSource(),
+      },
+      await turnstileHeaders(buyerForm),
+    );
+
+    continueBtn.disabled = false;
+    continueBtn.removeAttribute('aria-busy');
+    if (result.kind !== 'ok') {
+      status.textContent =
+        result.kind === 'refused'
+          ? result.message
+          : failureText(result.kind, 'email hello@oddfest.co');
+      return;
+    }
+
+    const totals = preview(Object.entries(cart));
+    trackEvent('generate_lead', {
+      currency,
+      value: toMajor(totals.totalMinor),
+      lead_source: 'ticket_invoice',
+    });
+    // The order now lives in hello@'s inbox; an emptied cart keeps the
+    // visitor from paying for the same seats by card later by mistake.
+    saveCart({});
+    invoiceSentEmail.textContent = fields.email;
+    buyerForm.hidden = true;
+    invoiceSent.hidden = false;
+    invoiceSent.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    // The button that had focus is gone with the form; hand focus to the answer.
+    invoiceSent.focus({ preventScroll: true });
+  };
 
   function escapeHtml(value: string): string {
     const div = document.createElement('div');
@@ -160,48 +212,7 @@ if (
     return div.innerHTML;
   }
 
-  companyToggle.addEventListener('change', () => {
-    companyFields.hidden = !companyToggle.checked;
-  });
-
-  invoiceToggle.addEventListener('click', () => {
-    const nextHidden = !invoiceForm.hidden;
-    invoiceForm.hidden = nextHidden;
-    invoiceToggle.setAttribute('aria-expanded', String(!nextHidden));
-    if (!nextHidden) {
-      refreshInvoiceHref();
-      invoiceForm.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  });
-
-  // The CTA is a real <a href="mailto:...">, kept live-updated on every
-  // relevant input change, rather than a JS-driven window.location
-  // assignment on submit — a genuine link the browser (and right-click
-  // "copy email address") handles natively, matching this site's existing
-  // Pill anchor-button pattern elsewhere. Disabled (via aria-disabled +
-  // an intercepted click) until the required fields actually validate.
-  const refreshInvoiceHref = (): void => {
-    const ticketTypeId = invoiceTicketSelect.value;
-    const quantity = Math.max(1, Math.trunc(Number(invoiceQtyInput.value) || 1));
-    const name =
-      (document.getElementById('tixc-inv-name') as HTMLInputElement | null)?.value.trim() ?? '';
-    const email =
-      (document.getElementById('tixc-inv-email') as HTMLInputElement | null)?.value.trim() ?? '';
-    const company =
-      (document.getElementById('tixc-inv-company') as HTMLInputElement | null)?.value.trim() ?? '';
-    invoiceSubmit.href = buildInvoiceMailtoHref(ticketTypeId, quantity, name, email, company);
-    const isValid = invoiceForm.checkValidity();
-    invoiceSubmit.setAttribute('aria-disabled', String(!isValid));
-  };
-
-  invoiceForm.addEventListener('input', refreshInvoiceHref);
-  invoiceForm.addEventListener('change', refreshInvoiceHref);
-
-  invoiceSubmit.addEventListener('click', (e) => {
-    if (invoiceForm.checkValidity()) return; // real mailto href, let the browser handle it
-    e.preventDefault();
-    invoiceForm.reportValidity();
-  });
+  companyToggle.addEventListener('change', applyPayMethod);
 
   buyerForm.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -210,6 +221,7 @@ if (
     // The form is novalidate, so the browser checks nothing on submit by
     // itself; this shows its messages on the first empty or malformed field.
     if (!buyerForm.reportValidity()) return;
+    if (payMethod() === 'invoice') return sendInvoiceRequest();
     const formData = new FormData(buyerForm);
     const field = (key: string) => String(formData.get(key) ?? '').trim();
     const email = field('email');
@@ -318,19 +330,6 @@ if (
     ticketTypes = catalog.ticketTypes;
     currency = catalog.event.currency;
     pricesIncludeTax = catalog.event.pricesIncludeTax !== false;
-
-    invoiceTicketSelect.innerHTML = ticketTypes
-      .map((tt) => {
-        const price = `${formatMinor(tt.displayPriceMinor, tt.currency)} ${vatSuffix(tt, pricesIncludeTax)}`;
-        return `<option value="${tt.id}">${escapeHtml(tt.name)} — ${price.trim()}</option>`;
-      })
-      .join('');
-    const firstCartEntry = Object.entries(cart).find(([, qty]) => qty > 0);
-    if (firstCartEntry) {
-      const [firstCartId, firstCartQty] = firstCartEntry;
-      invoiceTicketSelect.value = firstCartId;
-      invoiceQtyInput.value = String(firstCartQty);
-    }
 
     const { cart: revalidated, changed, messages } = revalidateCart(cart, ticketTypes);
     cart = revalidated;

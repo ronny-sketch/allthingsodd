@@ -222,6 +222,7 @@ if (
       <button type="button" class="pill pill-solid tix-checkout-btn" id="tixCheckoutBtn" ${hasItems ? '' : 'disabled'}>
         Continue to checkout
       </button>
+      <p class="tix-summary-vat-note">Pay by card or request an invoice on the next step.</p>
     `;
   }
 
