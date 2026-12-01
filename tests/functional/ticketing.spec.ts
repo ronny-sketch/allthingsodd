@@ -233,9 +233,13 @@ test.describe('/tickets/checkout', () => {
     page,
   }) => {
     const errors = collectConsoleErrors(page);
-    // Turnstile refused, as tests/base.ts does for the other forms: the
-    // request goes without a token instead of loading Cloudflare's frame.
-    await page.route(/challenges\.cloudflare\.com/, (route) => route.abort());
+    // Turnstile answered with an empty script: api.js "loads" but defines
+    // nothing, so the request goes without a token and no Cloudflare frame
+    // runs. (Aborting it, as tests/base.ts does, logs net::ERR_FAILED, which
+    // this file's console check counts as an error.)
+    await page.route(/challenges\.cloudflare\.com/, (route) =>
+      route.fulfill({ status: 200, contentType: 'text/javascript', body: '' }),
+    );
     await mockCatalog(page);
     const posted: Array<Record<string, string>> = [];
     await page.route(`${API_BASE}/api/contact`, async (route) => {
