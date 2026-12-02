@@ -44,8 +44,9 @@
       {
         "number": "01",
         "title": "Henry De Sio",
-        "body": "Chief operating officer of Barack Obama’s 2008 presidential campaign, then Deputy Assistant to the President in the White House.",
+        "body": "Chief operating officer of Barack Obama’s 2008 presidential campaign, then Deputy Assistant to the President in the White House. Author of Changemaker Playbook and Campaign Inc., and known as the global ambassador for changemakers.",
         "tag": "COO, Obama 2008 campaign",
+        "image": "../../assets/speakers/henry-de-sio.jpg",
         "link": {
           "label": "henrydesio.com",
           "href": "https://www.henrydesio.com/"
@@ -87,11 +88,11 @@
       {
         "number": "05",
         "title": "Ferdinando Buscema",
-        "body": "Magician and magic experience designer, creating experiences of wonder for personal and organisational change.",
+        "body": "Magic experience designer and sleight-of-hand artist who builds experiences of wonder for personal and organisational change. Trained in mechanical engineering and humanistic psychology; co-author of L’arte di stupire, the first manual on designing magical experiences.",
         "tag": "Magic experience designer",
         "link": {
-          "label": "Magical Wisdom",
-          "href": "https://www.magicalwisdom.com/teachers/view/ferdinando-buscema"
+          "label": "ferdinando.biz",
+          "href": "https://www.ferdinando.biz/"
         }
       },
       {
