@@ -65,9 +65,10 @@ test.describe('reveal system (normal motion)', () => {
     // instance on this site (over 2600px against a phone viewport).
     // /oddference's speaker grid was one too until it was cut to ten speakers
     // on 2026-09-17; at about 1,400px it is now only a taller-than-viewport
-    // check.
+    // check. Since 2026-12-02 that grid lives on /oddference/speakers (the
+    // ODDference page shows the same ten as a rolling banner).
     for (const [route, selector] of [
-      ['/oddference', '.person-grid'],
+      ['/oddference/speakers', '.person-grid'],
       ['/oddspace', '.space-showcase'],
     ] as const) {
       await page.goto(route);

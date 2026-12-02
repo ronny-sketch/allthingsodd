@@ -45,6 +45,7 @@
         "number": "01",
         "title": "Henry De Sio",
         "body": "Chief operating officer of Barack Obama’s 2008 presidential campaign, then Deputy Assistant to the President in the White House.",
+        "tag": "COO, Obama 2008 campaign",
         "link": {
           "label": "henrydesio.com",
           "href": "https://www.henrydesio.com/"
@@ -54,6 +55,7 @@
         "number": "02",
         "title": "Tim Leberecht",
         "body": "Co-founder of the House of Beautiful Business, author of The Business Romantic and a TED speaker.",
+        "tag": "House of Beautiful Business",
         "link": {
           "label": "timleberecht.com",
           "href": "https://www.timleberecht.com/"
@@ -63,6 +65,7 @@
         "number": "03",
         "title": "Ada Parris",
         "body": "Artist, futurist and author of Leadership Legacy (Wiley, 2026).",
+        "tag": "Artist & futurist",
         "link": {
           "label": "adahparris.com",
           "href": "https://adahparris.com/"
@@ -72,6 +75,7 @@
         "number": "04",
         "title": "Elsa Saisio",
         "body": "Finnish actor, on screen in Whiskey on the Rocks and Stop Nyqvist, and on stage at the Finnish National Theatre.",
+        "tag": "Actor",
         "link": {
           "label": "Filmmakers Europe",
           "href": "https://www.filmmakers.eu/en/actors/elsa-saisio"
@@ -81,6 +85,7 @@
         "number": "05",
         "title": "Ferdinando Buscema",
         "body": "Magician and magic experience designer, creating experiences of wonder for personal and organisational change.",
+        "tag": "Magic experience designer",
         "link": {
           "label": "Magical Wisdom",
           "href": "https://www.magicalwisdom.com/teachers/view/ferdinando-buscema"
@@ -90,6 +95,7 @@
         "number": "06",
         "title": "Ida Faldbakken",
         "body": "Norwegian digital culturist, curator and essayist working across technology and culture. Founder of Lineage Foresight.",
+        "tag": "Founder, Lineage Foresight",
         "link": {
           "label": "LinkedIn",
           "href": "https://no.linkedin.com/in/idafaldbakken"
