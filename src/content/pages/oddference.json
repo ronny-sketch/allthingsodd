@@ -156,9 +156,10 @@
         "Our lowest ticket price — guaranteed",
         "Programme updates as they’re announced"
       ],
+      "status": "Sold out",
       "ctaLabel": "See ticket details",
       "href": "/tickets",
-      "recommended": true,
+      "locked": true,
       "badgeLabel": "Until 1 Dec 2026 or sold out",
       "noteLink": {
         "label": "Questions before booking? Email hello@oddfest.co",
@@ -172,13 +173,14 @@
       "description": "The next price tier after Blind Bird.",
       "price": "€399",
       "priceNote": "+ VAT 25.5%",
-      "status": "Available after Blind Bird",
+      "status": "On sale now",
       "benefits": [
         "Full ODDference 2027 access"
       ],
       "ctaLabel": "See tickets",
       "href": "/tickets/",
-      "locked": true
+      "recommended": true,
+      "badgeLabel": "Until 1 February"
     },
     {
       "name": "Regular Ticket",
