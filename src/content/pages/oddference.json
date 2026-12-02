@@ -157,7 +157,7 @@
         "Programme updates as they’re announced"
       ],
       "ctaLabel": "See ticket details",
-      "href": "/tickets",
+      "href": "/tickets/",
       "recommended": true,
       "badgeLabel": "Until 1 Dec 2026 or sold out",
       "noteLink": {
