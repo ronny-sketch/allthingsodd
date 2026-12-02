@@ -35,3 +35,20 @@ test('/membership/ redirects without noindex', async ({ page, request }) => {
   await page.goto('/membership/');
   await expect(page).toHaveURL(/\/oddspace\/membership\/$/);
 });
+
+// Live but hidden pages: shared by link, never offered to search.
+const HIDDEN = ['/oddtheatre/'];
+
+test('hidden pages are noindex and out of the sitemap', async ({ request }) => {
+  const index = await (await request.get('/sitemap-index.xml')).text();
+  const routes: string[] = [];
+  for (const [, child] of index.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+    const xml = await (await request.get(new URL(child).pathname)).text();
+    for (const [, loc] of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) routes.push(new URL(loc).pathname);
+  }
+  for (const route of HIDDEN) {
+    expect(routes).not.toContain(route);
+    const html = await (await request.get(route)).text();
+    expect(html.match(ROBOTS)?.[0] ?? '', route).toMatch(/noindex/i);
+  }
+});

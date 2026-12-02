@@ -1286,6 +1286,77 @@ const pages = defineCollection({
           general: z.object({ label: z.string(), email: z.string() }),
         }),
       }),
+      // /oddtheatre/ — ODDfest 2027's closing night, a hidden draft page
+      // (2026-12-02): `noindex`, out of the nav and out of the sitemap, shared
+      // by link. Copy is the 2.12 brief verbatim; every "⚑" in it is a draft
+      // flag the page renders as a "Draft note" (DraftNote.astro), never
+      // silently dropped. Rails use the ODDfest frame, so it reads as one of
+      // ODDfest's own nights.
+      z.object({
+        _template: z.literal('oddtheatre'),
+        seo,
+        railLeft: z.array(railItem),
+        railRight: z.array(railItem),
+        hero: z.object({
+          eyebrow: z.string(),
+          title: z.string(),
+          lede: z.string(),
+          meta: z.string(),
+          metaFlag: z.string(),
+          image: image(),
+          alt: z.string(),
+          primaryCta: linkCta,
+          secondaryCta: linkCta,
+        }),
+        intro: z.object({ heading: z.string(), body: z.string() }),
+        why: z.object({ heading: z.string(), body: z.string(), flag: z.string() }),
+        breakPhoto: plainPhoto,
+        house: z.object({
+          heading: z.string(),
+          sub: z.string(),
+          stops: z.array(
+            z.object({
+              id: z.enum(['door', 'up', 'between', 'down']),
+              label: z.string(),
+              place: z.string(),
+              name: z.string(),
+              body: z.string(),
+              credit: z.string().optional(),
+              image: image(),
+              alt: z.string(),
+            }),
+          ),
+        }),
+        night: z.object({
+          heading: z.string(),
+          flag: z.string(),
+          items: z.array(z.object({ when: z.string(), title: z.string(), body: z.string() })),
+        }),
+        pairs: z.object({
+          heading: z.string(),
+          body: z.string(),
+          flag: z.string(),
+          items: z.array(z.string()),
+        }),
+        photos: z.object({ caption: z.string(), items: z.array(plainPhoto) }),
+        policy: z.object({ heading: z.string(), body: z.string() }),
+        light: z.object({ heading: z.string(), body: z.string(), flag: z.string() }),
+        finale: z.object({ heading: z.string(), body: z.string() }),
+        tickets: z.object({
+          heading: z.string(),
+          sub: z.string(),
+          note: z.string(),
+          tiers: z.array(
+            z.object({
+              name: z.string(),
+              status: z.string(),
+              price: z.string().optional(),
+              cta: z.string().optional(),
+              badge: z.string().optional(),
+            }),
+          ),
+        }),
+      }),
       subpageBase.extend({
         _template: z.literal('oddagency'),
         intro: z.string(),

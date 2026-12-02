@@ -19,7 +19,7 @@ const { items } = Astro.props;
         <span class="timeline-year">{m.year}</span>
         <div class="timeline-body">
           <h3>{m.title}</h3>
-          <p>{m.body}</p>
+          {m.body && <p>{m.body}</p>}
         </div>
       </div>
     ))
@@ -34,7 +34,7 @@ const { items } = Astro.props;
   }
   .timeline-row {
     display: grid;
-    grid-template-columns: 6rem 1fr;
+    grid-template-columns: var(--timeline-year-col, 6rem) 1fr;
     /* row-gap only shows once the year stacks over the body on phones. */
     gap: var(--space-2) 1.5rem;
     padding: 1.6rem 0;

@@ -1,0 +1,192 @@
+{
+  "_template": "oddtheatre",
+  "seo": {
+    "title": "ODDtheatre · ODDfest 2027 closing night",
+    "description": "The closing night of ODDfest 2027 at Tanssin talo, Helsinki. A club theatre upstairs, Bird's Nest downstairs, and a night of learning to read each other.",
+    "ogImage": "/og/oddtheatre.jpg"
+  },
+  "railLeft": [
+    { "kind": "logo" },
+    { "kind": "word", "text": "ODDtheatre" },
+    { "kind": "meta", "text": "Closing night" }
+  ],
+  "railRight": [
+    { "kind": "meta", "text": "Tanssin talo" },
+    { "kind": "word", "text": "Walk the house" },
+    { "kind": "meta", "text": "Helsinki" }
+  ],
+  "hero": {
+    "eyebrow": "ODDfest 2027 · Closing night",
+    "title": "ODDtheatre",
+    "lede": "One house, two floors, one night spent learning to read the person next to you.",
+    "meta": "Fri 23 April 2027 · Tanssin talo, Kaapelitehdas, Helsinki",
+    "metaFlag": "⚑ Date and hours not final",
+    "image": "../../assets/oddtheatre/oddtheatre-red-hair-performer.jpg",
+    "alt": "A performer with bright red hair lifts one arm towards the stage light, a crowd's dark silhouettes in the foreground",
+    "primaryCta": { "label": "Blind Bird tickets", "href": "#tickets" },
+    "secondaryCta": { "label": "Walk the house", "href": "#house" }
+  },
+  "intro": {
+    "heading": "A club that teaches without a lecture",
+    "body": "ODDtheatre is the closing night of ODDfest week and ODD's own main production. It's a club, a theatre and a school at the same time. Nobody hands out homework.\n\nMusic, dance, performance and light share one building. Every set brings something onto the floor with it. You choose how close you get: in the middle of it, at the edge, or in a seat watching the whole thing move."
+  },
+  "why": {
+    "heading": "Why empathy",
+    "body": "Empathy is running low, and you can feel it. We want to grow some.\n\nEmpathy is what makes a team work, whether the team is a couple, a group of friends, a family, a company or a city. It's how people understand each other. So this isn't an entertainment night with a theme stuck on top. It's a night of learning, and the teaching is done by entertainment and art, movement and music.",
+    "flag": "⚑ How the theme is worded in marketing is still open. This is the reference version."
+  },
+  "breakPhoto": {
+    "image": "../../assets/oddtheatre/oddtheatre-crowd-hands-up.jpg",
+    "alt": "A dancer in a dark dress, arms wide, lit from behind while hands in the crowd reach up around her"
+  },
+  "house": {
+    "heading": "Walk the house",
+    "sub": "Four places, one building. Tap a floor.",
+    "stops": [
+      {
+        "id": "door",
+        "label": "The door",
+        "place": "Entrance and cloakroom",
+        "name": "Greeters, not scanners",
+        "body": "You're met at the door by a person, the way burns do it. Spend a minute with them and you know how the house works before you've hung up your coat.",
+        "image": "../../assets/oddtheatre/oddtheatre-blindfold-conversation.jpg",
+        "alt": "Two people talk quietly in a wood-panelled hall in warm light, one of them wearing a blindfold"
+      },
+      {
+        "id": "up",
+        "label": "Upstairs",
+        "place": "Erkko Hall",
+        "name": "The club theatre",
+        "body": "Erkko Hall turns into a new kind of dance floor. The stage and the floor where the seats used to be belong to the dancers. Some of them are part of the production, and most bought a ticket. By midnight you can't tell who's who, and that's the point.\n\nAbout 300 seats stay where they are. Watching is allowed, and it's a skill. Every seat has a card on its back telling you what to look for.",
+        "image": "../../assets/oddtheatre/oddtheatre-runway-purple-stage.jpg",
+        "alt": "A performer walks a lit runway in purple stage light while the audience's silhouettes fill the foreground"
+      },
+      {
+        "id": "between",
+        "label": "Between",
+        "place": "Stairs, corridors, the lobby, the loos",
+        "name": "The way between",
+        "body": "Installations, performers and a few surprises sit between the floors. Their job is to move you along to wherever you should be tonight, whether that's the front of the stage or the quietest corner of the toilets.\n\nIn the quieter spots, someone may ask you a question you weren't expecting.",
+        "image": "../../assets/oddtheatre/oddtheatre-staircase-fabric.jpg",
+        "alt": "A figure in draped golden fabric rests a hand on the rail of a stone staircase"
+      },
+      {
+        "id": "down",
+        "label": "Downstairs",
+        "place": "The basement",
+        "name": "Bird's Nest, next level",
+        "body": "The quiet floor. Bird's Nest started at ODDspace as an ambient night made by the community. After its first nights in Vallila it moves to Tanssin talo, upgraded.\n\nA sound system built for listening, and a warm visual world with a slightly psychedelic depth. Lie down, let the week drain out of you, and think about where you're heading once it's over.",
+        "credit": "Curated by Ronny Eriksson",
+        "image": "../../assets/oddtheatre/oddtheatre-pianist-in-beam.jpg",
+        "alt": "A pianist plays in a single beam of light, the rest of the room dark"
+      }
+    ]
+  },
+  "night": {
+    "heading": "How the night runs",
+    "flag": "⚑ Running order and times are a sketch",
+    "items": [
+      { "when": "20:00", "title": "Doors and a shared opening meditation", "body": "" },
+      {
+        "when": "Early evening",
+        "title": "Mini-workshops.",
+        "body": "They're short and tightly made, each with a beginning, a middle and an end. How to meet people on this floor, how to ask first, what's welcome and what isn't. Nobody else in town teaches this."
+      },
+      { "when": "All night", "title": "Sets, each paired with something on the floor", "body": "" },
+      {
+        "when": "All night",
+        "title": "Interventions: moments timed to make the whole floor stop and look",
+        "body": ""
+      },
+      {
+        "when": "Between sets",
+        "title": "Bridges that hold the floor still for a moment and change the mood",
+        "body": ""
+      },
+      { "when": "Late", "title": "Quiet one-to-one moments in the spaces between", "body": "" },
+      {
+        "when": "On the way out",
+        "title": "The empathy alley.",
+        "body": "Speakers along the corridor say kind things as you pass. You leave with a small gift: a QR code that opens something to watch or listen to on the way home, and an idea of what your own superpower is."
+      }
+    ]
+  },
+  "pairs": {
+    "heading": "Every set gets a partner",
+    "body": "The music tells one story across the night instead of sticking to one genre. Every set comes with something that happens on the floor: dancers, a school, a crew, a ritual.",
+    "flag": "⚑ Working references from the 2.12 brief. Nothing here is confirmed or announced.",
+    "items": [
+      "Lil Tony, latin set × bachata dancers from our own school ⚑ which school",
+      "DJ Upi, the ODD Club signature set × ⚑ partner TBC",
+      "⚑ \"Sally Doing\" × Korg dancers ⚑ name unclear in the transcript",
+      "Bridges and interventions: Lori Baldwin, in conversation ⚑ name to check",
+      "Downstairs references: Vladislav Delay, Malibu ⚑ references only, not asked"
+    ]
+  },
+  "photos": {
+    "caption": "ODDfest 2026, Vanha Ylioppilastalo. ODDtheatre itself hasn't happened yet.",
+    "items": [
+      {
+        "image": "../../assets/oddtheatre/oddtheatre-cotton-cloud-floor.jpg",
+        "alt": "People lounge on a bank of white cotton clouds in front of the stage while an audience gathers around them"
+      },
+      {
+        "image": "../../assets/oddtheatre/oddtheatre-green-light-stage.jpg",
+        "alt": "A lone figure stands on a stage lit by a row of green lamps, the crowd watching from below"
+      },
+      {
+        "image": "../../assets/oddtheatre/oddtheatre-runway-crowd-arches.jpg",
+        "alt": "A performer on the runway in front of tall stone arches, the audience packed close on both sides"
+      },
+      {
+        "image": "../../assets/oddtheatre/oddtheatre-dj-in-panelled-room.jpg",
+        "alt": "A DJ in a cap works the decks and speaks into a microphone in a wood-panelled room"
+      },
+      {
+        "image": "../../assets/oddtheatre/oddtheatre-blue-light-guitarist.jpg",
+        "alt": "A guitarist covered in flowers sits in deep blue light, head bowed over the instrument"
+      },
+      {
+        "image": "../../assets/oddtheatre/oddtheatre-masked-dj-painting.jpg",
+        "alt": "A masked DJ with raised arms plays at a table beside a hand-painted board"
+      },
+      {
+        "image": "../../assets/oddtheatre/oddtheatre-night-school-circle.jpg",
+        "alt": "A group of people sit in a loose circle of chairs in conversation, a projector screen behind them"
+      },
+      {
+        "image": "../../assets/oddtheatre/oddtheatre-spotlight-silhouette.jpg",
+        "alt": "A performer in profile is lit by a soft spotlight, their silhouette glowing against the haze"
+      }
+    ]
+  },
+  "policy": {
+    "heading": "Tribe leaders, not headliners",
+    "body": "We don't chase the biggest names. We invite people who are always looking ahead, the kind whose crowd turns up to see what they've made next. ODDtheatre gives them a house to try out the club of the future in: performance art, rooms built as experiences, contemporary circus, dance in all its forms, depending on which floor you're on."
+  },
+  "light": {
+    "heading": "Light by Teo Lanerva",
+    "body": "Teo Lanerva is a Helsinki lighting designer from the dance and performance world. His work with Cie Nuua includes Vaarna, which won the Valosäde award in 2022.",
+    "flag": "⚑ Ask Teo before any of his photos go into a final version. ⚑ Tero Saarinen Company credit to be checked from his CV."
+  },
+  "finale": {
+    "heading": "The week's last word",
+    "body": "ODDfest is a week of independently made events. ODDtheatre is where it ends: ODD's own production, our working proof of how events should be made, and the party at the close of it all.\n\nIf you made something during the week, this is your invitation. Come and celebrate what the week got done."
+  },
+  "tickets": {
+    "heading": "Tickets",
+    "sub": "One ticket, the whole house.",
+    "note": "Draft. The Blind Bird above is a dummy. Prices aren't set, and checkout connects once ODDtheatre is in the ticket system.",
+    "tiers": [
+      {
+        "name": "Blind Bird",
+        "status": "Available",
+        "price": "TBC",
+        "cta": "Get Blind Bird",
+        "badge": "Draft note"
+      },
+      { "name": "Early Bird", "status": "Available after Blind Bird" },
+      { "name": "Regular", "status": "Available later" }
+    ]
+  }
+}

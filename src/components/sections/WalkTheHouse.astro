@@ -1,0 +1,386 @@
+---
+// "Walk the house" (ODDtheatre, 2026-12-02): a stylised cross-section of the
+// building with four stops. The buttons are the real control (native <button>,
+// aria-pressed); the drawing lights the level of the stop you are on and each
+// stop brings its own copy and photograph. All four stops are in the markup,
+// the default one is selected on the server, and src/scripts/walk-the-house.ts
+// only moves the selection, so nothing depends on script to be readable.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Stop {
+  id: 'door' | 'up' | 'between' | 'down';
+  label: string;
+  place: string;
+  name: string;
+  body: string;
+  credit?: string;
+  image: ImageMetadata;
+  alt: string;
+}
+interface Props {
+  heading: string;
+  sub: string;
+  stops: Stop[];
+  initial?: Stop['id'];
+}
+const { heading, sub, stops, initial = 'up' } = Astro.props;
+const paragraphs = (body: string) =>
+  body
+    .split(/\r?\n\s*\r?\n/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+// A few light points per level: [x, y] in the drawing's own units.
+const points: Record<Stop['id'], [number, number][]> = {
+  up: [
+    [58, 150],
+    [96, 126],
+    [142, 108],
+    [192, 126],
+    [234, 108],
+    [264, 142],
+    [152, 170],
+    [122, 202],
+    [214, 98],
+  ],
+  between: [
+    [214, 240],
+    [252, 254],
+    [282, 238],
+    [182, 262],
+  ],
+  down: [
+    [112, 322],
+    [160, 308],
+    [214, 326],
+    [150, 346],
+    [252, 316],
+    [70, 342],
+  ],
+  door: [
+    [34, 258],
+    [34, 270],
+    [44, 248],
+  ],
+};
+---
+
+<section id="house" class="wth-anchor">
+  <div class="wrap flow">
+    <div class="section-head">
+      <h2>{heading}</h2>
+      <p class="wth-sub">{sub}</p>
+    </div>
+
+    <div class="wth reveal" data-wth data-active={initial}>
+      <svg
+        class="wth-figure"
+        viewBox="0 0 320 392"
+        role="presentation"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <defs>
+          <radialGradient id="wth-glow" cx="50%" cy="50%" r="60%">
+            <stop offset="0%" class="wth-glow-in"></stop>
+            <stop offset="100%" class="wth-glow-out"></stop>
+          </radialGradient>
+        </defs>
+        <path class="wth-roof" d="M14 78 L160 18 L306 78"></path>
+
+        <g class:list={['wth-level', initial === 'up' && 'is-active']} data-level="up">
+          <rect class="wth-glow" x="20" y="78" width="280" height="142"></rect>
+          <rect class="wth-box" x="20" y="78" width="280" height="142"></rect>
+          <rect class="wth-line" x="30" y="190" width="84" height="30"></rect>
+          <path
+            class="wth-line"
+            d="M178 150h104 M178 164h104 M178 178h104 M178 192h104 M178 206h104"></path>
+          {
+            points.up.map(([x, y], i) => (
+              <circle class="wth-pt" cx={x} cy={y} r="2" style={`--i:${i}`} />
+            ))
+          }
+        </g>
+
+        <g class:list={['wth-level', initial === 'between' && 'is-active']} data-level="between">
+          <rect class="wth-glow" x="20" y="220" width="280" height="62"></rect>
+          <rect class="wth-box" x="20" y="220" width="280" height="62"></rect>
+          <path
+            class="wth-line"
+            d="M60 276 h30 v-10 h30 v-10 h30 v-10 h30 v-10 h30 M60 276 v6 M90 266 v10 M120 256 v10 M150 246 v10 M180 236 v10"
+          ></path>
+          {
+            points.between.map(([x, y], i) => (
+              <circle class="wth-pt" cx={x} cy={y} r="2" style={`--i:${i}`} />
+            ))
+          }
+        </g>
+
+        <g class:list={['wth-level', initial === 'down' && 'is-active']} data-level="down">
+          <rect class="wth-glow" x="20" y="282" width="280" height="90"></rect>
+          <rect class="wth-box" x="20" y="282" width="280" height="90"></rect>
+          <ellipse class="wth-line" cx="160" cy="328" rx="98" ry="24"></ellipse>
+          {
+            points.down.map(([x, y], i) => (
+              <circle class="wth-pt" cx={x} cy={y} r="2" style={`--i:${i}`} />
+            ))
+          }
+        </g>
+
+        <g class:list={['wth-level', initial === 'door' && 'is-active']} data-level="door">
+          <rect class="wth-glow" x="4" y="226" width="84" height="62"></rect>
+          <path class="wth-box" d="M20 282 V252 a14 14 0 0 1 28 0 V282"></path>
+          {
+            points.door.map(([x, y], i) => (
+              <circle class="wth-pt" cx={x} cy={y} r="2" style={`--i:${i}`} />
+            ))
+          }
+        </g>
+        <path class="wth-ground" d="M0 372.5 H320"></path>
+      </svg>
+
+      <div class="wth-side">
+        <div class="wth-buttons" role="group" aria-label={heading}>
+          {
+            stops.map((s) => (
+              <button
+                type="button"
+                class="wth-btn"
+                data-stop-btn={s.id}
+                aria-pressed={s.id === initial ? 'true' : 'false'}
+              >
+                {s.label}
+              </button>
+            ))
+          }
+        </div>
+
+        <div class="wth-panel" aria-live="polite">
+          {
+            stops.map((s) => (
+              <article class="wth-stop" data-stop={s.id} hidden={s.id !== initial}>
+                <Image
+                  class="wth-photo"
+                  src={s.image}
+                  alt={s.alt}
+                  widths={[480, 720, 960]}
+                  sizes="(max-width: 820px) 100vw, 40rem"
+                />
+                <div class="wth-copy flow">
+                  <span class="eyebrow">
+                    {s.label} · {s.place}
+                  </span>
+                  <h3>{s.name}</h3>
+                  {paragraphs(s.body).map((p) => (
+                    <p>{p}</p>
+                  ))}
+                  {s.credit && <p class="wth-credit">{s.credit}</p>}
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+    <noscript
+      ><style>
+        .wth-stop[hidden] {
+          display: grid !important;
+        }
+      </style></noscript
+    >
+  </div>
+</section>
+
+<script src="../../scripts/walk-the-house.ts"></script>
+
+<style>
+  .wth-anchor {
+    scroll-margin-top: var(--space-16);
+  }
+  .wth-sub {
+    margin: 0;
+    font: var(--text-body);
+    color: var(--color-paper-60);
+  }
+  .wth {
+    display: grid;
+    gap: var(--space-8);
+    align-items: start;
+  }
+  @media (min-width: 821px) {
+    .wth {
+      grid-template-columns: minmax(0, 18rem) minmax(0, 1fr);
+      gap: var(--space-12);
+    }
+    .wth-figure {
+      position: sticky;
+      top: var(--space-20);
+    }
+  }
+  .wth-figure {
+    display: block;
+    width: 100%;
+    max-width: 18rem;
+    margin-inline: auto;
+    height: auto;
+    overflow: visible;
+  }
+  @media (max-width: 820px) {
+    .wth-figure {
+      max-height: 15rem;
+      width: auto;
+    }
+  }
+  .wth-roof,
+  .wth-box,
+  .wth-line,
+  .wth-ground {
+    fill: none;
+    stroke: var(--color-paper-35);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+  }
+  .wth-line {
+    stroke: var(--color-paper-20);
+  }
+  .wth-ground {
+    stroke: var(--color-paper-20);
+  }
+  .wth-level {
+    cursor: pointer;
+  }
+  .wth-glow {
+    fill: url('#wth-glow');
+    opacity: 0;
+  }
+  .wth-glow-in {
+    stop-color: var(--color-ultraviolet);
+    stop-opacity: 0.75;
+  }
+  .wth-glow-out {
+    stop-color: var(--color-ultraviolet);
+    stop-opacity: 0;
+  }
+  .wth-pt {
+    fill: var(--color-paper);
+    opacity: 0.22;
+  }
+  .wth-level.is-active .wth-glow {
+    opacity: 1;
+  }
+  .wth-level.is-active .wth-box {
+    stroke: var(--color-paper);
+  }
+  .wth-level.is-active .wth-line {
+    stroke: var(--color-paper-60);
+  }
+  .wth-level.is-active .wth-pt {
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .wth-glow,
+    .wth-pt,
+    .wth-box,
+    .wth-line {
+      transition:
+        opacity var(--duration-slow) ease,
+        stroke var(--duration-base) ease;
+    }
+    .wth-level.is-active .wth-pt {
+      animation: wth-twinkle 3.2s ease-in-out infinite;
+      animation-delay: calc(var(--i) * 0.45s);
+    }
+    @keyframes wth-twinkle {
+      0%,
+      100% {
+        opacity: 1;
+      }
+      50% {
+        opacity: 0.45;
+      }
+    }
+  }
+
+  .wth-side {
+    display: grid;
+    gap: var(--space-8);
+    min-width: 0;
+  }
+  .wth-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+  @media (min-width: 560px) {
+    .wth-buttons {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  /* A toggle, drawn like the site's outline Pill (Pill.astro's styles are
+     scoped to it, so a <button> with aria-pressed carries its own copy of the
+     shape: pill, Small 600 capitals, control-line border). Pressed = solid. */
+  .wth-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding: 0.55rem 1.25rem;
+    border: 1px solid var(--color-paper-35);
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--color-paper);
+    font: var(--text-small);
+    font-weight: 600;
+    letter-spacing: var(--tracking-caps);
+    text-transform: uppercase;
+    cursor: pointer;
+    transition:
+      background var(--duration-fast) ease,
+      border-color var(--duration-fast) ease,
+      color var(--duration-fast) ease;
+  }
+  @media (hover: hover) {
+    .wth-btn:hover {
+      border-color: var(--color-paper);
+    }
+  }
+  .wth-btn[aria-pressed='true'] {
+    background: var(--color-paper);
+    border-color: var(--color-paper);
+    color: var(--color-ink);
+  }
+  .wth-stop {
+    display: grid;
+    gap: var(--space-6);
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .wth-stop[hidden] {
+    display: none;
+  }
+  .wth-photo {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: 50% 35%;
+    display: block;
+  }
+  .wth-copy h3 {
+    font: var(--text-heading);
+    letter-spacing: var(--tracking-heading);
+    color: var(--color-paper);
+  }
+  .wth-copy p {
+    max-width: var(--measure-prose);
+    font: var(--text-body);
+    color: var(--color-paper-80);
+  }
+  .wth-copy .wth-credit {
+    font: var(--text-small);
+    font-weight: 600;
+    letter-spacing: var(--tracking-eyebrow);
+    text-transform: uppercase;
+    color: var(--color-paper-40);
+  }
+</style>
