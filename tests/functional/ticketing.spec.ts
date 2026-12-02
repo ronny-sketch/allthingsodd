@@ -225,6 +225,24 @@ test.describe('/tickets/checkout', () => {
     await expect(page.locator('#tixcCompanyFields')).toBeHidden();
     await page.locator('#tixc-company-toggle').check();
     await expect(page.locator('#tixcCompanyFields')).toBeVisible();
+    // Company details for the receipt: required once shown, optional again
+    // when the box is unticked.
+    const companyIds = [
+      'tixc-company',
+      'tixc-vat',
+      'tixc-address',
+      'tixc-postal-code',
+      'tixc-city',
+      'tixc-country',
+    ];
+    for (const id of companyIds) {
+      await expect(page.locator(`#${id}`)).toHaveAttribute('required', '');
+    }
+    await page.locator('#tixc-company-toggle').uncheck();
+    await expect(page.locator('#tixcCompanyFields')).toBeHidden();
+    for (const id of companyIds) {
+      await expect(page.locator(`#${id}`)).not.toHaveAttribute('required', '');
+    }
 
     expect(errors, `console/page errors: ${errors.join('; ')}`).toEqual([]);
   });
@@ -276,6 +294,7 @@ test.describe('/tickets/checkout', () => {
     await expect(page.locator('#tixcCompanyToggleLabel')).toBeHidden();
     // Company stays optional: a private person can ask for an invoice too.
     await expect(page.locator('#tixc-company')).not.toHaveAttribute('required', '');
+    await expect(page.locator('#tixc-address')).not.toHaveAttribute('required', '');
 
     // Empty required fields: the browser stops it, nothing is posted.
     await page.locator('#tixcContinueBtn').click();
@@ -286,6 +305,9 @@ test.describe('/tickets/checkout', () => {
     await page.locator('#tixc-email').fill('buyer@example.com');
     await page.locator('#tixc-phone').fill('+358 40 123 4567');
     await page.locator('#tixc-company').fill('Acme Oy');
+    await page.locator('#tixc-address').fill('Hämeentie 62');
+    await page.locator('#tixc-postal-code').fill('00500');
+    await page.locator('#tixc-city').fill('Helsinki');
     await page.locator('#tixc-invoice-details').fill('E-invoice 003712345678, ref 42');
     await page.locator('#tixcContinueBtn').click();
 
@@ -302,6 +324,7 @@ test.describe('/tickets/checkout', () => {
     expect(body.message).toContain('2 x Blind Bird');
     expect(body.message).toContain('Company: Acme Oy');
     expect(body.message).toContain('Phone: +358 40 123 4567');
+    expect(body.message).toContain('Address: Hämeentie 62, 00500 Helsinki, Finland');
     expect(body.message).toContain('E-invoice 003712345678, ref 42');
     // The Worker turns line breaks into spaces, so the message is one line.
     expect(body.message).not.toContain('\n');
@@ -310,6 +333,76 @@ test.describe('/tickets/checkout', () => {
     expect(await page.evaluate(() => localStorage.getItem('odd_tickets_cart_v1'))).toBe('{}');
 
     expect(errors, `console/page errors: ${errors.join('; ')}`).toEqual([]);
+  });
+
+  test('card path sends the company fields to the Worker only while "Buying as a company" is ticked', async ({
+    page,
+  }) => {
+    await page.route(/challenges\.cloudflare\.com/, (route) =>
+      route.fulfill({ status: 200, contentType: 'text/javascript', body: '' }),
+    );
+    await mockCatalog(page);
+    // An error answer, so Stripe never loads.
+    const posted: Array<{ buyer: Record<string, string> }> = [];
+    await page.route(`${API_BASE}/api/tickets/checkout`, async (route) => {
+      posted.push(route.request().postDataJSON());
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({ ok: false, message: 'Test: no checkout.' }),
+      });
+    });
+    await page.addInitScript(
+      (cart) => {
+        if (!sessionStorage.getItem('seeded')) {
+          localStorage.setItem('odd_tickets_cart_v1', JSON.stringify(cart));
+          sessionStorage.setItem('seeded', '1');
+        }
+      },
+      { tt_blind_bird: 1 },
+    );
+    await page.goto('/tickets/checkout');
+    await page.waitForLoadState('load');
+
+    await page.locator('#tixc-first-name').fill('Test');
+    await page.locator('#tixc-last-name').fill('Buyer');
+    await page.locator('#tixc-email').fill('buyer@example.com');
+    await page.locator('#tixc-phone').fill('+358 40 123 4567');
+    await page.locator('#tixc-company-toggle').check();
+    await page.locator('#tixc-company').fill('Acme Oy');
+    await page.locator('#tixc-vat').fill('1234567-8');
+    await page.locator('#tixc-address').fill('Hämeentie 62');
+    await page.locator('#tixc-postal-code').fill('00500');
+    await page.locator('#tixc-city').fill('Helsinki');
+    await page.locator('#tixc-country').fill('Finland');
+    await page.locator('#tixcContinueBtn').click();
+    await expect(page.locator('#tixcPaymentError')).toHaveText('Test: no checkout.');
+
+    expect(posted).toHaveLength(1);
+    expect(posted[0].buyer).toMatchObject({
+      companyName: 'Acme Oy',
+      vatId: '1234567-8',
+      billingAddress: 'Hämeentie 62',
+      billingPostalCode: '00500',
+      billingCity: 'Helsinki',
+      billingCountry: 'Finland',
+    });
+
+    // Unticked: the typed values stay in the form but none of them is sent.
+    await page.locator('#tixc-company-toggle').uncheck();
+    await page.locator('#tixcContinueBtn').click();
+    await expect.poll(() => posted.length).toBe(2);
+    const keys = Object.keys(posted[1].buyer);
+    for (const key of [
+      'companyName',
+      'vatId',
+      'billingAddress',
+      'billingPostalCode',
+      'billingCity',
+      'billingCountry',
+    ]) {
+      expect(keys).not.toContain(key);
+    }
   });
 
   test('is noindex', async ({ page }) => {

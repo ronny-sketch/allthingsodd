@@ -28,6 +28,7 @@ const notConnectedNotice = document.getElementById('tixcNotConnected');
 const closedNotice = document.getElementById('tixcClosed');
 const companyToggleLabel = document.getElementById('tixcCompanyToggleLabel');
 const invoiceDetails = document.getElementById('tixcInvoiceDetails');
+const companyNote = document.getElementById('tixcCompanyNote');
 const invoiceSent = document.getElementById('tixcInvoiceSent');
 const invoiceSentEmail = document.getElementById('tixcInvoiceSentEmail');
 
@@ -45,6 +46,7 @@ if (
   summary &&
   companyToggleLabel &&
   invoiceDetails &&
+  companyNote &&
   invoiceSent &&
   invoiceSentEmail
 ) {
@@ -108,6 +110,14 @@ if (
     `;
   }
 
+  // Country is prefilled, so it only counts once something else is typed.
+  const address = (f: Record<string, string>): string => {
+    const lines = [f.billingAddress, `${f.billingPostalCode} ${f.billingCity}`.trim()].filter(
+      Boolean,
+    );
+    return lines.length ? [...lines, f.billingCountry].filter(Boolean).join(', ') : '-';
+  };
+
   // The invoice request is the cart itself (the summary beside the form
   // shows exactly what is asked for), sent as the message of a /api/contact
   // submission; name and email go in their own fields. No invoicing backend
@@ -133,6 +143,7 @@ if (
       `Phone: ${fields.phone}`,
       `Company: ${fields.companyName || '-'}`,
       `VAT or Business ID: ${fields.vatId || '-'}`,
+      `Address: ${address(fields)}`,
       `Billing details: ${fields.invoiceDetails || '-'}`,
     ].join(' | ');
   }
@@ -147,6 +158,13 @@ if (
     const invoice = payMethod() === 'invoice';
     companyToggleLabel.hidden = invoice;
     companyFields.hidden = !(invoice || companyToggle.checked);
+    // Card: the receipt needs every company field once the box is ticked.
+    // Required only while shown, so reportValidity() never points at a
+    // hidden input; the invoice path keeps them optional.
+    companyFields.querySelectorAll('input').forEach((input) => {
+      input.required = !invoice && companyToggle.checked;
+    });
+    companyNote.hidden = invoice;
     invoiceDetails.hidden = !invoice;
     continueBtn.textContent = invoice ? 'Send invoice request' : 'Continue to payment';
     status.textContent = '';
@@ -250,12 +268,16 @@ if (
       lastName,
       name: `${firstName} ${lastName}`,
       phone,
-      companyName: companyToggle.checked
-        ? String(formData.get('companyName') ?? '').trim() || undefined
-        : undefined,
-      vatId: companyToggle.checked
-        ? String(formData.get('vatId') ?? '').trim() || undefined
-        : undefined,
+      // Company details only when buying as a company; they go on the
+      // receipt in the confirmation email.
+      ...(companyToggle.checked && {
+        companyName: field('companyName'),
+        vatId: field('vatId'),
+        billingAddress: field('billingAddress'),
+        billingPostalCode: field('billingPostalCode'),
+        billingCity: field('billingCity'),
+        billingCountry: field('billingCountry'),
+      }),
     };
 
     const result = await createCheckout(
