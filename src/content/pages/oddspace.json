@@ -11,7 +11,7 @@
   "meta": "Teollisuuskatu 9D · Vallila · Helsinki",
   "primaryCta": {
     "label": "Become a member",
-    "href": "/oddspace/membership"
+    "href": "/oddspace/membership/"
   },
   "secondaryCta": {
     "label": "Organise an event",
@@ -74,7 +74,7 @@
       ],
       "image": "../../assets/oddspace/coworking-laptop-sofa.jpg",
       "goLabel": "Become a member",
-      "href": "/oddspace/membership"
+      "href": "/oddspace/membership/"
     },
     {
       "name": "Gallery",
@@ -112,7 +112,7 @@
         "Not included in membership — from €20 / hour for members, €30 without"
       ],
       "image": "../../assets/oddstudio/studio-room-sofa.jpg",
-      "href": "/oddstudio",
+      "href": "/oddstudio/",
       "goLabel": "Learn more about ODDstudio"
     }
   ],
@@ -128,7 +128,7 @@
       "Member/community events and programming as available"
     ],
     "ctaLabel": "See what membership includes",
-    "href": "/oddspace/membership",
+    "href": "/oddspace/membership/",
     "note": "Accepted on a rolling basis as space becomes available. ODDstudio is not included — members add full studio access for €100 / month, or book it at €20 / hour."
   },
   "studioCallout": {
@@ -137,7 +137,7 @@
     "body": "ODDstudio — the creative music studio, run with TUNEMENT — is booked separately from the €150 / month membership. Members add full studio access for €100 / month (€250 / month in total), or book it at €20 / hour. Without a membership the studio rents from €30 / hour.",
     "cta": {
       "label": "Learn more about ODDstudio",
-      "href": "/oddstudio"
+      "href": "/oddstudio/"
     }
   },
   "rentalRates": [

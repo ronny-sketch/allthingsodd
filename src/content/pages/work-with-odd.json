@@ -52,7 +52,7 @@
       "title": "ODDference",
       "body": "The easiest way for organisations to experience ODD. Come yourself, bring colleagues, or build something around the event with us.",
       "goLabel": "Explore ODDference →",
-      "href": "/oddference",
+      "href": "/oddference/",
       "image": "../../assets/programs/oddference-pathway.jpg"
     },
     {
@@ -70,7 +70,7 @@
       "title": "ODDagency",
       "body": "For briefs and questions that need cultural understanding, concept development and a team built for the work.",
       "goLabel": "Explore ODDagency →",
-      "href": "/oddagency",
+      "href": "/oddagency/",
       "image": "../../assets/programs/oddagency-pathway.jpg"
     }
   ],

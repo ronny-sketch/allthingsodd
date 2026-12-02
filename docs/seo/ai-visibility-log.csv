@@ -1,0 +1,21 @@
+date,platform,mode_or_model,language,location,logged_in,prompt_id,prompt,audience,brand_mentioned,mention_position,own_domain_cited,cited_urls,competitors_mentioned,facts_correct,notes
+,,,fi,Helsinki,no,P01,Mikä on ODDfest 2027 ja milloin se järjestetään?,attendee,,,,,,,native review of prompt wording
+,,,en,Helsinki,no,P02,What is ODDfest in Helsinki and how does it work in 2027?,attendee,,,,,,,
+,,,en,Helsinki,no,P03,How can I host my own event during Helsinki's creative week?,event maker,,,,,,,
+,,,fi,Helsinki,no,P04,Miten pääsen järjestämään oman tapahtuman Helsingin luovalle viikolle?,event maker,,,,,,,native review of prompt wording
+,,,en,Helsinki,no,P05,Things to do in Helsinki in late April 2027,international visitor,,,,,,,
+,,,fi,Helsinki,no,P06,Tapahtumatila Vallilassa noin 100 hengelle,company hire,,,,,,,
+,,,en,Helsinki,no,P07,Event venue in Helsinki for a product launch for about 120 people,company hire,,,,,,,
+,,,fi,Helsinki,no,P08,Hyvä pikkujoulupaikka Helsingissä 60 hengelle omalla cateringilla,company hire,,,,,,,native review of prompt wording
+,,,fi,Helsinki,no,P09,Galleriatila vuokrattavana Helsingissä näyttelyä varten,creative hire,,,,,,,
+,,,en,Helsinki,no,P10,Where can I host a club night or gig in Helsinki with revenue share instead of rent?,creative hire,,,,,,,
+,,,en,Helsinki,no,P11,Best coworking spaces for creatives in Helsinki,member,,,,,,,
+,,,fi,Helsinki,no,P12,Edullinen coworking-tila Helsingissä taiteilijoille,member,,,,,,,
+,,,en,Helsinki,no,P13,Coworking in Vallila Helsinki with 24/7 access,member,,,,,,,
+,,,en,Helsinki,no,P14,Music studio for hire by the hour in Helsinki,studio,,,,,,,
+,,,fi,Helsinki,no,P15,Äänitysstudio tuntivuokralla Helsinki,studio,,,,,,,
+,,,en,Helsinki,no,P16,What is ODDspace in Vallila?,brand,,,,,,,
+,,,en,Helsinki,no,P17,What is ODDference and who is it for?,brand,,,,,,,
+,,,en,Helsinki,no,P18,Business conferences in Helsinki about creativity and culture in 2027,business,,,,,,,
+,,,fi,Helsinki,no,P19,Konferenssi luovuudesta ja liiketoiminnasta Helsingissä 2027,business,,,,,,,native review of prompt wording
+,,,en,Helsinki,no,P20,Creative industries organisations in Helsinki that partner with companies,partner,,,,,,,

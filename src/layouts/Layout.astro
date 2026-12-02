@@ -54,6 +54,10 @@ interface Props {
    * out of search results without affecting any of the site's ten real
    * content pages, which never set this. */
   noindex?: boolean;
+  /** Page-level JSON-LD (an event, a place) rendered after the site-wide
+   * Organization + WebSite pair. Build it with the helpers in
+   * components/media/structured-data.ts, from facts the page publishes. */
+  structuredData?: Record<string, unknown>[];
 }
 const {
   title,
@@ -64,6 +68,7 @@ const {
   preloadImageSizes,
   theme,
   noindex,
+  structuredData,
 } = Astro.props;
 
 // The site-wide social card, used by any page that does not name its own.
@@ -199,7 +204,7 @@ const revealOptIn = `(function(){var d=document.documentElement;try{if(!window.m
     <meta property="og:image:height" content="630" />
     <meta name="twitter:image" content={new URL(ogImage ?? DEFAULT_OG_IMAGE, Astro.site)} />
     <meta name="twitter:card" content="summary_large_image" />
-    <StructuredData />
+    <StructuredData extra={structuredData} />
     <!--
       Reveal-animation opt-in, inline and render-blocking on purpose.
       `.reveal`'s hidden state is scoped to `html.reveal-js` (see

@@ -28,6 +28,7 @@
 // field-level record.
 import { getEntry } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
+import { oddspacePlace } from '../components/media/structured-data';
 import SubpageFrame from '../components/sections/SubpageFrame.astro';
 import SpaceHero from '../components/sections/SpaceHero.astro';
 import SpaceShowcase from '../components/sections/SpaceShowcase.astro';
@@ -70,9 +71,14 @@ const eventTables = [
       .sort((a, b) => (b.endsOn ?? '').localeCompare(a.endsOn ?? '')),
   },
 ].filter((table) => table.rows.length > 0);
+
+// Page-level JSON-LD (2026-12-02); see components/media/structured-data.ts.
+const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? '';
+const structuredData = [oddspacePlace(siteUrl, page.seo.ogImage)];
 ---
 
 <Layout
+  structuredData={structuredData}
   title={page.seo.title}
   description={page.seo.description}
   ogImage={page.seo.ogImage}

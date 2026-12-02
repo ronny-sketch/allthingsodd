@@ -27,7 +27,7 @@
     ],
     "cta": {
       "label": "Why we exist →",
-      "href": "/about"
+      "href": "/about/"
     }
   },
   "twoWaysIn": {
@@ -38,11 +38,11 @@
       "tracks": [
         {
           "label": "ODDfest",
-          "href": "/oddfest"
+          "href": "/oddfest/"
         },
         {
           "label": "ODDspace",
-          "href": "/oddspace"
+          "href": "/oddspace/"
         }
       ]
     },
@@ -52,11 +52,11 @@
       "tracks": [
         {
           "label": "ODDference",
-          "href": "/oddference"
+          "href": "/oddference/"
         },
         {
           "label": "Work with ODD",
-          "href": "/work-with-odd"
+          "href": "/work-with-odd/"
         }
       ]
     }
@@ -93,7 +93,7 @@
     "body": "ODD began with the first ODDfest in 2025. Since then, ODDference and ODDspace have joined it, alongside project work with organisations. The figures below are cumulative across that work.",
     "cta": {
       "label": "See how ODD got here →",
-      "href": "/about"
+      "href": "/about/"
     }
   },
   "platforms": [
@@ -102,7 +102,7 @@
       "title": "ODDfest",
       "body": "Helsinki’s creative week, bringing independent events, ideas and creative communities across the city together into one shared week.",
       "goLabel": "See ODDfest →",
-      "href": "/oddfest",
+      "href": "/oddfest/",
       "image": "../../assets/programs/oddfest-card.jpg"
     },
     {
@@ -110,7 +110,7 @@
       "title": "ODDference",
       "body": "Where creative expertise meets business and society. Meet people across disciplines and explore what creative practice can teach us.",
       "goLabel": "Explore ODDference →",
-      "href": "/oddference",
+      "href": "/oddference/",
       "image": "../../assets/programs/oddference-card.jpg"
     },
     {
@@ -118,7 +118,7 @@
       "title": "ODDspace",
       "body": "A year-round home for creative work — bringing workspace, studios, events and community under one roof.",
       "goLabel": "Explore ODDspace →",
-      "href": "/oddspace",
+      "href": "/oddspace/",
       "image": "../../assets/programs/oddspace-card.jpg"
     }
   ],
@@ -127,7 +127,7 @@
     "title": "Work with ODD",
     "body": "Bring us a question, brief, event or partnership idea. We build the right team, format and creative expertise around it.",
     "linkLabel": "Explore Work with ODD →",
-    "href": "/work-with-odd"
+    "href": "/work-with-odd/"
   },
   "participateTitle": "Ways to take part.",
   "participate": [
@@ -142,21 +142,21 @@
       "eyebrow": "",
       "title": "Join ODDspace",
       "linkLabel": "Explore →",
-      "href": "/oddspace",
+      "href": "/oddspace/",
       "audience": "For creatives"
     },
     {
       "eyebrow": "",
       "title": "Come to ODDference",
       "linkLabel": "Explore →",
-      "href": "/oddference",
+      "href": "/oddference/",
       "audience": "For business"
     },
     {
       "eyebrow": "",
       "title": "Build something with ODD",
       "linkLabel": "Explore →",
-      "href": "/work-with-odd",
+      "href": "/work-with-odd/",
       "audience": "For business"
     }
   ],

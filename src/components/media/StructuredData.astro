@@ -1,12 +1,18 @@
 ---
-// JSON-LD structured data — Organization + WebSite only. Deliberately no
-// Event schema: the homepage's activity list ("What's happening") was
-// removed on 2026-09-04 and nothing else on this site publishes confirmed
-// dates, so there is no real event data to mark up. Shipping Event markup
-// with unconfirmed dates is the kind of fake structured data that hurts
-// more than it helps; add it if and when a page carries dates a human has
-// actually confirmed.
+// JSON-LD structured data — Organization + WebSite on every page, plus any
+// page-level blocks a page passes in through Layout's `structuredData` prop.
+// The rule from 2026-09-04 still holds: no Event markup with unconfirmed
+// dates — fake structured data hurts more than it helps. Since 2026-12-02 two
+// pages do carry human-confirmed facts (ODDference 2027's dates and venue,
+// ODDspace's address); see ./structured-data.ts for those builders and why
+// each value is what it is.
 import { getEntry } from 'astro:content';
+
+interface Props {
+  /** Page-level JSON-LD objects, rendered after the site-wide pair. */
+  extra?: Record<string, unknown>[];
+}
+const { extra = [] } = Astro.props;
 
 const site = await getEntry('site', 'global');
 if (!site) throw new Error('Missing site/global.json content entry');
@@ -61,3 +67,8 @@ const website = {
 
 <script type="application/ld+json" is:inline set:html={JSON.stringify(organization)} />
 <script type="application/ld+json" is:inline set:html={JSON.stringify(website)} />
+{
+  extra.map((block) => (
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(block)} />
+  ))
+}
