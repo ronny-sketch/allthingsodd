@@ -100,6 +100,14 @@ high-level notes:
   what is coming to the page and
   the team's contacts. The hero video, the premise, the three questions and
   the 2026 speakers are read from `oddference.json`, so edit those there.
+- **ODDtheatre** (`oddtheatre.json`, added 2026-12-02) at `/oddtheatre/`:
+  ODDfest 2027's closing night, live but hidden (noindex, not in the nav or
+  sitemap), shared by link. The copy is a draft: every "⚑" in the JSON is
+  shown on the page as a "Draft note" (`DraftNote.astro`), so delete the ⚑
+  and its words only when the question is answered. "Walk the house" is
+  `house.stops` (four, with a photo each); the tickets are static dummies
+  and never reach checkout. Photos live in `src/assets/oddtheatre/`, with
+  their photographers in `photo-credits.json`.
 - **ODDference** (restructured 2026-09-11, cut down 2026-09-17 — seven
   sections, in this order): the hero, the premise, the heading + three
   reasons to come, past speakers, session highlights, tickets & partnership,

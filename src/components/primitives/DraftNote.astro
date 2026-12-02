@@ -1,0 +1,70 @@
+---
+// A draft flag, shown on the page instead of dropped. Copy for pages that are
+// not final carries "⚑" before each open question; this renders every one as
+// the same small "Draft note" tag followed by its words, so a reviewer sees
+// what is still undecided and a published page can never lose one silently.
+// Text before the first "⚑" is ordinary text. The tag is a pill (a label), in
+// full Paper, so it stays legible on Ink and over a scrimmed photograph alike.
+interface Props {
+  text: string;
+  /** Wrap in a <p> (default) or render only spans for use inside other text. */
+  inline?: boolean;
+  /** Block notes sit centred under a centred heading; `start` for a hero. */
+  align?: 'center' | 'start';
+  class?: string;
+}
+const { text, inline = false, align = 'center', class: className } = Astro.props;
+const [lead, ...flags] = text.split('⚑').map((part) => part.trim());
+const Tag = inline ? 'span' : 'p';
+---
+
+<Tag class:list={['draft-note', inline && 'is-inline', align === 'start' && 'is-start', className]}>
+  {lead && <span class="draft-note-lead">{lead} </span>}
+  {
+    flags.map((flag) => (
+      <span class="draft-note-item">
+        <span class="draft-note-tag">Draft note</span>
+        {flag}
+      </span>
+    ))
+  }
+</Tag>
+
+<style>
+  .draft-note {
+    font: var(--text-small);
+    color: var(--color-paper);
+    max-width: var(--measure-prose);
+    margin-block: 0;
+    margin-inline: auto;
+    text-align: center;
+  }
+  .draft-note.is-start {
+    margin-inline: 0;
+    text-align: start;
+  }
+  /* Inside other text (a set × partner line) the words around the flag keep
+     their own size; only the flag itself is Small. */
+  .draft-note.is-inline {
+    font: inherit;
+    max-width: none;
+    margin-inline: 0;
+    text-align: inherit;
+  }
+  .draft-note-item {
+    font: var(--text-small);
+    display: inline;
+    margin-inline-end: var(--space-3);
+  }
+  .draft-note-tag {
+    display: inline-block;
+    margin-inline-end: var(--space-2);
+    padding: 0.1rem 0.6rem;
+    border: 1px solid currentcolor;
+    border-radius: var(--radius-pill);
+    font-weight: 600;
+    letter-spacing: var(--tracking-caps);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+</style>

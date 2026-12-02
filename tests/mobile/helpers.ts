@@ -18,6 +18,7 @@ export const ROUTES = [
   '/contact',
   '/brand-book',
   '/impact-report-2026',
+  '/oddtheatre',
   '/tickets',
   '/tickets/checkout',
 ];
