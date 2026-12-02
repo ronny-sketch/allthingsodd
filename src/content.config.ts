@@ -1239,8 +1239,14 @@ const pages = defineCollection({
           speakers: z.array(
             featureCard.extend({
               link: z.object({ label: z.string(), href: z.string().url() }).optional(),
-              // A few words under the name in /oddference's speaker cloud.
+              // The front of the speaker's card on /oddference: their most
+              // telling title. `body` is the back. Both come from the speaker
+              // form (Aki's "ODDference 2027 Speaker … Assets Form") where
+              // the speaker filled it in.
               tag: z.string(),
+              // Their own headshot from the speaker form. No photo yet = a
+              // typographic card.
+              image: image().optional(),
             }),
           ),
         }),

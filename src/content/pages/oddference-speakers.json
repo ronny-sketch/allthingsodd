@@ -54,8 +54,9 @@
       {
         "number": "02",
         "title": "Tim Leberecht",
-        "body": "Co-founder of the House of Beautiful Business, author of The Business Romantic and a TED speaker.",
-        "tag": "House of Beautiful Business",
+        "body": "Co-founder and co-CEO of the House of Beautiful Business, the global network for the life-centred economy. Former chief marketing officer of Frog Design and NBBJ. Author of The Business Romantic and The End of Winning, now writing a book about curation.",
+        "tag": "Co-founder, House of Beautiful Business",
+        "image": "../../assets/speakers/tim-leberecht.jpg",
         "link": {
           "label": "timleberecht.com",
           "href": "https://www.timleberecht.com/"
@@ -64,8 +65,9 @@
       {
         "number": "03",
         "title": "Ada Parris",
-        "body": "Artist, futurist and author of Leadership Legacy (Wiley, 2026).",
-        "tag": "Artist & futurist",
+        "body": "“We are not in a technology crisis. We are in a listening crisis.” Futurist, artist and author of Leadership Legacy (Wiley, 2026). She teaches AI ethics at the London Interdisciplinary School and chairs Mental Health First Aid England. Clients include Google, Meta and National Grid.",
+        "tag": "Futurist, artist & AI ethicist",
+        "image": "../../assets/speakers/ada-parris.jpg",
         "link": {
           "label": "adahparris.com",
           "href": "https://adahparris.com/"
@@ -74,11 +76,12 @@
       {
         "number": "04",
         "title": "Elsa Saisio",
-        "body": "Finnish actor, on screen in Whiskey on the Rocks and Stop Nyqvist, and on stage at the Finnish National Theatre.",
-        "tag": "Actor",
+        "body": "Helsinki actor with leading roles at the Finnish National Theatre and across Finland’s big stages, and the female lead in the Swedish series Whiskey on the Rocks (Disney+, 2025). Also a speaker and moderator on listening, teamwork and making it as a freelance artist when nothing is certain.",
+        "tag": "Actor, Whiskey on the Rocks",
+        "image": "../../assets/speakers/elsa-saisio.jpg",
         "link": {
-          "label": "Filmmakers Europe",
-          "href": "https://www.filmmakers.eu/en/actors/elsa-saisio"
+          "label": "elsasaisio.com",
+          "href": "https://elsasaisio.com/"
         }
       },
       {
@@ -94,11 +97,12 @@
       {
         "number": "06",
         "title": "Ida Faldbakken",
-        "body": "Norwegian digital culturist, curator and essayist working across technology and culture. Founder of Lineage Foresight.",
-        "tag": "Founder, Lineage Foresight",
+        "body": "Founder and CEO of Lineage Foresight, a research and design practice where culture, technology and organisational change meet. Co-founder of Katapult Future Fest. Twenty-five years of building platforms that turn complex questions into collective action; now exploring human agency in the age of AI.",
+        "tag": "Founder & CEO, Lineage Foresight",
+        "image": "../../assets/speakers/ida-faldbakken.jpg",
         "link": {
-          "label": "LinkedIn",
-          "href": "https://no.linkedin.com/in/idafaldbakken"
+          "label": "lineageforesight.xyz",
+          "href": "https://www.lineageforesight.xyz/"
         }
       }
     ]
