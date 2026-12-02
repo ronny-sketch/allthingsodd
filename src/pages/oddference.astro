@@ -6,6 +6,12 @@
 //   1 hero · 2 the premise · 3 three reasons · 4 past speakers ·
 //   5 session highlights · 6 tickets & partnership · 7 FAQ
 //
+// * 2026-12-02 (Ronny): the confirmed 2027 speakers as a name cloud right
+//   under the premise, then the 2026 speakers as a rolling photo banner
+//   (was the 5 × 2 PersonGrid, which /oddference/speakers/ still uses),
+//   then the reasons. Order now: hero · premise · 2027 cloud · 2026 banner ·
+//   reasons · session highlights · aftermovie · tickets · FAQ.
+//
 // * 2026-09-17: speakers 25 → 10 in one compact 5 × 2 grid (2 × 5 on
 //   phones), session highlights 12 → 5 as a tight ruled list directly under
 //   them, and "Who it's for" deleted outright (section, `whoItsFor` content,
@@ -43,7 +49,6 @@ import AftermovieFeature from '../components/sections/AftermovieFeature.astro';
 import FullbleedVideoHero from '../components/sections/FullbleedVideoHero.astro';
 import SectionIntro from '../components/sections/SectionIntro.astro';
 import FeatureGrid from '../components/sections/FeatureGrid.astro';
-import PersonGrid from '../components/sections/PersonGrid.astro';
 import PricingGrid from '../components/sections/PricingGrid.astro';
 import FAQList from '../components/sections/FAQList.astro';
 import Pill from '../components/primitives/Pill.astro';
@@ -55,6 +60,13 @@ if (!entry || entry.data._template !== 'oddference')
 const page = entry.data;
 if (!page.heroMedia.video || !page.heroMedia.poster)
   throw new Error('oddference.json is missing required fullbleed-video hero fields');
+
+// One list of speakers who have said yes: the speakers' page owns it.
+const hub = await getEntry('pages', 'oddference-speakers');
+if (!hub || hub.data._template !== 'oddference-speakers')
+  throw new Error('oddference-speakers.json content entry missing or malformed');
+const lineup = hub.data.lineup.speakers;
+const pastSpeakers = page.speakers ?? [];
 
 // Page-level JSON-LD (2026-12-02); see components/media/structured-data.ts.
 const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? '';
@@ -101,6 +113,68 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
       body={page.concept.body}
       lead
     />
+
+    {
+      /* 2b. ODDference 2027, confirmed so far: a name cloud. Two sizes by
+         position, not by rank, so a new name simply joins the rhythm. Each
+         name links to the speaker's own site. */
+      lineup.length > 0 && (
+        <section class="oddc-sub">
+          <div class="wrap flow">
+            <div class="section-head">
+              <span class="eyebrow">{page.lineupIntro.eyebrow}</span>
+              <h2>{page.lineupIntro.headline}</h2>
+            </div>
+            <ul class="oddc-cloud reveal">
+              {lineup.map((s, i) => (
+                <li class={i % 2 === 0 ? 'is-big' : undefined}>
+                  <a href={s.link?.href} target="_blank" rel="noreferrer">
+                    <span class="oddc-cloud-name">{s.title}</span>
+                    <span class="oddc-cloud-tag">{s.tag}</span>
+                  </a>
+                </li>
+              ))}
+              <li class="oddc-cloud-more">{page.lineupIntro.more}</li>
+            </ul>
+          </div>
+        </section>
+      )
+    }
+
+    {
+      /* 2c. The 2026 speakers as a rolling banner: credibility, not a
+         chapter. The list is rendered twice for a seamless loop; the copy is
+         aria-hidden. Hover pauses it; reduced motion stops it and lets the
+         row scroll by hand instead (see the CSS). */
+      pastSpeakers.length > 0 && (
+        <section class="oddc-sub oddc-past-sub">
+          <div class="wrap">
+            <div class="section-head">
+              <span class="eyebrow">Past speakers · ODDference 2026</span>
+              <h2>Who joined us last time.</h2>
+            </div>
+          </div>
+          <div class="oddc-past">
+            <div class="oddc-past-track">
+              {[false, true].map((copy) => (
+                <ul class="oddc-past-list" aria-hidden={copy ? 'true' : undefined}>
+                  {pastSpeakers.map((p) => (
+                    <li class="oddc-past-card">
+                      {p.image && <Image src={p.image} alt="" width={360} />}
+                      <span class="oddc-past-name">{p.name}</span>
+                      <span class="oddc-past-role">
+                        {p.role}
+                        {p.organisation && `, ${p.organisation}`}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              ))}
+            </div>
+          </div>
+        </section>
+      )
+    }
 
     <!-- 3. The three selling points — major editorial blocks, not FeatureGrid
          cards: each gets real width and, where a real archive photo fits, its
@@ -160,23 +234,6 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
       )
     }
 
-    <!-- 4. Past speakers — ten real ODDference 2026 speakers, 5 × 2. Renders
-         nothing if it is ever emptied out (kept for a future edition's own
-         roster, same convention as programme/aftermovie/partners). -->
-    {
-      page.speakers && page.speakers.length > 0 && (
-        <section class="oddc-sub">
-          <div class="wrap flow">
-            <div class="section-head">
-              <span class="eyebrow">Past speakers · ODDference 2026</span>
-              <h2>Some of the people who joined us last time.</h2>
-            </div>
-            <PersonGrid items={page.speakers} />
-          </div>
-        </section>
-      )
-    }
-
     {
       /* 5. Session highlights — what was actually discussed, which is the
          half of the 2026 proof a roster of names can't carry. Page-scoped
@@ -221,7 +278,7 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
           <div class="oddc-convert-tickets flow">
             <div class="section-head">
               <span class="eyebrow">ODDference 2027</span>
-              <h2>Be there before you know the line-up.</h2>
+              <h2>Get in before the rest of the line-up lands.</h2>
             </div>
             {page.tickets && page.tickets.length > 0 && <PricingGrid items={page.tickets} />}
           </div>
@@ -369,17 +426,143 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
     }
   }
 
-  /* 5. Session highlights — five, as a ruled list directly under the
-     speakers (2026-09-17; was twelve in a two-column grid of tall cells).
-     The section follows the speaker grid with no top padding of its own, so
-     the two read as one block of 2026 proof. An <ol>: a deliberate
+  /* 2b. The 2027 speaker cloud. Names share a baseline per row, big and
+     small alternating by position; the tag sits under each name. Phones
+     step both sizes down one rung so a long name breaks at its space, not
+     mid-word. */
+  .oddc-cloud {
+    list-style: none;
+    margin-block-end: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: baseline;
+    gap: var(--space-8) var(--space-12);
+    text-align: center;
+  }
+  .oddc-cloud a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    text-decoration: none;
+    color: inherit;
+  }
+  .oddc-cloud-name {
+    font: var(--text-display);
+    letter-spacing: var(--tracking-heading);
+    color: var(--color-paper);
+    text-wrap: balance;
+    overflow-wrap: break-word;
+    transition: color var(--duration-fast) ease;
+  }
+  .oddc-cloud .is-big .oddc-cloud-name {
+    font: var(--text-hero);
+    letter-spacing: var(--tracking-heading);
+  }
+  .oddc-cloud-tag {
+    font: var(--text-small);
+    letter-spacing: var(--tracking-eyebrow);
+    text-transform: uppercase;
+    color: var(--color-paper-40);
+  }
+  .oddc-cloud a:hover .oddc-cloud-name,
+  .oddc-cloud a:focus-visible .oddc-cloud-name {
+    color: var(--color-signal-bright);
+  }
+  .oddc-cloud-more {
+    font: var(--text-heading);
+    letter-spacing: var(--tracking-heading);
+    color: var(--color-signal-bright);
+  }
+  @media (max-width: 640px) {
+    .oddc-cloud {
+      gap: var(--space-6) var(--space-8);
+    }
+    .oddc-cloud-name {
+      font-size: var(--font-size-heading);
+    }
+    .oddc-cloud .is-big .oddc-cloud-name {
+      font-size: var(--font-size-display);
+    }
+  }
+
+  /* 2c. The 2026 banner. Each copy of the list carries its own trailing gap,
+     so moving the track by -50% (one copy) loops without a seam. Edges fade
+     out rather than cut. */
+  .oddc-past {
+    margin-top: var(--space-content);
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+  }
+  .oddc-past-track {
+    display: flex;
+    width: max-content;
+  }
+  .oddc-past-list {
+    display: flex;
+    gap: var(--space-grid);
+    margin: 0;
+    padding: 0 var(--space-grid) 0 0;
+    list-style: none;
+  }
+  .oddc-past-card {
+    flex: none;
+    width: 11rem;
+  }
+  .oddc-past-card :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    background: var(--swatch-ink);
+    filter: contrast(1.05) saturate(1.1) grayscale(0.15);
+  }
+  .oddc-past-name {
+    display: block;
+    margin-top: var(--space-3);
+    font: var(--text-heading);
+    font-size: var(--font-size-body);
+    letter-spacing: var(--tracking-heading);
+    color: var(--color-paper);
+  }
+  .oddc-past-role {
+    display: block;
+    margin-top: 0.25rem;
+    font: var(--text-small);
+    color: var(--color-paper-40);
+  }
+  @media (max-width: 640px) {
+    .oddc-past-card {
+      width: 9rem;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .oddc-past-track {
+      /* marquee-right reversed runs 0 → -50%: the row moves right to left. */
+      animation: marquee-right 50s linear infinite reverse;
+    }
+    .oddc-past:hover .oddc-past-track {
+      animation-play-state: paused;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .oddc-past {
+      overflow-x: auto;
+    }
+    .oddc-past-list[aria-hidden='true'] {
+      display: none;
+    }
+  }
+
+  /* 5. Session highlights — five, as a ruled list (2026-09-17; was twelve
+     in a two-column grid of tall cells). An <ol>: a deliberate
      selection in a deliberate order. Titles are Forta at Body, like Media's
      resource rows: at Heading size a phone column broke every title into
      four or five lines. Above 1024px format + speakers sit beside the
      title; at 1024px and below they stack under it. */
-  .oddc-sessions-sub {
-    padding-top: 0;
-  }
   .oddc-sessions {
     list-style: none;
     /* Block-end only: the top is the wrap's flow step, which `margin: 0`

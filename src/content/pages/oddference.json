@@ -109,6 +109,11 @@
       "image": "../../assets/speakers/anna-brchisky.png"
     }
   ],
+  "lineupIntro": {
+    "eyebrow": "ODDference 2027 · Confirmed so far",
+    "headline": "They said yes.",
+    "more": "+ more on the way"
+  },
   "sessionHighlights": [
     {
       "format": "With",
