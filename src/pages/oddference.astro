@@ -37,6 +37,7 @@
 import { Image } from 'astro:assets';
 import { getEntry } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
+import { oddference2027 } from '../components/media/structured-data';
 import SubpageFrame from '../components/sections/SubpageFrame.astro';
 import AftermovieFeature from '../components/sections/AftermovieFeature.astro';
 import FullbleedVideoHero from '../components/sections/FullbleedVideoHero.astro';
@@ -54,9 +55,18 @@ if (!entry || entry.data._template !== 'oddference')
 const page = entry.data;
 if (!page.heroMedia.video || !page.heroMedia.poster)
   throw new Error('oddference.json is missing required fullbleed-video hero fields');
+
+// Page-level JSON-LD (2026-12-02); see components/media/structured-data.ts.
+const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? '';
+const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.ogImage)];
 ---
 
-<Layout title={page.seo.title} description={page.seo.description} ogImage={page.seo.ogImage}>
+<Layout
+  title={page.seo.title}
+  description={page.seo.description}
+  ogImage={page.seo.ogImage}
+  structuredData={structuredData}
+>
   <SubpageFrame slug={page._slug} railLeft={page.railLeft} railRight={page.railRight}>
     <!-- 1. Hero: ODDference mark + a short positioning line (the page's one
          h1), and Get your ticket / Partner with ODDference right in the

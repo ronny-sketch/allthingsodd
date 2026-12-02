@@ -158,7 +158,7 @@
       ],
       "status": "Sold out",
       "ctaLabel": "See ticket details",
-      "href": "/tickets",
+      "href": "/tickets/",
       "locked": true,
       "badgeLabel": "Until 1 Dec 2026 or sold out",
       "noteLink": {

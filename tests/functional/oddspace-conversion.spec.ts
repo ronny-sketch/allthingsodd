@@ -283,6 +283,6 @@ test('the ODDstudio card links to the studio page from both ODDspace pages', asy
     await expect(
       page.getByRole('link', { name: 'Learn more about ODDstudio' }).first(),
       `${route} lost its ODDstudio button`,
-    ).toHaveAttribute('href', '/oddstudio');
+    ).toHaveAttribute('href', '/oddstudio/');
   }
 });
