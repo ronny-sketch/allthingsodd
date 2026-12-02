@@ -7,7 +7,8 @@ import { CATALOG_ROUTE, catalogBody } from '../catalog-fixture';
 const oddference: { tickets?: { syncSlug?: string; badgeLabel?: string }[] } = JSON.parse(
   readFileSync(new URL('../../src/content/pages/oddference.json', import.meta.url), 'utf8'),
 );
-const blindBirdBadge = oddference.tickets?.find((t) => t.syncSlug === 'blind-bird')?.badgeLabel;
+const badgeOf = (slug: string) => oddference.tickets?.find((t) => t.syncSlug === slug)?.badgeLabel;
+const blindBirdBadge = badgeOf('blind-bird');
 
 // The /oddference marketing page's ticket block must never be a second
 // source of truth for price or sale state. On main @ 3a656fe it was: the
@@ -120,7 +121,10 @@ test('the sale-phase boundary moves the conversion emphasis with it', async ({ p
   const early = page.locator('[data-ticket-slug="early-bird"]');
   await expect(early.locator('.pricing-status')).toHaveText('On sale now');
   await expect(early.locator('a.pill')).toHaveText('Buy Early Bird');
+  // Its own deadline, not the "Recommended" fallback (2026-12-02).
   await expect(early.locator('.pricing-badge')).toBeVisible();
+  expect(badgeOf('early-bird')).toMatch(/^Until \d{1,2} \w+/);
+  await expect(early.locator('.pricing-badge')).toHaveText(badgeOf('early-bird')!);
 });
 
 test('a sold-out active tier is never sold as available', async ({ page }) => {
@@ -225,11 +229,12 @@ test('the catalog opening a tier makes its button real again', async ({ page }) 
   // the content holds.
   await expect(cta).toHaveAttribute('href', '/tickets/');
 
-  // A closed tier is *not* the same as an upcoming one — it must stay at
-  // full contrast, because "you missed it" is the thing the reader needs.
+  // A closed tier greys out like an upcoming one (Ronny, 2026-12-02): there
+  // is nothing to buy there, and its "Sold out" line says why.
   const blindBird = page.locator('[data-ticket-slug="blind-bird"]');
-  await expect(blindBird).not.toHaveClass(/is-locked/);
-  await expect(blindBird.locator('a.pill')).toBeVisible();
+  await expect(blindBird).toHaveClass(/is-locked/);
+  await expect(blindBird.locator('.pricing-status')).toHaveText('Sold out');
+  await expect(blindBird.locator('a.pill')).toBeHidden();
 });
 
 test('an unreachable backend leaves an honest page, not a broken one', async ({ page }) => {
@@ -244,7 +249,10 @@ test('an unreachable backend leaves an honest page, not a broken one', async ({ 
   await expect(page.locator('[data-ticket-slug="blind-bird"] .pricing-price-note')).toHaveText(
     '+ VAT 25.5%',
   );
-  await expect(page.locator('[data-ticket-slug="blind-bird"] a.pill')).toBeVisible();
+  // Blind Bird ended on 2026-12-01; the fallback sells Early Bird.
+  await expect(page.locator('[data-ticket-slug="blind-bird"]')).toHaveClass(/is-locked/);
+  await expect(page.locator('[data-ticket-slug="early-bird"] .pricing-status')).toBeHidden();
+  await expect(page.locator('[data-ticket-slug="early-bird"] a.pill')).toBeVisible();
 });
 
 test('the build-time fallback still matches the live catalog', async ({ page, request }) => {

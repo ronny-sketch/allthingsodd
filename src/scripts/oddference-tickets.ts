@@ -74,7 +74,9 @@ function applyEditorialCopy(card: HTMLElement, tt?: CatalogTicketType): void {
 
   if (slug === 'early-bird') {
     setText(card.querySelector('.pricing-desc'), 'For those joining us a little later.');
-    if (!tt || tt.status === 'upcoming') {
+    // Only on the catalog's word: the build-time fallback has Early Bird on
+    // sale since Blind Bird ended (2026-12-01).
+    if (tt?.status === 'upcoming') {
       setText(card.querySelector('.pricing-status'), 'Available after Blind Bird');
     }
   }
@@ -137,15 +139,15 @@ function applyTier(
   }
 
   // The active tier gets the conversion emphasis (solid CTA + the badge);
-  // every other tier is locked — a real price the reader can read, with an
-  // inert CTA, because there is nothing for them to buy there yet. Pill's
-  // own classes are reused rather than restyled — see PricingGrid.astro.
-  //
-  // `upcoming` is narrower than `!isActive` on purpose: a sold-out or
-  // closed tier is also not purchasable, but dimming it would hide the one
-  // thing a reader needs to see (that they have missed it). Only a tier
-  // whose sale has not started yet gets the "later" treatment.
-  const upcoming = tt.status === 'upcoming';
+  // every tier with nothing to buy is locked — dimmed, its CTA hidden — the
+  // same way: not on sale yet, or sold out / ended. Until 2026-12-02 a
+  // sold-out tier stayed at full contrast ("you missed it"); Ronny asked for
+  // Blind Bird to grey out like Regular once it ended, and the "Sold out"
+  // status line already says the missing part. The one exception is an
+  // active tier while the whole sale is closed: it reads "Not yet on sale"
+  // and stays bright. Pill's own classes are reused rather than restyled —
+  // see PricingGrid.astro.
+  const locked = !isActive && !(tt.status === 'active' && !salesOpen);
   const cta = card.querySelector<HTMLAnchorElement>('a.pill');
   if (cta) {
     // Never the word "buy" while the checkout cannot take a card. The link
@@ -158,7 +160,7 @@ function applyTier(
     // authority here, so a tier it has just opened must become a real,
     // focusable link, not merely a brighter-looking one. See Pill.astro's
     // `ariaDisabled` prop for why this stays an <a> throughout.
-    if (upcoming) {
+    if (locked) {
       cta.setAttribute('aria-disabled', 'true');
       cta.setAttribute('tabindex', '-1');
     } else {
@@ -168,7 +170,7 @@ function applyTier(
   }
 
   card.classList.toggle('is-recommended', isActive);
-  card.classList.toggle('is-locked', upcoming);
+  card.classList.toggle('is-locked', locked);
   // Only the badge's *visibility* is backend-owned. Its text is editorial
   // (ODDference's is a sale deadline — "Available until 1 Nov 2026"), lives
   // in oddference.json and is rendered at build time, so it is deliberately
