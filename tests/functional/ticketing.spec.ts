@@ -335,6 +335,76 @@ test.describe('/tickets/checkout', () => {
     expect(errors, `console/page errors: ${errors.join('; ')}`).toEqual([]);
   });
 
+  test('card path sends the company fields to the Worker only while "Buying as a company" is ticked', async ({
+    page,
+  }) => {
+    await page.route(/challenges\.cloudflare\.com/, (route) =>
+      route.fulfill({ status: 200, contentType: 'text/javascript', body: '' }),
+    );
+    await mockCatalog(page);
+    // An error answer, so Stripe never loads.
+    const posted: Array<{ buyer: Record<string, string> }> = [];
+    await page.route(`${API_BASE}/api/tickets/checkout`, async (route) => {
+      posted.push(route.request().postDataJSON());
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({ ok: false, message: 'Test: no checkout.' }),
+      });
+    });
+    await page.addInitScript(
+      (cart) => {
+        if (!sessionStorage.getItem('seeded')) {
+          localStorage.setItem('odd_tickets_cart_v1', JSON.stringify(cart));
+          sessionStorage.setItem('seeded', '1');
+        }
+      },
+      { tt_blind_bird: 1 },
+    );
+    await page.goto('/tickets/checkout');
+    await page.waitForLoadState('load');
+
+    await page.locator('#tixc-first-name').fill('Test');
+    await page.locator('#tixc-last-name').fill('Buyer');
+    await page.locator('#tixc-email').fill('buyer@example.com');
+    await page.locator('#tixc-phone').fill('+358 40 123 4567');
+    await page.locator('#tixc-company-toggle').check();
+    await page.locator('#tixc-company').fill('Acme Oy');
+    await page.locator('#tixc-vat').fill('1234567-8');
+    await page.locator('#tixc-address').fill('Hämeentie 62');
+    await page.locator('#tixc-postal-code').fill('00500');
+    await page.locator('#tixc-city').fill('Helsinki');
+    await page.locator('#tixc-country').fill('Finland');
+    await page.locator('#tixcContinueBtn').click();
+    await expect(page.locator('#tixcPaymentError')).toHaveText('Test: no checkout.');
+
+    expect(posted).toHaveLength(1);
+    expect(posted[0].buyer).toMatchObject({
+      companyName: 'Acme Oy',
+      vatId: '1234567-8',
+      billingAddress: 'Hämeentie 62',
+      billingPostalCode: '00500',
+      billingCity: 'Helsinki',
+      billingCountry: 'Finland',
+    });
+
+    // Unticked: the typed values stay in the form but none of them is sent.
+    await page.locator('#tixc-company-toggle').uncheck();
+    await page.locator('#tixcContinueBtn').click();
+    await expect.poll(() => posted.length).toBe(2);
+    const keys = Object.keys(posted[1].buyer);
+    for (const key of [
+      'companyName',
+      'vatId',
+      'billingAddress',
+      'billingPostalCode',
+      'billingCity',
+      'billingCountry',
+    ]) {
+      expect(keys).not.toContain(key);
+    }
+  });
+
   test('is noindex', async ({ page }) => {
     await page.goto('/tickets/checkout');
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);

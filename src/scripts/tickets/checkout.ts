@@ -110,6 +110,14 @@ if (
     `;
   }
 
+  // Country is prefilled, so it only counts once something else is typed.
+  const address = (f: Record<string, string>): string => {
+    const lines = [f.billingAddress, `${f.billingPostalCode} ${f.billingCity}`.trim()].filter(
+      Boolean,
+    );
+    return lines.length ? [...lines, f.billingCountry].filter(Boolean).join(', ') : '-';
+  };
+
   // The invoice request is the cart itself (the summary beside the form
   // shows exactly what is asked for), sent as the message of a /api/contact
   // submission; name and email go in their own fields. No invoicing backend
@@ -135,7 +143,7 @@ if (
       `Phone: ${fields.phone}`,
       `Company: ${fields.companyName || '-'}`,
       `VAT or Business ID: ${fields.vatId || '-'}`,
-      `Address: ${[fields.billingAddress, `${fields.billingPostalCode} ${fields.billingCity}`.trim(), fields.billingCountry].filter(Boolean).join(', ') || '-'}`,
+      `Address: ${address(fields)}`,
       `Billing details: ${fields.invoiceDetails || '-'}`,
     ].join(' | ');
   }
