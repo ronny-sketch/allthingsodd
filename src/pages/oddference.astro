@@ -474,6 +474,7 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
   .spk-card {
     aspect-ratio: 4 / 5;
     perspective: 1600px;
+    container-type: inline-size;
   }
   .spk-flip {
     position: relative;
@@ -553,9 +554,11 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
     color: var(--color-paper);
     text-wrap: balance;
   }
+  /* Bigger than a photo card's name, but sized to the card: "FERDINANDO"
+     has to fit one line of the narrowest card. */
   .spk-front.no-photo .spk-name {
-    font: var(--text-display);
-    letter-spacing: var(--tracking-heading);
+    font-size: clamp(1.75rem, 10cqi, 2.75rem);
+    overflow-wrap: break-word;
   }
   .spk-tag {
     margin: var(--space-2) 0 0;
@@ -583,6 +586,17 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
     margin: 0;
     font: var(--text-body);
     color: var(--color-paper-80);
+  }
+  /* Narrow cards (2-up tablets, small phones, laptops): the bio steps down to
+     Small so the back never clips. */
+  @container (max-width: 22.5rem) {
+    .spk-bio {
+      font: var(--text-small);
+    }
+    .spk-back {
+      gap: var(--space-3);
+      padding: var(--space-5);
+    }
   }
   .spk-link {
     margin-top: auto;
