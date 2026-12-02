@@ -21,7 +21,7 @@
 // section rather than a spinner. This only ever *corrects* it.
 import { fetchCatalog, type CatalogTicketType } from './tickets/api';
 import { formatMinor, vatSuffix } from './tickets/money';
-import { EVENT_SLUG, salesEnabled } from './tickets/config';
+import { EVENT_SLUG, salesEnabled, ticketDisplayDescription, ticketDisplayName } from './tickets/config';
 
 const STATUS_LABEL: Record<CatalogTicketType['status'], string> = {
   active: 'On sale now',
@@ -46,14 +46,15 @@ function setText(el: Element | null, value: string): void {
 // intentionally exact-string mappings: if the backend changes an inclusion,
 // the new backend text wins instead of being hidden by stale marketing copy.
 function applyEditorialCopy(card: HTMLElement, tt?: CatalogTicketType): void {
-  const slug = card.dataset.ticketSlug;
+  const slug = card.dataset.ticketSlug ?? '';
+  if (slug === 'regular') {
+    setText(card.querySelector('.pricing-name'), ticketDisplayName(slug, tt?.name ?? 'Regular Ticket'));
+  }
+  const description = ticketDisplayDescription(slug, tt?.description ?? '');
+  if (description) setText(card.querySelector('.pricing-desc'), description);
 
   if (slug === 'blind-bird') {
     setText(card.querySelector('.pricing-audience'), 'The lowest price');
-    setText(
-      card.querySelector('.pricing-desc'),
-      'Commit early and get ODDference 2027 at the lowest price it will be sold for.',
-    );
     setText(
       card.querySelector('.pricing-note-link'),
       'Questions before booking? Email hello@oddfest.co',
@@ -73,7 +74,6 @@ function applyEditorialCopy(card: HTMLElement, tt?: CatalogTicketType): void {
   }
 
   if (slug === 'early-bird') {
-    setText(card.querySelector('.pricing-desc'), 'For those joining us a little later.');
     // Only on the catalog's word: the build-time fallback has Early Bird on
     // sale since Blind Bird ended (2026-12-01).
     if (tt?.status === 'upcoming') {
@@ -82,7 +82,6 @@ function applyEditorialCopy(card: HTMLElement, tt?: CatalogTicketType): void {
   }
 
   if (slug === 'regular') {
-    setText(card.querySelector('.pricing-desc'), 'The standard ODDference 2027 ticket.');
     if (!tt || tt.status === 'upcoming') {
       setText(card.querySelector('.pricing-status'), 'Available later');
     }
@@ -153,7 +152,7 @@ function applyTier(
     // Never the word "buy" while the checkout cannot take a card. The link
     // still goes to /tickets, which publishes the prices and the invoice
     // route either way.
-    setText(cta, isActive ? `Buy ${tt.name}` : salesOpen ? 'See tickets' : 'See ticket details');
+    setText(cta, isActive ? `Buy ${ticketDisplayName(tt.slug, tt.name)}` : salesOpen ? 'See tickets' : 'See ticket details');
     cta.classList.toggle('pill-solid', isActive);
     cta.classList.toggle('pill-outline', !isActive);
     // Both attributes together, in both directions — the catalog is the
