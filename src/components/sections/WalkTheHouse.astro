@@ -250,9 +250,12 @@ const points: Record<Stop['id'], [number, number][]> = {
   .wth-level {
     cursor: pointer;
   }
+  /* fill-opacity, not opacity: an unlit level is a drawing at rest, and the
+     reveal spec rightly reads any element at opacity 0 as content that never
+     appeared. */
   .wth-glow {
     fill: url('#wth-glow');
-    opacity: 0;
+    fill-opacity: 0;
   }
   .wth-glow-in {
     stop-color: var(--color-ultraviolet);
@@ -267,7 +270,7 @@ const points: Record<Stop['id'], [number, number][]> = {
     opacity: 0.22;
   }
   .wth-level.is-active .wth-glow {
-    opacity: 1;
+    fill-opacity: 1;
   }
   .wth-level.is-active .wth-box {
     stroke: var(--color-paper);
@@ -285,6 +288,7 @@ const points: Record<Stop['id'], [number, number][]> = {
     .wth-line {
       transition:
         opacity var(--duration-slow) ease,
+        fill-opacity var(--duration-slow) ease,
         stroke var(--duration-base) ease;
     }
     .wth-level.is-active .wth-pt {
