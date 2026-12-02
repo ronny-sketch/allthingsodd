@@ -22,6 +22,7 @@
 //
 // See docs/analytics.md for what each one is used to answer.
 import type { CatalogTicketType } from './api';
+import { ticketDisplayName } from './config';
 
 /** GA4 monetary parameters are major units. Everything else in the ticket
  *  stack is minor units, and mixing the two silently reports EUR 4,500 as
@@ -41,7 +42,7 @@ export interface GaItem {
 export function itemFor(tt: CatalogTicketType, quantity: number, eventSlug: string): GaItem {
   return {
     item_id: tt.slug,
-    item_name: tt.name,
+    item_name: ticketDisplayName(tt.slug, tt.name),
     item_category: eventSlug,
     price: toMajor(tt.displayPriceMinor),
     quantity,

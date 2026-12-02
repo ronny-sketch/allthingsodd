@@ -1483,11 +1483,17 @@
     "where": "ODDspace, Teollisuuskatu 9D, 00510 Helsinki",
     "link": {
       "label": "Find ODDspace",
-      "href": "/oddspace"
+      "href": "/oddspace/"
     }
   },
   "participateTitle": "What comes next",
   "participate": [
+    {
+      "eyebrow": "Next ODDfest · 19–25 April",
+      "title": "Helsinki’s creative week is back. Bring something to it.",
+      "linkLabel": "Submit an event idea →",
+      "href": "/oddfest/#creative-week-form"
+    },
     {
       "eyebrow": "Be first in line",
       "title": "Whatever comes next, hear it first.",
@@ -1504,7 +1510,7 @@
       "eyebrow": "The work continues",
       "title": "The festival may be over. But the space never closes.",
       "linkLabel": "Become a member at ODDspace →",
-      "href": "/oddspace/membership"
+      "href": "/oddspace/membership/"
     }
   ],
   "signoff": {

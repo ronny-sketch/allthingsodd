@@ -1115,6 +1115,10 @@ const pages = defineCollection({
         // sense; it's populated for this rebuild (10 confirmed 2026
         // speakers with real photos).
         speakers: z.array(personItem).optional(),
+        // The 2027 speaker cloud's words (2026-12-02). The names are not here:
+        // they are `lineup.speakers` in oddference-speakers.json, the one list
+        // of speakers who have said yes, so the two pages cannot disagree.
+        lineupIntro: z.object({ eyebrow: z.string(), headline: z.string(), more: z.string() }),
         // Kept for a real future 2027 programme (ProgrammeList is exactly
         // what it'll need) — ships empty, same "don't invent it" rule as
         // oddfest.examples. Not rendered while empty.
@@ -1235,6 +1239,14 @@ const pages = defineCollection({
           speakers: z.array(
             featureCard.extend({
               link: z.object({ label: z.string(), href: z.string().url() }).optional(),
+              // The front of the speaker's card on /oddference: their most
+              // telling title. `body` is the back. Both come from the speaker
+              // form (Aki's "ODDference 2027 Speaker … Assets Form") where
+              // the speaker filled it in.
+              tag: z.string(),
+              // Their own headshot from the speaker form. No photo yet = a
+              // typographic card.
+              image: image().optional(),
             }),
           ),
         }),

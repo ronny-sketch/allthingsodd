@@ -76,7 +76,7 @@ test('ODDspace carries the carve-out and routes to the studio page', async ({ pa
 
   // The button Ronny asked for, and the card link beside it — both must
   // actually resolve, not just render.
-  const calloutLink = callout.locator('a[href="/oddstudio"]');
+  const calloutLink = callout.locator('a[href="/oddstudio/"]');
   await expect(calloutLink).toBeVisible();
 
   await calloutLink.click();
