@@ -192,8 +192,10 @@ test.describe('/oddference with the sale closed', () => {
     const page = await ctx.newPage();
     await page.goto('/oddference/');
     // No status at all: the HTML can't know if the sale is open or sold out,
-    // and "Not yet on sale" was false once it opened (19.10.2026).
-    const card = page.locator('[data-ticket-slug="blind-bird"]');
+    // and "Not yet on sale" was false once it opened (19.10.2026). The live
+    // tier is Early Bird since Blind Bird ended (1.12.2026); Blind Bird's
+    // "Sold out" is final, so the fallback may say it.
+    const card = page.locator('[data-ticket-slug="early-bird"]');
     await expect(card.locator('.pricing-status')).toBeHidden();
     await expect(card.locator('a.pill')).toHaveText('See ticket details');
     await ctx.close();
