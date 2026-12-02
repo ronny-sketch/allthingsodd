@@ -4,6 +4,7 @@
 // section: the backend re-validates everything at checkout time regardless
 // of what's stored here.
 import type { CatalogTicketType } from './api';
+import { ticketDisplayName } from './config';
 
 const STORAGE_KEY = 'odd_tickets_cart_v1';
 
@@ -58,19 +59,19 @@ export function revalidateCart(cart: Cart, ticketTypes: CatalogTicketType[]): Re
     if (!tt || tt.status !== 'active') {
       changed = true;
       messages.push(
-        `${tt?.name ?? 'A ticket in your cart'} is no longer available. We removed it.`,
+        `${tt ? ticketDisplayName(tt.slug, tt.name) : 'A ticket in your cart'} is no longer available. We removed it.`,
       );
       continue;
     }
     const clamped = Math.min(qty, tt.availableToPurchase);
     if (clamped <= 0) {
       changed = true;
-      messages.push(`${tt.name} sold out while your cart was inactive. We removed it.`);
+      messages.push(`${ticketDisplayName(tt.slug, tt.name)} sold out while your cart was inactive. We removed it.`);
       continue;
     }
     if (clamped < qty) {
       changed = true;
-      messages.push(`Only ${clamped} × ${tt.name} left — we updated your order.`);
+      messages.push(`Only ${clamped} × ${ticketDisplayName(tt.slug, tt.name)} left — we updated your order.`);
     }
     next[id] = clamped;
   }

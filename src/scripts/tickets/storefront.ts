@@ -8,7 +8,7 @@
 import { fetchCatalog, type CatalogTicketType } from './api';
 import { loadCart, saveCart, revalidateCart, cartTotalQuantity, type Cart } from './cart';
 import { formatMinor, formatRate, previewOrder, vatSuffix, type OrderPreview } from './money';
-import { EVENT_SLUG, salesEnabled } from './config';
+import { EVENT_SLUG, salesEnabled, ticketDisplayName, ticketDisplayDescription } from './config';
 import { trackEvent } from '../analytics';
 import { itemFor, toMajor } from './ecommerce';
 
@@ -20,23 +20,10 @@ const STATUS_LABEL: Record<CatalogTicketType['status'], string> = {
   hidden: '',
 };
 
-// Editorial wording for the three public 2027 tiers. Price, actual sale
-// state and availability remain backend-owned; this only keeps the ticket
-// storefront aligned with the wording on the ODDference landing page.
-const DESCRIPTION_BY_SLUG: Record<string, string> = {
-  'blind-bird': 'Commit early and get ODDference 2027 at the lowest price it will be sold for.',
-  'early-bird': 'For those joining us a little later.',
-  regular: 'The standard ODDference 2027 ticket.',
-};
-
 const BENEFIT_COPY = new Map<string, string>([
   ['The lowest price ODDference 2027 will be sold at', 'Our lowest ticket price — guaranteed'],
   ["First to know the 2027 programme as it's confirmed", 'Programme updates as they’re announced'],
 ]);
-
-function descriptionFor(tt: CatalogTicketType): string {
-  return DESCRIPTION_BY_SLUG[tt.slug] ?? tt.description;
-}
 
 function benefitsFor(tt: CatalogTicketType): string[] {
   if (tt.slug !== 'blind-bird') return tt.benefits;
@@ -147,18 +134,18 @@ if (
           ? `<ul class="tix-row-benefits">${benefits.map((b) => `<li>${escapeHtml(b)}</li>`).join('')}</ul>`
           : '';
         const actionHtml = isActive
-          ? `<div class="tix-stepper" role="group" aria-label="Quantity of ${escapeHtml(tt.name)}">
-              <button type="button" class="tix-stepper-btn" data-action="decrease" data-id="${tt.id}" aria-label="Decrease quantity of ${escapeHtml(tt.name)}" ${qty <= 0 ? 'disabled' : ''}>−</button>
+          ? `<div class="tix-stepper" role="group" aria-label="Quantity of ${escapeHtml(ticketDisplayName(tt.slug, tt.name))}">
+              <button type="button" class="tix-stepper-btn" data-action="decrease" data-id="${tt.id}" aria-label="Decrease quantity of ${escapeHtml(ticketDisplayName(tt.slug, tt.name))}" ${qty <= 0 ? 'disabled' : ''}>−</button>
               <span class="tix-stepper-qty" data-role="qty" data-id="${tt.id}">${qty}</span>
-              <button type="button" class="tix-stepper-btn" data-action="increase" data-id="${tt.id}" aria-label="Increase quantity of ${escapeHtml(tt.name)}" ${qty >= tt.availableToPurchase ? 'disabled' : ''}>+</button>
+              <button type="button" class="tix-stepper-btn" data-action="increase" data-id="${tt.id}" aria-label="Increase quantity of ${escapeHtml(ticketDisplayName(tt.slug, tt.name))}" ${qty >= tt.availableToPurchase ? 'disabled' : ''}>+</button>
             </div>`
           : `<span class="tix-status-badge">${statusLabelFor(tt)}</span>`;
 
         return `<div class="tix-row ${dimmed ? 'is-inactive' : ''}" data-ticket-id="${tt.id}">
           <div class="tix-row-main">
             <div class="tix-row-info">
-              <span class="tix-row-name">${escapeHtml(tt.name)}</span>
-              <p class="tix-row-desc">${escapeHtml(descriptionFor(tt))}</p>
+              <span class="tix-row-name">${escapeHtml(ticketDisplayName(tt.slug, tt.name))}</span>
+              <p class="tix-row-desc">${escapeHtml(ticketDisplayDescription(tt.slug, tt.description))}</p>
               ${benefitsHtml}
             </div>
             ${priceHtml}
@@ -179,7 +166,7 @@ if (
         const tt = ticketById(id);
         if (!tt) return '';
         return `<div class="tix-summary-line">
-          <span>${qty} × ${escapeHtml(tt.name)}</span>
+          <span>${qty} × ${escapeHtml(ticketDisplayName(tt.slug, tt.name))}</span>
           <span>${formatMinor(lineTotal(id, qty), tt.currency)}</span>
         </div>`;
       })
@@ -267,7 +254,7 @@ if (
     else cart[id] = clamped;
     saveCart(cart);
     render();
-    cartStatus.textContent = `${tt.name} quantity: ${clamped}. Cart total: ${formatMinor(cartTotal(), currency)}.`;
+    cartStatus.textContent = `${ticketDisplayName(tt.slug, tt.name)} quantity: ${clamped}. Cart total: ${formatMinor(cartTotal(), currency)}.`;
     // GA4's add_to_cart/remove_from_cart carry the change, not the new
     // total. A stepper that goes 2 -> 1 is one removal, not one addition of
     // one; reporting the absolute quantity is how a cart's contents end up

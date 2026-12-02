@@ -153,7 +153,7 @@
       "name": "Blind Bird",
       "syncSlug": "blind-bird",
       "audience": "The lowest price",
-      "description": "Commit early for the lowest ODDference 2027 ticket price.",
+      "description": "For those who believed in ODDference before the full picture emerged.",
       "price": "€299",
       "priceNote": "+ VAT 25.5%",
       "benefits": [
@@ -175,7 +175,7 @@
       "name": "Early Bird",
       "syncSlug": "early-bird",
       "audience": "The second tier",
-      "description": "The next price tier after Blind Bird.",
+      "description": "Secure your place early and save €100 compared to the regular ticket price.",
       "price": "€399",
       "priceNote": "+ VAT 25.5%",
       "benefits": [
@@ -187,10 +187,10 @@
       "badgeLabel": "Until 1 February"
     },
     {
-      "name": "Regular Ticket",
+      "name": "ODD Bird",
       "syncSlug": "regular",
-      "audience": "Full price",
-      "description": "The standard ODDference 2027 ticket.",
+      "audience": "Regular price",
+      "description": "Your ticket to two days of unexpected perspectives and extraordinary encounters.",
       "price": "€499",
       "priceNote": "+ VAT 25.5%",
       "status": "Available later",

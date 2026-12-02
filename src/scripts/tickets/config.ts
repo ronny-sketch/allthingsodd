@@ -65,3 +65,20 @@ export function salesEnabled(loc: { hostname: string; search: string }): boolean
   if (STRIPE_PUBLISHABLE_KEY.startsWith('pk_live_')) return true;
   return !PUBLIC_HOSTS.includes(loc.hostname);
 }
+
+// Editorial tier labels. Growth OS remains authoritative for ticket IDs,
+// prices, VAT, availability and inclusions. Regular's backend name must also
+// be updated separately so payment receipts use the same public name.
+export const TICKET_DISPLAY_DESCRIPTIONS: Record<string, string> = {
+  'blind-bird': 'For those who believed in ODDference before the full picture emerged.',
+  'early-bird': 'Secure your place early and save €100 compared to the regular ticket price.',
+  regular: 'Your ticket to two days of unexpected perspectives and extraordinary encounters.',
+};
+
+export function ticketDisplayName(slug: string, catalogName: string): string {
+  return slug === 'regular' ? 'ODD Bird' : catalogName;
+}
+
+export function ticketDisplayDescription(slug: string, catalogDescription: string): string {
+  return TICKET_DISPLAY_DESCRIPTIONS[slug] ?? catalogDescription;
+}

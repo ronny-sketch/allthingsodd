@@ -291,3 +291,33 @@ test('the build-time fallback still matches the live catalog', async ({ page, re
     }
   }
 });
+
+
+test('approved Bird ticket copy stays consistent between ODDference and the ticket shop', async ({ page }) => {
+  await page.route(CATALOG_ROUTE, (route) =>
+    route.fulfill({ contentType: 'application/json', body: catalogBody() }),
+  );
+  await page.goto('/oddference');
+  await tickets(page);
+  await expect(page.locator('[data-ticket-slug="blind-bird"] .pricing-desc')).toHaveText(
+    'For those who believed in ODDference before the full picture emerged.',
+  );
+  await expect(page.locator('[data-ticket-slug="early-bird"] .pricing-desc')).toHaveText(
+    'Secure your place early and save €100 compared to the regular ticket price.',
+  );
+  const regular = page.locator('[data-ticket-slug="regular"]');
+  await expect(regular.locator('.pricing-name')).toHaveText('ODD Bird');
+  await expect(regular.locator('.pricing-desc')).toHaveText(
+    'Your ticket to two days of unexpected perspectives and extraordinary encounters.',
+  );
+
+  await page.goto('/tickets');
+  const row = page.locator('[data-ticket-id="tt_regular"]');
+  await expect(row.locator('.tix-row-name')).toHaveText('ODD Bird');
+  await expect(row.locator('.tix-row-desc')).toHaveText(
+    'Your ticket to two days of unexpected perspectives and extraordinary encounters.',
+  );
+  await expect(page.locator('[data-ticket-id="tt_early_bird"] .tix-row-desc')).toHaveText(
+    'Secure your place early and save €100 compared to the regular ticket price.',
+  );
+});

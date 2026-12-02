@@ -4,7 +4,7 @@
 import { fetchCatalog, createCheckout, type CatalogTicketType } from './api';
 import { loadCart, saveCart, revalidateCart, cartTotalQuantity, type Cart } from './cart';
 import { formatMinor, formatRate, previewOrder, type OrderPreview } from './money';
-import { EVENT_SLUG, STRIPE_PUBLISHABLE_KEY, salesEnabled } from './config';
+import { EVENT_SLUG, STRIPE_PUBLISHABLE_KEY, salesEnabled, ticketDisplayName } from './config';
 import { loadStripe, type EmbeddedCheckout } from './stripe-loader';
 import { captureSubmitSource } from '../utm';
 import { trackEvent } from '../analytics';
@@ -90,7 +90,7 @@ if (
         const tt = ticketById(id);
         if (!tt) return '';
         return `<div class="tixc-summary-line">
-          <span>${qty} × ${escapeHtml(tt.name)}</span>
+          <span>${qty} × ${escapeHtml(ticketDisplayName(tt.slug, tt.name))}</span>
           <span>${formatMinor(tt.displayPriceMinor * qty, tt.currency)}</span>
         </div>`;
       })
@@ -123,7 +123,7 @@ if (
       ...entries.map(([id, qty]) => {
         const tt = ticketById(id);
         return tt
-          ? `${qty} x ${tt.name}: ${formatMinor(tt.displayPriceMinor * qty, tt.currency)}`
+          ? `${qty} x ${ticketDisplayName(tt.slug, tt.name)}: ${formatMinor(tt.displayPriceMinor * qty, tt.currency)}`
           : `${qty} x ${id}`;
       }),
       ...totals.vat.map(
