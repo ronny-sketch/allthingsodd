@@ -476,6 +476,13 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
     perspective: 1600px;
     container-type: inline-size;
   }
+  /* 320px phones leave a ~208px card between the rails: taller, so the
+     longest back (Ada's) still fits. */
+  @media (max-width: 360px) {
+    .spk-card {
+      aspect-ratio: 1 / 2;
+    }
+  }
   .spk-flip {
     position: relative;
     height: 100%;
