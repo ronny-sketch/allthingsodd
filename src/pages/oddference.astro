@@ -115,9 +115,12 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
     />
 
     {
-      /* 2b. ODDference 2027, confirmed so far: a name cloud. Two sizes by
-         position, not by rank, so a new name simply joins the rhythm. Each
-         name links to the speaker's own site. */
+      /* 2b. ODDference 2027, confirmed so far, as cards (2026-12-02, Ronny):
+         the front is the speaker's own photo, name and most telling title;
+         the back is a short bio and their link, all from the speaker form.
+         The card turns as it scrolls up the screen (CSS scroll-driven, no
+         script); hover or keyboard focus turns it too. No photo yet = a
+         typographic front. */
       lineup.length > 0 && (
         <section class="oddc-sub">
           <div class="wrap flow">
@@ -125,17 +128,33 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
               <span class="eyebrow">{page.lineupIntro.eyebrow}</span>
               <h2>{page.lineupIntro.headline}</h2>
             </div>
-            <ul class="oddc-cloud reveal">
-              {lineup.map((s, i) => (
-                <li class={i % 2 === 0 ? 'is-big' : undefined}>
-                  <a href={s.link?.href} target="_blank" rel="noreferrer">
-                    <span class="oddc-cloud-name">{s.title}</span>
-                    <span class="oddc-cloud-tag">{s.tag}</span>
-                  </a>
+            <ul class="spk-cards">
+              {lineup.map((s) => (
+                <li class="spk-card">
+                  <div class="spk-flip">
+                    <div class={`spk-face spk-front ${s.image ? 'has-photo' : 'no-photo'}`}>
+                      {s.image && <Image src={s.image} alt="" width={720} />}
+                      <div class="spk-front-text">
+                        <h3 class="spk-name">{s.title}</h3>
+                        <p class="spk-tag">{s.tag}</p>
+                      </div>
+                    </div>
+                    <div class="spk-face spk-back">
+                      <p class="spk-back-name" aria-hidden="true">
+                        {s.title}
+                      </p>
+                      <p class="spk-bio">{s.body}</p>
+                      {s.link && (
+                        <a class="spk-link" href={s.link.href} target="_blank" rel="noreferrer">
+                          {s.link.label} ↗
+                        </a>
+                      )}
+                    </div>
+                  </div>
                 </li>
               ))}
-              <li class="oddc-cloud-more">{page.lineupIntro.more}</li>
             </ul>
+            <p class="spk-more">{page.lineupIntro.more}</p>
           </div>
         </section>
       )
@@ -426,66 +445,178 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
     }
   }
 
-  /* 2b. The 2027 speaker cloud. Names share a baseline per row, big and
-     small alternating by position; the tag sits under each name. Phones
-     step both sizes down one rung so a long name breaks at its space, not
-     mid-word. */
-  .oddc-cloud {
+  /* 2b. The 2027 speaker cards. Each card is a 4:5 box with two faces
+     back to back. Where the browser has scroll-driven animations (Chrome,
+     Edge, Safari 26), the turn is tied to the card's own trip up the screen:
+     the front holds while the card comes fully into view, it turns between
+     20 % and 50 % of its "contain" range, and the back stays up as it
+     leaves. Elsewhere, and on hover or keyboard focus, it turns on a
+     transition. Reduced motion: no turning animation; hover/focus swaps the
+     faces instantly. */
+  .spk-cards {
     list-style: none;
     margin-block-end: 0;
     padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: baseline;
-    gap: var(--space-8) var(--space-12);
-    text-align: center;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-grid);
   }
-  .oddc-cloud a {
+  @media (max-width: 1023px) {
+    .spk-cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 640px) {
+    .spk-cards {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .spk-card {
+    aspect-ratio: 4 / 5;
+    perspective: 1600px;
+    container-type: inline-size;
+  }
+  /* 320px phones leave a ~208px card between the rails: taller, so the
+     longest back (Ada's) still fits. */
+  @media (max-width: 360px) {
+    .spk-card {
+      aspect-ratio: 1 / 2;
+    }
+  }
+  .spk-flip {
+    position: relative;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .spk-card:hover .spk-flip,
+  .spk-card:focus-within .spk-flip {
+    transform: rotateY(180deg);
+  }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .spk-flip {
+        animation: spk-turn linear both;
+      }
+      /* Its own, more specific rule: in one rule the minifier folds view()
+         into the `animation` shorthand, which browsers reject outright. */
+      .spk-card .spk-flip {
+        animation-timeline: view();
+        animation-range: contain 20% contain 50%;
+      }
+    }
+  }
+  @keyframes spk-turn {
+    from {
+      transform: rotateY(0deg);
+    }
+    to {
+      transform: rotateY(180deg);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .spk-flip {
+      transition: none;
+    }
+  }
+  .spk-face {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: var(--space-2);
-    text-decoration: none;
-    color: inherit;
+    justify-content: flex-end;
   }
-  .oddc-cloud-name {
-    font: var(--text-display);
+  .spk-front.has-photo :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: contrast(1.05) saturate(1.05);
+  }
+  /* The name reads on the photo through a dark fade at the foot of the
+     card: Paper type on photos only (brand rule), never a box. */
+  .spk-front.has-photo::after {
+    content: '';
+    position: absolute;
+    inset: 45% 0 0;
+    background: linear-gradient(to top, rgb(0 0 0 / 78%), transparent);
+  }
+  .spk-front.no-photo {
+    background: var(--color-signal-deep);
+    justify-content: flex-end;
+  }
+  .spk-front-text {
+    position: relative;
+    z-index: 1;
+    padding: var(--space-6);
+  }
+  .spk-name {
+    margin: 0;
+    font: var(--text-heading);
     letter-spacing: var(--tracking-heading);
     color: var(--color-paper);
     text-wrap: balance;
+  }
+  /* Bigger than a photo card's name, but sized to the card: "FERDINANDO"
+     has to fit one line of the narrowest card. */
+  .spk-front.no-photo .spk-name {
+    font-size: clamp(1.75rem, 10cqi, 2.75rem);
     overflow-wrap: break-word;
-    transition: color var(--duration-fast) ease;
   }
-  .oddc-cloud .is-big .oddc-cloud-name {
-    font: var(--text-hero);
-    letter-spacing: var(--tracking-heading);
-  }
-  .oddc-cloud-tag {
+  .spk-tag {
+    margin: var(--space-2) 0 0;
     font: var(--text-small);
     letter-spacing: var(--tracking-eyebrow);
     text-transform: uppercase;
-    color: var(--color-paper-40);
+    color: var(--color-paper-80);
   }
-  .oddc-cloud a:hover .oddc-cloud-name,
-  .oddc-cloud a:focus-visible .oddc-cloud-name {
-    color: var(--color-signal-bright);
+  .spk-back {
+    transform: rotateY(180deg);
+    justify-content: flex-start;
+    gap: var(--space-4);
+    padding: var(--space-6);
+    background: var(--color-backstage);
+    border: 1px solid var(--color-paper-12);
   }
-  .oddc-cloud-more {
+  .spk-back-name {
+    margin: 0;
     font: var(--text-heading);
+    font-size: var(--font-size-body);
     letter-spacing: var(--tracking-heading);
     color: var(--color-signal-bright);
   }
-  @media (max-width: 640px) {
-    .oddc-cloud {
-      gap: var(--space-6) var(--space-8);
+  .spk-bio {
+    margin: 0;
+    font: var(--text-body);
+    color: var(--color-paper-80);
+  }
+  /* Narrow cards (2-up tablets, small phones, laptops): the bio steps down to
+     Small so the back never clips. */
+  @container (max-width: 22.5rem) {
+    .spk-bio {
+      font: var(--text-small);
     }
-    .oddc-cloud-name {
-      font-size: var(--font-size-heading);
+    .spk-back {
+      gap: var(--space-3);
+      padding: var(--space-5);
     }
-    .oddc-cloud .is-big .oddc-cloud-name {
-      font-size: var(--font-size-display);
-    }
+  }
+  .spk-link {
+    margin-top: auto;
+    font: var(--text-small);
+    color: var(--color-paper);
+    text-underline-offset: 0.2em;
+  }
+  .spk-more {
+    margin-block-end: 0;
+    text-align: center;
+    font: var(--text-heading);
+    letter-spacing: var(--tracking-heading);
+    color: var(--color-signal-bright);
   }
 
   /* 2c. The 2026 banner. Each copy of the list carries its own trailing gap,
