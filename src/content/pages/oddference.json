@@ -173,11 +173,10 @@
       "description": "The next price tier after Blind Bird.",
       "price": "€399",
       "priceNote": "+ VAT 25.5%",
-      "status": "On sale now",
       "benefits": [
         "Full ODDference 2027 access"
       ],
-      "ctaLabel": "See tickets",
+      "ctaLabel": "See ticket details",
       "href": "/tickets/",
       "recommended": true,
       "badgeLabel": "Until 1 February"

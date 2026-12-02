@@ -251,9 +251,7 @@ test('an unreachable backend leaves an honest page, not a broken one', async ({ 
   );
   // Blind Bird ended on 2026-12-01; the fallback sells Early Bird.
   await expect(page.locator('[data-ticket-slug="blind-bird"]')).toHaveClass(/is-locked/);
-  await expect(page.locator('[data-ticket-slug="early-bird"] .pricing-status')).toHaveText(
-    'On sale now',
-  );
+  await expect(page.locator('[data-ticket-slug="early-bird"] .pricing-status')).toBeHidden();
   await expect(page.locator('[data-ticket-slug="early-bird"] a.pill')).toBeVisible();
 });
 
