@@ -489,6 +489,10 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
     @media (prefers-reduced-motion: no-preference) {
       .spk-flip {
         animation: spk-turn linear both;
+      }
+      /* Its own, more specific rule: in one rule the minifier folds view()
+         into the `animation` shorthand, which browsers reject outright. */
+      .spk-card .spk-flip {
         animation-timeline: view();
         animation-range: contain 20% contain 50%;
       }
