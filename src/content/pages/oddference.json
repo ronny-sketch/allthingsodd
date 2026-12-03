@@ -107,6 +107,118 @@
       "role": "CEO",
       "organisation": "Bamla",
       "image": "../../assets/speakers/anna-brchisky.png"
+    },
+    {
+      "name": "Esa Saarinen",
+      "role": "Philosopher",
+      "image": "../../assets/speakers/esa-saarinen.jpg"
+    },
+    {
+      "name": "Tunna Milonoff",
+      "role": "Creator of Madventures & Docventures",
+      "image": "../../assets/speakers/tunna-milonoff.jpg"
+    },
+    {
+      "name": "Karri “Paleface” Miettinen",
+      "role": "Hip Hop Artist & Author",
+      "image": "../../assets/speakers/karri-paleface-miettinen.jpg"
+    },
+    {
+      "name": "Heidi Backman",
+      "role": "Permanent Secretary",
+      "organisation": "Ministry of Education and Culture",
+      "image": "../../assets/speakers/heidi-backman.jpg"
+    },
+    {
+      "name": "Karoliina Korppoo",
+      "role": "Lead Designer",
+      "organisation": "Cities: Skylines",
+      "image": "../../assets/speakers/karoliina-korppoo.jpg"
+    },
+    {
+      "name": "Heikki Slåen",
+      "role": "Music Video Director",
+      "image": "../../assets/speakers/heikki-slaen.jpg"
+    },
+    {
+      "name": "Claus Raasted",
+      "role": "Director",
+      "organisation": "College of Extraordinary Experiences",
+      "image": "../../assets/speakers/claus-raasted.jpg"
+    },
+    {
+      "name": "Aino Ahlnäs",
+      "role": "Creative Director",
+      "organisation": "Kalevala",
+      "image": "../../assets/speakers/aino-ahlnas.jpg"
+    },
+    {
+      "name": "Marley Prudeaux",
+      "role": "Senior Visual Designer",
+      "organisation": "Meow Wolf",
+      "image": "../../assets/speakers/marley-prudeaux.jpg"
+    },
+    {
+      "name": "Kristoffer Lawson",
+      "role": "Co-founder",
+      "organisation": "Holvi",
+      "image": "../../assets/speakers/kristoffer-lawson.jpg"
+    },
+    {
+      "name": "Minna Tervamäki",
+      "role": "Dancer & Choreographer",
+      "image": "../../assets/speakers/minna-tervamaki.jpg"
+    },
+    {
+      "name": "Lauri Järvilehto",
+      "role": "Philosopher, Writer & Musician",
+      "image": "../../assets/speakers/lauri-jarvilehto.jpg"
+    },
+    {
+      "name": "Elisabet Lahti",
+      "role": "Sisu Researcher & Educator",
+      "image": "../../assets/speakers/elisabet-lahti.jpg"
+    },
+    {
+      "name": "Mohamed Ismail",
+      "role": "Global Office Experience Lead",
+      "organisation": "Supercell",
+      "image": "../../assets/speakers/mohamed-ismail.jpg"
+    },
+    {
+      "name": "Katja Lindroos",
+      "role": "Co-founder & CEO",
+      "organisation": "Urban Practice",
+      "image": "../../assets/speakers/katja-lindroos.jpg"
+    },
+    {
+      "name": "Anttu Koistinen",
+      "role": "Founder & CEO",
+      "organisation": "CasvuGen",
+      "image": "../../assets/speakers/anttu-koistinen.jpg"
+    },
+    {
+      "name": "Jukka-Pekka Heikkilä",
+      "role": "Senior Scientist",
+      "organisation": "University of Turku",
+      "image": "../../assets/speakers/jukka-pekka-heikkila.jpg"
+    },
+    {
+      "name": "Karoliina Jarenko",
+      "role": "Founder & CEO",
+      "organisation": "Almanovia",
+      "image": "../../assets/speakers/karoliina-jarenko.jpg"
+    },
+    {
+      "name": "Tero Vanhanen",
+      "role": "Architect & Keynote Speaker",
+      "image": "../../assets/speakers/tero-vanhanen.jpg"
+    },
+    {
+      "name": "Elina Sievänen",
+      "role": "Chair",
+      "organisation": "We in Games Finland",
+      "image": "../../assets/speakers/elina-sievanen.jpg"
     }
   ],
   "lineupIntro": {
