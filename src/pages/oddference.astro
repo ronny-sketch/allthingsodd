@@ -137,13 +137,14 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
                       <div class="spk-front-text">
                         <h3 class="spk-name">{s.title}</h3>
                         <p class="spk-tag">{s.tag}</p>
+                        {s.publicHook && <p class="spk-hook">{s.publicHook}</p>}
                       </div>
                     </div>
                     <div class="spk-face spk-back">
                       <p class="spk-back-name" aria-hidden="true">
                         {s.title}
                       </p>
-                      <p class="spk-bio">{s.body}</p>
+                      <p class="spk-bio">{s.publicBio ?? s.body}</p>
                       {s.link && (
                         <a class="spk-link" href={s.link.href} target="_blank" rel="noreferrer">
                           {s.link.label} ↗
@@ -266,7 +267,7 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
           <div class="oddc-convert-tickets flow">
             <div class="section-head">
               <span class="eyebrow">ODDference 2027</span>
-              <h2>Get in before the rest of the line-up lands.</h2>
+              <h2>{page.ticketsHeading}</h2>
             </div>
             {page.tickets && page.tickets.length > 0 && <PricingGrid items={page.tickets} />}
           </div>
@@ -414,14 +415,8 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
     }
   }
 
-  /* 2b. The 2027 speaker cards. Each card is a 4:5 box with two faces
-     back to back. Where the browser has scroll-driven animations (Chrome,
-     Edge, Safari 26), the turn is tied to the card's own trip up the screen:
-     the front holds while the card comes fully into view, it turns between
-     20 % and 50 % of its "contain" range, and the back stays up as it
-     leaves. Elsewhere, and on hover or keyboard focus, it turns on a
-     transition. Reduced motion: no turning animation; hover/focus swaps the
-     faces instantly. */
+  /* Speaker cards: optional hover/focus reveal on desktop; ordinary stacked
+     cards on touch devices and narrow screens, with bios always readable. */
   .spk-cards {
     list-style: none;
     margin-block-end: 0;
@@ -516,6 +511,14 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
   .spk-front.no-photo .spk-name {
     font-size: clamp(1.75rem, 10cqi, 2.75rem);
     overflow-wrap: break-word;
+  }
+  /* The reason to hear this speaker is visible without flipping the card,
+     including when the photo and bio stack on touch screens. */
+  .spk-hook {
+    margin: var(--space-3) 0 0;
+    font: var(--text-small);
+    color: var(--color-paper);
+    text-wrap: balance;
   }
   .spk-tag {
     margin: var(--space-2) 0 0;
@@ -643,7 +646,7 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
     aspect-ratio: 4 / 5;
     object-fit: cover;
     background: var(--swatch-ink);
-    filter: contrast(1.05) saturate(1.1) grayscale(0.15);
+    filter: grayscale(1) contrast(1.05);
   }
   .oddc-past-name {
     display: block;
