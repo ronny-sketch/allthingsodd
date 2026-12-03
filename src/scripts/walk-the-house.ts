@@ -10,7 +10,7 @@ if (stops.length && 'IntersectionObserver' in window) {
         if (!entry.isIntersecting) continue;
         const here = (entry.target as HTMLElement).dataset.room;
         for (const a of stops) {
-          if (a.dataset.lift === here) a.setAttribute('aria-current', 'true');
+          if (a.dataset.lift === here) a.setAttribute('aria-current', 'location');
           else a.removeAttribute('aria-current');
         }
       }

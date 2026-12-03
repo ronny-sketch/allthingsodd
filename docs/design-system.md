@@ -201,15 +201,18 @@ class). Buttons and CTA labels are Small at 600, uppercase, `--tracking-caps`.
    size, not a new one. Below 357px even Small does not fit a two-column
    card, and the name wraps inside it (`overflow-wrap: break-word`).
 8. **Poster type** (`PosterWord.astro`, 2026-12-03, `/oddtheatre` only). A
-   word drawn wall to wall, the way a club poster sets a name: an SVG whose
+   name or a short heading drawn wall to wall, the way a club poster sets a name: an SVG whose
    one `<text>` is fitted to the full width with `textLength`, stretched to a
    height the caller sets (`--pw-h`). It is a graphic, not text at a size, so
    it has no `font-size` in CSS and adds no step to the ladder. It is always
    `aria-hidden`; the same words are real text beside it (a `.sr-only` label
-   or a real heading). Use it for a name or a section's one word, never for a
-   sentence, and not on another page without asking: the five roles are still
+   or a real heading). Use it for a name or a heading of three words or
+   fewer, never for a sentence, and not on another page without asking: the five roles are still
    how ODD sets type, and this is the one page where the brief was a club
-   night's own site.
+   night's own site. The same page's round ticket stamp sets its word on a
+   ring the same way (an SVG `<text>` on a path, with an SVG `font-size`
+   attribute in viewBox units): also a graphic, also `aria-hidden` with a
+   `.sr-only` label, and covered by this exception.
 
 Known gap, pre-existing and tracked separately: the ticket-flow buttons on
 `/tickets`, `/tickets/checkout` and `/tickets/confirmation` are written as raw

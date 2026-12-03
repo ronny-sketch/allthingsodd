@@ -10,7 +10,8 @@
 // up to a 2560px monitor. The second group is aria-hidden.
 //
 // Reduced motion: it does not move. The band is then a still line of phrases
-// that runs off the edge, which is all it needs to say.
+// that runs off the edge, which is all it needs to say. With motion, pointing
+// at the band holds it still (the same pause as Hero's and ODDference's).
 import Logo from '../primitives/Logo.astro';
 
 interface Props {
@@ -80,6 +81,9 @@ const { items, paper = false } = Astro.props;
   @media (prefers-reduced-motion: no-preference) {
     .phrase-track {
       animation: phrase-run 48s linear infinite;
+    }
+    .phrase-band:hover .phrase-track {
+      animation-play-state: paused;
     }
     @keyframes phrase-run {
       to {

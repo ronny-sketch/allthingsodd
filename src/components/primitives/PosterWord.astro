@@ -19,9 +19,8 @@ interface Props {
   text: string;
   label?: string;
   outline?: boolean;
-  class?: string;
 }
-const { text, label, outline = false, class: className } = Astro.props;
+const { text, label, outline = false } = Astro.props;
 // Forta's capital height is 0.759 of its em (canvas measureText of "H" at
 // 100px: ascent 75.9; round letters overshoot to 78 and 1.8 below, which is
 // why the drawing lets its overflow show). Forta is unicase, so the case of
@@ -32,7 +31,7 @@ const FONT_SIZE = CAP / 0.759;
 
 {label && <span class="sr-only">{label}</span>}
 <svg
-  class:list={['poster-word', outline && 'is-outline', className]}
+  class:list={['poster-word', outline && 'is-outline']}
   viewBox={`0 0 1000 ${CAP}`}
   preserveAspectRatio="none"
   aria-hidden="true"

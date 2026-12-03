@@ -7,7 +7,7 @@
 // gets the whole screen and its name takes it over. So:
 //
 //   lobby   the section title as poster type and a directory board, the four
-//           stops as plain links
+//           stops as plain links, and where the photographs are really from
 //   rooms   one full-viewport room per stop, in walking order. The photograph
 //           is pinned (position: sticky) while the room's name and story rise
 //           over it, so scrolling is the walk. Nothing is hidden behind a tab:
@@ -40,7 +40,7 @@ interface Props {
   heading: string;
   sub: string;
   stops: Stop[];
-  /** Said once under the last room: where the photographs are really from. */
+  /** Said in the lobby, before the rooms: where the photographs are really from. */
   note?: string;
 }
 const { heading, sub, stops, note } = Astro.props;
@@ -68,7 +68,10 @@ const rooms = stops.map((s, i) => {
   <div class="bleed house-lobby">
     <h2 class="house-title"><PosterWord text={heading} label={heading} outline /></h2>
     <div class="house-lobby-row">
-      <p class="house-sub reveal">{sub}</p>
+      <div class="flow reveal">
+        <p class="house-sub">{sub}</p>
+        {note && <p class="house-note">{note}</p>}
+      </div>
       <ol class="house-dir reveal" role="list">
         {
           rooms.map((s) => (
@@ -145,7 +148,6 @@ const rooms = stops.map((s, i) => {
       ))
     }
   </div>
-  {note && <p class="bleed house-note">{note}</p>}
 </section>
 
 <script src="../../scripts/walk-the-house.ts"></script>
@@ -156,7 +158,6 @@ const rooms = stops.map((s, i) => {
     --house-view: calc(100svh - var(--nav-h));
     --house-edge: var(--otp-edge, var(--gutter));
     --house-lift-h: 4.25rem;
-    scroll-margin-top: var(--nav-h);
   }
 
   /* ---------- lobby ---------- */
@@ -187,6 +188,12 @@ const rooms = stops.map((s, i) => {
     font: var(--text-heading);
     letter-spacing: var(--tracking-heading);
     color: var(--color-paper);
+  }
+  .house-note {
+    margin-block-end: 0;
+    max-width: var(--measure-prose);
+    font: var(--text-small);
+    color: var(--color-paper-80);
   }
   .house-dir {
     list-style: none;
@@ -239,9 +246,11 @@ const rooms = stops.map((s, i) => {
   /* Zero height, so the bar lies over the top of each room instead of pushing
      the first photograph down. The stops sit in one Ink pill of their own: the
      room names scroll underneath it, and Paper labels straight on Paper
-     letters would vanish. */
+     letters would vanish. The house ends with one bar's height of Ink, so
+     the bar leaves with the last room instead of hanging over what follows. */
   .house-rooms {
     position: relative;
+    padding-block-end: var(--house-lift-h);
   }
   .house-lift {
     position: sticky;
@@ -285,12 +294,17 @@ const rooms = stops.map((s, i) => {
       background var(--duration-fast) ease,
       color var(--duration-fast) ease;
   }
-  .house-lift-bar a[aria-current='true'] {
+  .house-lift-bar a[aria-current] {
     background: var(--swatch-paper);
     color: var(--swatch-ink);
   }
+  /* The global ring is currentColor: Ink on the Ink pill for the stop you are
+     on. Paper shows on both. */
+  .house-lift-bar a:focus-visible {
+    outline-color: var(--swatch-paper);
+  }
   @media (hover: hover) {
-    .house-lift-bar a:not([aria-current='true']):hover {
+    .house-lift-bar a:not([aria-current]):hover {
       text-decoration: underline;
       text-underline-offset: 0.3em;
     }
@@ -307,7 +321,7 @@ const rooms = stops.map((s, i) => {
       justify-content: center;
       padding: 0 var(--space-3);
     }
-    .house-lift-bar a:not([aria-current='true']) .house-lift-label {
+    .house-lift-bar a:not([aria-current]) .house-lift-label {
       position: absolute;
       width: 1px;
       height: 1px;
@@ -323,7 +337,6 @@ const rooms = stops.map((s, i) => {
   .room {
     --room-light: var(--color-amber);
     display: grid;
-    scroll-margin-top: var(--nav-h);
     color: var(--swatch-paper);
   }
   .room--up {
@@ -468,12 +481,5 @@ const rooms = stops.map((s, i) => {
     .room.is-tall.is-flip .room-story {
       margin-inline-start: 50%;
     }
-  }
-
-  .house-note {
-    margin-block: var(--space-content) 0;
-    padding-inline: var(--house-edge);
-    font: var(--text-small);
-    color: var(--color-paper-40);
   }
 </style>

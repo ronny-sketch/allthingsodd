@@ -20,9 +20,10 @@
 //   - every section runs from one shared edge, left-aligned, across the full
 //     width between the rails; nothing is centred
 //   - two bands of the night's own phrases keep moving (PhraseMarquee)
-//   - a round ticket stamp stays in the corner between the hero and the
-//     tickets, except inside the house (oddtheatre-tickets.ts hides it there;
-//     without script it simply stays)
+//   - a round ticket stamp sits in the corner between the hero and the
+//     tickets, except inside the house. It is rendered off and
+//     oddtheatre-tickets.ts turns it on, so it never flashes over the hero;
+//     with scripting off a <noscript> rule shows it throughout
 //
 // The copy is still a draft. Every "⚑" in the JSON is rendered by DraftNote as
 // a "Draft note", so nothing undecided is hidden. The tickets are static: the
@@ -101,8 +102,11 @@ const tiers = page.tickets.tiers.map((t, i) => ({
       <div class="otp-hero-scrim"></div>
       <div class="otp-hero-inner">
         <div class="otp-hero-top">
-          <span>{page.hero.eyebrow}</span>
-          <span>{page.hero.meta}</span>
+          <span class="otp-hero-kicker">{page.hero.eyebrow}</span>
+          <div class="otp-hero-when">
+            <span class="otp-hero-kicker">{page.hero.meta}</span>
+            <DraftNote align="start" text={page.hero.metaFlag} />
+          </div>
         </div>
         <div class="otp-hero-foot">
           <h1 class="otp-hero-title">
@@ -110,16 +114,13 @@ const tiers = page.tickets.tiers.map((t, i) => ({
           </h1>
           <div class="otp-hero-row">
             <p class="otp-hero-lede">{page.hero.lede}</p>
-            <div class="otp-hero-ask">
-              <div class="otp-hero-cta">
-                <Pill href={page.hero.primaryCta.href} variant="ticket" magnetic>
-                  {page.hero.primaryCta.label}
-                </Pill>
-                <Pill href={page.hero.secondaryCta.href} variant="outline" magnetic>
-                  {page.hero.secondaryCta.label}
-                </Pill>
-              </div>
-              <DraftNote align="start" text={page.hero.metaFlag} />
+            <div class="otp-hero-cta">
+              <Pill href={page.hero.primaryCta.href} variant="ticket" magnetic>
+                {page.hero.primaryCta.label}
+              </Pill>
+              <Pill href={page.hero.secondaryCta.href} variant="outline" magnetic>
+                {page.hero.secondaryCta.label}
+              </Pill>
             </div>
           </div>
         </div>
@@ -127,7 +128,7 @@ const tiers = page.tickets.tiers.map((t, i) => ({
     </header>
 
     <div class="otp">
-      <a class="otp-stamp" href={page.hero.primaryCta.href} data-ticket-stamp>
+      <a class="otp-stamp" href={page.hero.primaryCta.href} data-ticket-stamp data-off>
         <span class="sr-only">{page.hero.primaryCta.label}</span>
         <svg class="otp-stamp-ring" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
           <defs>
@@ -159,7 +160,7 @@ const tiers = page.tickets.tiers.map((t, i) => ({
         heading={page.house.heading}
         sub={page.house.sub}
         stops={page.house.stops}
-        note={page.photos.caption}
+        note={page.house.note}
       />
 
       <section>
@@ -214,7 +215,7 @@ const tiers = page.tickets.tiers.map((t, i) => ({
         </div>
       </section>
 
-      <section class="otp-why">
+      <section class="flow">
         <div class="bleed otp-why-stage">
           <Image
             class="otp-why-photo"
@@ -228,7 +229,7 @@ const tiers = page.tickets.tiers.map((t, i) => ({
             <PosterWord text={page.why.heading} label={page.why.heading} />
           </h2>
         </div>
-        <div class="bleed otp-band otp-why-copy flow">
+        <div class="bleed otp-band flow">
           <div class="otp-columns">
             {paragraphs(page.why.body).map((p) => <p class="reveal">{p}</p>)}
           </div>
@@ -274,7 +275,7 @@ const tiers = page.tickets.tiers.map((t, i) => ({
 
       <PhraseMarquee items={page.marquee} />
 
-      <section id="tickets" class="otp-anchor">
+      <section id="tickets">
         <div class="bleed otp-band flow">
           <h2 class="otp-poster">
             <PosterWord text={page.tickets.heading} label={page.tickets.heading} />
@@ -290,6 +291,10 @@ const tiers = page.tickets.tiers.map((t, i) => ({
             ><style>
               #otp-note[hidden] {
                 display: block !important;
+              }
+              .otp-stamp[data-off] {
+                opacity: 1 !important;
+                visibility: visible !important;
               }
             </style></noscript
           >
@@ -327,7 +332,7 @@ const tiers = page.tickets.tiers.map((t, i) => ({
     position: relative;
     isolation: isolate;
     display: flex;
-    min-height: max(36rem, calc(100svh - var(--nav-h)));
+    min-height: calc(100svh - var(--nav-h));
     overflow: hidden;
   }
   .otp-hero-photo {
@@ -365,10 +370,18 @@ const tiers = page.tickets.tiers.map((t, i) => ({
     flex-wrap: wrap;
     justify-content: space-between;
     gap: var(--space-2) var(--space-8);
+  }
+  .otp-hero-kicker {
     font: var(--text-small);
     font-weight: 600;
     letter-spacing: var(--tracking-eyebrow);
     text-transform: uppercase;
+  }
+  /* The date and its draft flag stay together: a date with its "not final"
+     somewhere else on the screen reads as confirmed. */
+  .otp-hero-when {
+    display: grid;
+    gap: var(--space-2);
   }
   .otp-hero-foot {
     display: grid;
@@ -395,10 +408,6 @@ const tiers = page.tickets.tiers.map((t, i) => ({
     font: var(--text-heading);
     letter-spacing: var(--tracking-heading);
     text-wrap: balance;
-  }
-  .otp-hero-ask {
-    display: grid;
-    gap: var(--space-4);
   }
   .otp-hero-cta {
     display: flex;
@@ -483,9 +492,6 @@ const tiers = page.tickets.tiers.map((t, i) => ({
     max-width: var(--measure-prose);
     font: var(--text-body);
     color: var(--color-paper-80);
-  }
-  .otp-anchor {
-    scroll-margin-top: var(--nav-h);
   }
 
   /* ---------- the running order ---------- */
@@ -598,9 +604,6 @@ const tiers = page.tickets.tiers.map((t, i) => ({
     width: 100%;
     color: var(--swatch-paper);
   }
-  .otp-why-copy {
-    margin-block-start: var(--space-group);
-  }
 
   /* ---------- light credit ---------- */
   .otp-light h3 {
@@ -673,6 +676,10 @@ const tiers = page.tickets.tiers.map((t, i) => ({
     stroke-width: 2;
     stroke-linecap: round;
     stroke-linejoin: round;
+  }
+  /* The global ring is currentColor, which is Ink here, on an Ink page. */
+  .otp-stamp:focus-visible {
+    outline-color: var(--swatch-paper);
   }
   @media (hover: hover) {
     .otp-stamp:hover {

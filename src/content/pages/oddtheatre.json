@@ -53,6 +53,7 @@
   "house": {
     "heading": "Walk the house",
     "sub": "Four places, one building. Keep scrolling and you're walking it.",
+    "note": "The photographs are from ODDfest 2026 at Vanha Ylioppilastalo. ODDtheatre itself hasn't happened yet.",
     "stops": [
       {
         "id": "door",

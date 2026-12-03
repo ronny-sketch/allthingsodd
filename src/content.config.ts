@@ -1325,6 +1325,9 @@ const pages = defineCollection({
         house: z.object({
           heading: z.string(),
           sub: z.string(),
+          // Said in the lobby, before the rooms: where the room photographs
+          // are really from.
+          note: z.string(),
           stops: z.array(
             z.object({
               id: z.enum(['door', 'up', 'between', 'down']),
