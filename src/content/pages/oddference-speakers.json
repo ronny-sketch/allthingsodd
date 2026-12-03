@@ -50,40 +50,48 @@
         "link": {
           "label": "henrydesio.com",
           "href": "https://www.henrydesio.com/"
-        }
+        },
+        "publicHook": "How do you help people become changemakers?",
+        "publicBio": "Henry was chief operating officer of Barack Obama's 2008 presidential campaign and later served as Deputy Assistant to the President in the White House. He is the author of Changemaker Playbook and Campaign Inc. and is known for his work with changemakers."
       },
       {
         "number": "02",
         "title": "Tim Leberecht",
-        "body": "Co-founder and co-CEO of the House of Beautiful Business, the global network for the life-centred economy. Former chief marketing officer of Frog Design and NBBJ. Author of The Business Romantic and The End of Winning, now writing a book about curation.",
-        "tag": "Co-founder, House of Beautiful Business",
+        "body": "Tim Leberecht is a German-American entrepreneur, writer and curator, and co-founder and co-CEO of the House of Beautiful Business, a network for the life-centred economy. He was previously chief marketing officer of Frog Design and NBBJ. His books include The Business Romantic and The End of Winning, and he is writing a new book about curation. He also co-founded the 15 Toasts dinner series with Priya Parker to make space for difficult conversations.",
+        "tag": "Writer and curator · House of Beautiful Business",
         "image": "../../assets/speakers/tim-leberecht.jpg",
         "link": {
           "label": "timleberecht.com",
           "href": "https://www.timleberecht.com/"
-        }
+        },
+        "publicHook": "Can beauty change how we do business?",
+        "publicBio": "Tim co-founded the House of Beautiful Business, a network for the life-centred economy. A former chief marketing officer at Frog Design and NBBJ, he wrote The Business Romantic and The End of Winning. His work spans writing, curation and gatherings that make space for conversations people might otherwise avoid."
       },
       {
         "number": "03",
         "title": "Ada Parris",
-        "body": "“We are not in a technology crisis. We are in a listening crisis.” Futurist, artist and author of Leadership Legacy (Wiley, 2026). She teaches AI ethics at the London Interdisciplinary School and chairs Mental Health First Aid England. Clients include Google, Meta and National Grid.",
-        "tag": "Futurist, artist & AI ethicist",
+        "body": "Ada Parris is a futurist, artist and author of Leadership Legacy (Wiley, 2026). Her starting point is that we are not in a technology crisis, but a listening crisis. She asks: What type of ancestor do you want to be? She works across art, ecology, technology and leadership, lectures in AI ethics at the London Interdisciplinary School, and chairs Mental Health First Aid England. She is an Honorary Fellow of Arts University Plymouth and advises EarthPercent on music.",
+        "tag": "Futurist · Artist · AI ethicist",
         "image": "../../assets/speakers/ada-parris.jpg",
         "link": {
           "label": "adahparris.com",
           "href": "https://adahparris.com/"
-        }
+        },
+        "publicHook": "What type of ancestor do you want to be?",
+        "publicBio": "Ada's work in AI ethics begins with listening rather than technology alone. A futurist, artist and author of Leadership Legacy, she works across art, ecology, technology and leadership. She lectures in AI ethics at the London Interdisciplinary School and asks what kind of future our decisions leave to those who come after us."
       },
       {
         "number": "04",
         "title": "Elsa Saisio",
-        "body": "Helsinki actor with leading roles at the Finnish National Theatre, and the female lead in Whiskey on the Rocks (Disney+, 2025). Also a speaker and moderator on listening, teamwork and making it as a freelance artist when nothing is certain.",
-        "tag": "Actor, Whiskey on the Rocks",
+        "body": "Elsa Saisio is a Helsinki-based freelance actor who graduated from the Theatre Academy in 2003. She has performed leading roles at the Finnish National Theatre, Helsinki City Theatre and other Finnish theatres, and had the female lead in the Disney+ series Whiskey on the Rocks (2025). She also works as a singer, speaker and moderator. Her interests include listening, teamwork, interaction, performance, self-direction and sustaining an artistic career amid uncertainty.",
+        "tag": "Actor and freelance artist",
         "image": "../../assets/speakers/elsa-saisio.jpg",
         "link": {
           "label": "elsasaisio.com",
           "href": "https://elsasaisio.com/"
-        }
+        },
+        "publicHook": "How do you listen and collaborate when nothing is certain?",
+        "publicBio": "Elsa is a Helsinki-based freelance actor with leading roles at the Finnish National Theatre and in the Disney+ series Whiskey on the Rocks. Alongside acting and singing, she speaks about listening, teamwork, performance and staying self-directed while working in the uncertainty of freelance artistic life."
       },
       {
         "number": "05",
@@ -93,18 +101,22 @@
         "link": {
           "label": "ferdinando.biz",
           "href": "https://www.ferdinando.biz/"
-        }
+        },
+        "publicHook": "How can wonder change the way people see what's possible?",
+        "publicBio": "Ferdinando is a magic experience designer and sleight-of-hand artist whose work draws on engineering and psychology. He creates experiences of wonder for people and organisations, and co-wrote L'arte di stupire, a manual on designing magical experiences."
       },
       {
         "number": "06",
         "title": "Ida Faldbakken",
-        "body": "Founder and CEO of Lineage Foresight, a research and design practice where culture, technology and organisational change meet. Co-founder of Katapult Future Fest. Now exploring human agency in the age of AI.",
-        "tag": "Founder & CEO, Lineage Foresight",
+        "body": "Ida Faldbakken is founder and CEO of Lineage Foresight, a research and design practice at the intersection of culture, technology and organisational change. Over 25 years, she has built grassroots initiatives, nonprofits and international platforms connecting people and ideas across disciplines. She co-founded Katapult Future Fest and has an MPhil in Media and Cultural Studies from the University of Oslo. Her current work explores human agency in the age of AI, including Human Before the Loop.",
+        "tag": "Founder and CEO · Lineage Foresight",
         "image": "../../assets/speakers/ida-faldbakken.jpg",
         "link": {
           "label": "lineageforesight.xyz",
           "href": "https://www.lineageforesight.xyz/"
-        }
+        },
+        "publicHook": "What does human agency mean in the age of AI?",
+        "publicBio": "Ida founded Lineage Foresight to study how culture, technology and organisations change. She co-founded Katapult Future Fest and has spent 25 years building initiatives that bring people and disciplines together. Her current research and writing explore human agency in the age of AI."
       }
     ]
   },

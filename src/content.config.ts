@@ -1115,6 +1115,7 @@ const pages = defineCollection({
         // sense; it's populated for this rebuild (10 confirmed 2026
         // speakers with real photos).
         speakers: z.array(personItem).optional(),
+        ticketsHeading: z.string(),
         // The 2027 speaker cloud's words (2026-12-02). The names are not here:
         // they are `lineup.speakers` in oddference-speakers.json, the one list
         // of speakers who have said yes, so the two pages cannot disagree.
@@ -1244,6 +1245,13 @@ const pages = defineCollection({
               // form (Aki's "ODDference 2027 Speaker … Assets Form") where
               // the speaker filled it in.
               tag: z.string(),
+              // Public sales-page editorial framing, not confirmed session titles.
+              // Four of the six speakers (Tim, Ida, Ada, Elsa) have submitted
+              // first-person source information in the official responses
+              // sheet as of 2026-12-03. Henry and Ferdinando have not yet
+              // responded there; preserve only separately published facts.
+              publicHook: z.string().optional(),
+              publicBio: z.string().optional(),
               // Their own headshot from the speaker form. No photo yet = a
               // typographic card.
               image: image().optional(),
