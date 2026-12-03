@@ -206,3 +206,49 @@ test('ODDference shows its approved eight-question FAQ after tickets and partner
   await expect(firstItem).toHaveAttribute('open', '');
   await expect(firstItem).toContainText('decision-makers who recognise');
 });
+
+
+test('ODDference shows the 2026 speaker banner after its three themes and omits the former session list', async ({ page }) => {
+  await page.goto('/oddference');
+  await expect(page.locator('.oddc-past-sub')).toHaveCount(1);
+  await expect(page.locator('.oddc-sessions-sub')).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'What was on stage.' })).toHaveCount(0);
+  const order = await page.evaluate(() => {
+    const themes = document.querySelector('.oddc-reasons');
+    const past = document.querySelector('.oddc-past-sub');
+    const tickets = document.querySelector('#tickets');
+    if (!themes || !past || !tickets) return null;
+    return {
+      themesBeforePast: !!(themes.compareDocumentPosition(past) & Node.DOCUMENT_POSITION_FOLLOWING),
+      pastBeforeTickets: !!(past.compareDocumentPosition(tickets) & Node.DOCUMENT_POSITION_FOLLOWING),
+    };
+  });
+  expect(order).toEqual({ themesBeforePast: true, pastBeforeTickets: true });
+});
+
+test('ODDference speaker bios render without mirrored flips on narrow mobile screens', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/oddference');
+  const card = page.locator('.spk-card').filter({ has: page.locator('.spk-name', { hasText: 'Ada Parris' }) });
+  await expect(card).toHaveCount(1);
+  await expect(card.locator('.spk-bio')).toBeVisible();
+  await expect(card.getByRole('link', { name: /adahparris\.com/ })).toBeVisible();
+  const geometry = await card.evaluate((element) => {
+    const front = element.querySelector<HTMLElement>('.spk-front')!;
+    const back = element.querySelector<HTMLElement>('.spk-back')!;
+    const flip = element.querySelector<HTMLElement>('.spk-flip')!;
+    return {
+      frontBottom: front.getBoundingClientRect().bottom,
+      bioTop: back.getBoundingClientRect().top,
+      flipTransform: getComputedStyle(flip).transform,
+      backTransform: getComputedStyle(back).transform,
+      fullHeight: element.getBoundingClientRect().height,
+      frontHeight: front.getBoundingClientRect().height,
+    };
+  });
+  expect(geometry.flipTransform).toBe('none');
+  expect(geometry.backTransform).toBe('none');
+  expect(geometry.bioTop).toBeGreaterThanOrEqual(geometry.frontBottom - 2);
+  expect(geometry.fullHeight).toBeGreaterThan(geometry.frontHeight);
+});
