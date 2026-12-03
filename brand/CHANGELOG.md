@@ -1,5 +1,17 @@
 # Brand system changelog
 
+## 1.9 — 2026-12-03 · Poster type, on one page
+
+ODDtheatre's page was rebuilt to read as a club night's own site. One new
+device came with it, and it is an exception, not a new rule.
+
+- **Poster type** (`PosterWord.astro`): a word in Forta drawn as wide as the
+  page and stretched tall, as a fitted graphic. It adds no type size; the
+  five roles stand. `/oddtheatre` only, for a name or a section's one word.
+  `docs/design-system.md#typography`, exception 8.
+- Nothing new in colour, radius or tokens. The rooms take their light from
+  the existing accents as washes; on the photographs the type is Paper.
+
 ## 1.8 — 2026-10-13 · No bullet dot
 
 Ronny's rule, for everything ODD designs: never the bullet "•".

@@ -1316,6 +1316,9 @@ const pages = defineCollection({
           primaryCta: linkCta,
           secondaryCta: linkCta,
         }),
+        // v2 (2026-12-03): short phrases for the two moving bands. Each one
+        // is lifted from the page's own copy, so the bands add no new claim.
+        marquee: z.array(z.string()),
         intro: z.object({ heading: z.string(), body: z.string() }),
         why: z.object({ heading: z.string(), body: z.string(), flag: z.string() }),
         breakPhoto: plainPhoto,

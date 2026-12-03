@@ -107,7 +107,13 @@ high-level notes:
   and its words only when the question is answered. "Walk the house" is
   `house.stops` (four, with a photo each); the tickets are static dummies
   and never reach checkout. Photos live in `src/assets/oddtheatre/`, with
-  their photographers in `photo-credits.json`.
+  their photographers in `photo-credits.json`. Rebuilt 2026-12-03 as a club
+  night's page: each stop is a full-screen room named by its `label`, so
+  keep a label to one short word or two; `marquee` is the list of short
+  phrases in the two moving bands; the wall-size words (the name, each room,
+  `why.heading`, `policy.heading`, `tickets.heading`) are drawn to fit the
+  width, so a longer heading gets narrower letters, not a second line
+  (`policy.heading` breaks at its comma).
 - **ODDference** (restructured 2026-09-11, cut down 2026-09-17 — seven
   sections, in this order): the hero, the premise, the heading + three
   reasons to come, past speakers, session highlights, tickets & partnership,

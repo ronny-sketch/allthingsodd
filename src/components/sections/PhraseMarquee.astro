@@ -1,0 +1,90 @@
+---
+// A band of short phrases that never stops (ODDtheatre v2, 2026-12-03): the
+// club-site ticker, in ODD's own terms. Forta at the Heading size, the mark
+// between phrases, on the page ground or flipped to the other one (`paper`).
+//
+// Two identical groups travel exactly one group's width, so the loop has no
+// seam at any content length: the space after each phrase is the item's own
+// padding, never a flex gap (the same reasoning as SubpageRail's rebuild).
+// One group must be wider than the screen; nine short phrases at Heading are,
+// up to a 2560px monitor. The second group is aria-hidden.
+//
+// Reduced motion: it does not move. The band is then a still line of phrases
+// that runs off the edge, which is all it needs to say.
+import Logo from '../primitives/Logo.astro';
+
+interface Props {
+  items: string[];
+  paper?: boolean;
+}
+const { items, paper = false } = Astro.props;
+---
+
+<div class:list={['bleed', 'phrase-band', paper && 'is-paper']}>
+  <div class="phrase-track">
+    {
+      [0, 1].map((group) => (
+        <ul class="phrase-group" role="list" aria-hidden={group === 1 ? 'true' : undefined}>
+          {items.map((text) => (
+            <li>
+              <span>{text}</span>
+              <Logo ariaHidden class="phrase-mark" />
+            </li>
+          ))}
+        </ul>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .phrase-band {
+    overflow: hidden;
+    border-block: 1px solid var(--color-paper-20);
+    color: var(--color-paper);
+    /* An edge, not a padded section (layout.css, section rhythm). */
+    margin-block: calc(var(--space-section) / 2);
+  }
+  .phrase-band.is-paper {
+    border: 0;
+    background: var(--swatch-paper);
+    color: var(--swatch-ink);
+  }
+  .phrase-track {
+    display: flex;
+    width: max-content;
+  }
+  .phrase-group {
+    display: flex;
+    flex: none;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .phrase-group li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+    padding-block: var(--space-4);
+    padding-inline-end: var(--space-8);
+    font: var(--text-heading);
+    letter-spacing: var(--tracking-heading);
+    white-space: nowrap;
+  }
+  .phrase-group :global(.phrase-mark) {
+    flex: none;
+    width: 2.5rem;
+    height: auto;
+    fill: currentcolor;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .phrase-track {
+      animation: phrase-run 48s linear infinite;
+    }
+    @keyframes phrase-run {
+      to {
+        transform: translateX(-50%);
+      }
+    }
+  }
+</style>

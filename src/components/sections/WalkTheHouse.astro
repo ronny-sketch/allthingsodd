@@ -1,12 +1,30 @@
 ---
-// "Walk the house" (ODDtheatre, 2026-12-02): a stylised cross-section of the
-// building with four stops. The buttons are the real control (native <button>,
-// aria-pressed); the drawing lights the level of the stop you are on and each
-// stop brings its own copy and photograph. All four stops are in the markup,
-// the default one is selected on the server, and src/scripts/walk-the-house.ts
-// only moves the selection, so nothing depends on script to be readable.
+// "Walk the house" (ODDtheatre). v2, 2026-12-03: the page is the building.
+//
+// v1 was a small line-drawn cross-section with four toggle buttons and one
+// 4:3 photo. It explained the house; it did not take you into it. The club and
+// immersive sites this was measured against never draw a floor plan: each room
+// gets the whole screen and its name takes it over. So:
+//
+//   lobby   the section title as poster type and a directory board, the four
+//           stops as plain links
+//   rooms   one full-viewport room per stop, in walking order. The photograph
+//           is pinned (position: sticky) while the room's name and story rise
+//           over it, so scrolling is the walk. Nothing is hidden behind a tab:
+//           all four stories are on the page, in order, with or without script
+//   lift    a floor indicator pinned under the nav for as long as you are in
+//           the house; walk-the-house.ts marks the stop you are on
+//
+// Every room has its own light, taken from the existing tokens and used as a
+// wash only (never a fill, never type): Amber at the door, Ultraviolet
+// upstairs, Clay between, Signal downstairs.
+//
+// No animation here at all: the movement is the scroll. A portrait photograph
+// takes half the room from 900px up (a 1365px source across a full desktop
+// width would be soft) and the story sits on Ink beside it.
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
+import PosterWord from '../primitives/PosterWord.astro';
 
 interface Stop {
   id: 'door' | 'up' | 'between' | 'down';
@@ -22,369 +40,440 @@ interface Props {
   heading: string;
   sub: string;
   stops: Stop[];
-  initial?: Stop['id'];
+  /** Said once under the last room: where the photographs are really from. */
+  note?: string;
 }
-const { heading, sub, stops, initial = 'up' } = Astro.props;
+const { heading, sub, stops, note } = Astro.props;
 const paragraphs = (body: string) =>
   body
     .split(/\r?\n\s*\r?\n/)
     .map((p) => p.trim())
     .filter(Boolean);
-// A few light points per level: [x, y] in the drawing's own units.
-const points: Record<Stop['id'], [number, number][]> = {
-  up: [
-    [58, 150],
-    [96, 126],
-    [142, 108],
-    [192, 126],
-    [234, 108],
-    [264, 142],
-    [152, 170],
-    [122, 202],
-    [214, 98],
-  ],
-  between: [
-    [214, 240],
-    [252, 254],
-    [282, 238],
-    [182, 262],
-  ],
-  down: [
-    [112, 322],
-    [160, 308],
-    [214, 326],
-    [150, 346],
-    [252, 316],
-    [70, 342],
-  ],
-  door: [
-    [34, 258],
-    [34, 270],
-    [44, 248],
-  ],
-};
+const no = (i: number) => String(i + 1).padStart(2, '0');
+const isTall = (s: Stop) => s.image.height > s.image.width;
+// astro:assets drops steps wider than the source and does not add the source
+// itself (see PhotoBreak.astro), so the source width is always the top step.
+const steps = (img: ImageMetadata) =>
+  [640, 960, 1280, 1600].filter((w) => w < img.width).concat(Math.min(img.width, 1920));
+let tallSeen = 0;
+const rooms = stops.map((s, i) => {
+  const tall = isTall(s);
+  // Portrait rooms alternate sides: photograph right, then left.
+  const flip = tall && tallSeen++ % 2 === 1;
+  return { ...s, i, tall, flip };
+});
 ---
 
-<section id="house" class="wth-anchor">
-  <div class="wrap flow">
-    <div class="section-head">
-      <h2>{heading}</h2>
-      <p class="wth-sub">{sub}</p>
-    </div>
-
-    <div class="wth reveal" data-wth data-active={initial}>
-      <svg
-        class="wth-figure"
-        viewBox="0 0 320 392"
-        role="presentation"
-        aria-hidden="true"
-        focusable="false"
-      >
-        <defs>
-          <radialGradient id="wth-glow" cx="50%" cy="50%" r="60%">
-            <stop offset="0%" class="wth-glow-in"></stop>
-            <stop offset="100%" class="wth-glow-out"></stop>
-          </radialGradient>
-        </defs>
-        <path class="wth-roof" d="M14 78 L160 18 L306 78"></path>
-
-        <g class:list={['wth-level', initial === 'up' && 'is-active']} data-level="up">
-          <rect class="wth-glow" x="20" y="78" width="280" height="142"></rect>
-          <rect class="wth-box" x="20" y="78" width="280" height="142"></rect>
-          <rect class="wth-line" x="30" y="190" width="84" height="30"></rect>
-          <path
-            class="wth-line"
-            d="M178 150h104 M178 164h104 M178 178h104 M178 192h104 M178 206h104"></path>
-          {
-            points.up.map(([x, y], i) => (
-              <circle class="wth-pt" cx={x} cy={y} r="2" style={`--i:${i}`} />
-            ))
-          }
-        </g>
-
-        <g class:list={['wth-level', initial === 'between' && 'is-active']} data-level="between">
-          <rect class="wth-glow" x="20" y="220" width="280" height="62"></rect>
-          <rect class="wth-box" x="20" y="220" width="280" height="62"></rect>
-          <path
-            class="wth-line"
-            d="M60 276 h30 v-10 h30 v-10 h30 v-10 h30 v-10 h30 M60 276 v6 M90 266 v10 M120 256 v10 M150 246 v10 M180 236 v10"
-          ></path>
-          {
-            points.between.map(([x, y], i) => (
-              <circle class="wth-pt" cx={x} cy={y} r="2" style={`--i:${i}`} />
-            ))
-          }
-        </g>
-
-        <g class:list={['wth-level', initial === 'down' && 'is-active']} data-level="down">
-          <rect class="wth-glow" x="20" y="282" width="280" height="90"></rect>
-          <rect class="wth-box" x="20" y="282" width="280" height="90"></rect>
-          <ellipse class="wth-line" cx="160" cy="328" rx="98" ry="24"></ellipse>
-          {
-            points.down.map(([x, y], i) => (
-              <circle class="wth-pt" cx={x} cy={y} r="2" style={`--i:${i}`} />
-            ))
-          }
-        </g>
-
-        <g class:list={['wth-level', initial === 'door' && 'is-active']} data-level="door">
-          <rect class="wth-glow" x="4" y="226" width="84" height="62"></rect>
-          <path class="wth-box" d="M20 282 V252 a14 14 0 0 1 28 0 V282"></path>
-          {
-            points.door.map(([x, y], i) => (
-              <circle class="wth-pt" cx={x} cy={y} r="2" style={`--i:${i}`} />
-            ))
-          }
-        </g>
-        <path class="wth-ground" d="M0 372.5 H320"></path>
-      </svg>
-
-      <div class="wth-side">
-        <div class="wth-buttons" role="group" aria-label={heading}>
-          {
-            stops.map((s) => (
-              <button
-                type="button"
-                class="wth-btn"
-                data-stop-btn={s.id}
-                aria-pressed={s.id === initial ? 'true' : 'false'}
-              >
-                {s.label}
-              </button>
-            ))
-          }
-        </div>
-
-        <div class="wth-panel" aria-live="polite">
-          {
-            stops.map((s) => (
-              <article class="wth-stop" data-stop={s.id} hidden={s.id !== initial}>
-                <Image
-                  class="wth-photo"
-                  src={s.image}
-                  alt={s.alt}
-                  widths={[480, 720, 960]}
-                  sizes="(max-width: 820px) 100vw, 40rem"
-                />
-                <div class="wth-copy flow">
-                  <span class="eyebrow">
-                    {s.label} · {s.place}
-                  </span>
-                  <h3>{s.name}</h3>
-                  {paragraphs(s.body).map((p) => (
-                    <p>{p}</p>
-                  ))}
-                  {s.credit && <p class="wth-credit">{s.credit}</p>}
-                </div>
-              </article>
-            ))
-          }
-        </div>
-      </div>
-    </div>
-    <noscript
-      ><style>
-        .wth-stop[hidden] {
-          display: grid !important;
+<section id="house" class="house">
+  <div class="bleed house-lobby">
+    <h2 class="house-title"><PosterWord text={heading} label={heading} outline /></h2>
+    <div class="house-lobby-row">
+      <p class="house-sub reveal">{sub}</p>
+      <ol class="house-dir reveal" role="list">
+        {
+          rooms.map((s) => (
+            <li>
+              <a href={`#house-${s.id}`}>
+                <span class="house-dir-no">{no(s.i)}</span>
+                <span class="house-dir-label">{s.label}</span>
+                <span class="house-dir-place">{s.place}</span>
+              </a>
+            </li>
+          ))
         }
-      </style></noscript
-    >
+      </ol>
+    </div>
   </div>
+
+  <div class="house-rooms">
+    <nav class="house-lift" aria-label={heading}>
+      <div class="bleed house-lift-bar">
+        <ol class="house-lift-stops" role="list">
+          {
+            rooms.map((s) => (
+              <li>
+                <a href={`#house-${s.id}`} data-lift={s.id}>
+                  <span class="house-lift-no">{no(s.i)}</span>
+                  <span class="house-lift-label">{s.label}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </nav>
+
+    {
+      rooms.map((s) => (
+        <article
+          id={`house-${s.id}`}
+          class:list={['bleed', 'room', `room--${s.id}`, s.tall && 'is-tall', s.flip && 'is-flip']}
+          data-room={s.id}
+        >
+          <div class="room-pin">
+            <Image
+              class="room-photo"
+              src={s.image}
+              alt={s.alt}
+              widths={steps(s.image)}
+              sizes={s.tall ? '(max-width: 899px) 135vw, 50vw' : '(max-width: 899px) 300vw, 100vw'}
+            />
+            <div class="room-shade" />
+          </div>
+          <div class="room-body">
+            <div class="room-head">
+              <p class="room-tag">
+                <span class="room-no">{no(s.i)}</span>
+                {s.place}
+              </p>
+              <PosterWord text={s.label} />
+            </div>
+            <div class="room-story">
+              <div class="room-story-in flow">
+                <h3>
+                  <span class="sr-only">{s.label}: </span>
+                  {s.name}
+                </h3>
+                {paragraphs(s.body).map((p) => (
+                  <p>{p}</p>
+                ))}
+                {s.credit && <p class="room-credit">{s.credit}</p>}
+              </div>
+            </div>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+  {note && <p class="bleed house-note">{note}</p>}
 </section>
 
 <script src="../../scripts/walk-the-house.ts"></script>
 
 <style>
-  .wth-anchor {
-    scroll-margin-top: var(--space-16);
-  }
-  .wth-sub {
-    margin: 0;
-    font: var(--text-body);
-    color: var(--color-paper-60);
-  }
-  .wth {
-    display: grid;
-    gap: var(--space-8);
-    align-items: start;
-  }
-  @media (min-width: 821px) {
-    .wth {
-      grid-template-columns: minmax(0, 18rem) minmax(0, 1fr);
-      gap: var(--space-12);
-    }
-    .wth-figure {
-      position: sticky;
-      top: var(--space-20);
-    }
-  }
-  .wth-figure {
-    display: block;
-    width: 100%;
-    max-width: 18rem;
-    margin-inline: auto;
-    height: auto;
-    overflow: visible;
-  }
-  @media (max-width: 820px) {
-    .wth-figure {
-      max-height: 15rem;
-      width: auto;
-    }
-  }
-  .wth-roof,
-  .wth-box,
-  .wth-line,
-  .wth-ground {
-    fill: none;
-    stroke: var(--color-paper-35);
-    stroke-width: 1;
-    vector-effect: non-scaling-stroke;
-  }
-  .wth-line {
-    stroke: var(--color-paper-20);
-  }
-  .wth-ground {
-    stroke: var(--color-paper-20);
-  }
-  .wth-level {
-    cursor: pointer;
-  }
-  /* fill-opacity, not opacity: an unlit level is a drawing at rest, and the
-     reveal spec rightly reads any element at opacity 0 as content that never
-     appeared. */
-  .wth-glow {
-    fill: url('#wth-glow');
-    fill-opacity: 0;
-  }
-  .wth-glow-in {
-    stop-color: var(--color-ultraviolet);
-    stop-opacity: 0.75;
-  }
-  .wth-glow-out {
-    stop-color: var(--color-ultraviolet);
-    stop-opacity: 0;
-  }
-  .wth-pt {
-    fill: var(--color-paper);
-    opacity: 0.22;
-  }
-  .wth-level.is-active .wth-glow {
-    fill-opacity: 1;
-  }
-  .wth-level.is-active .wth-box {
-    stroke: var(--color-paper);
-  }
-  .wth-level.is-active .wth-line {
-    stroke: var(--color-paper-60);
-  }
-  .wth-level.is-active .wth-pt {
-    opacity: 1;
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .wth-glow,
-    .wth-pt,
-    .wth-box,
-    .wth-line {
-      transition:
-        opacity var(--duration-slow) ease,
-        fill-opacity var(--duration-slow) ease,
-        stroke var(--duration-base) ease;
-    }
-    .wth-level.is-active .wth-pt {
-      animation: wth-twinkle 3.2s ease-in-out infinite;
-      animation-delay: calc(var(--i) * 0.45s);
-    }
-    @keyframes wth-twinkle {
-      0%,
-      100% {
-        opacity: 1;
-      }
-      50% {
-        opacity: 0.45;
-      }
-    }
+  .house {
+    /* One room is one screen under the fixed nav. */
+    --house-view: calc(100svh - var(--nav-h));
+    --house-edge: var(--otp-edge, var(--gutter));
+    --house-lift-h: 4.25rem;
+    scroll-margin-top: var(--nav-h);
   }
 
-  .wth-side {
+  /* ---------- lobby ---------- */
+  .house-lobby {
     display: grid;
-    gap: var(--space-8);
-    min-width: 0;
+    gap: var(--space-group);
+    padding-inline: var(--house-edge);
+    padding-block-end: var(--space-group);
   }
-  .wth-buttons {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-3);
-  }
-  @media (min-width: 560px) {
-    .wth-buttons {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-  }
-  /* A toggle, drawn like the site's outline Pill (Pill.astro's styles are
-     scoped to it, so a <button> with aria-pressed carries its own copy of the
-     shape: pill, Small 600 capitals, control-line border). Pressed = solid. */
-  .wth-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 2.75rem;
-    padding: 0.55rem 1.25rem;
-    border: 1px solid var(--color-paper-35);
-    border-radius: var(--radius-pill);
-    background: transparent;
+  .house-title {
+    margin: 0;
     color: var(--color-paper);
-    font: var(--text-small);
-    font-weight: 600;
-    letter-spacing: var(--tracking-caps);
-    text-transform: uppercase;
-    cursor: pointer;
-    transition:
-      background var(--duration-fast) ease,
-      border-color var(--duration-fast) ease,
-      color var(--duration-fast) ease;
+    --pw-h: clamp(4.5rem, 15vw, 14rem);
   }
-  @media (hover: hover) {
-    .wth-btn:hover {
-      border-color: var(--color-paper);
+  .house-lobby-row {
+    display: grid;
+    gap: var(--space-content);
+  }
+  @media (min-width: 900px) {
+    .house-lobby-row {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      align-items: start;
     }
   }
-  .wth-btn[aria-pressed='true'] {
-    background: var(--color-paper);
-    border-color: var(--color-paper);
-    color: var(--color-ink);
-  }
-  .wth-stop {
-    display: grid;
-    gap: var(--space-6);
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .wth-stop[hidden] {
-    display: none;
-  }
-  .wth-photo {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-    object-position: 50% 35%;
-    display: block;
-  }
-  .wth-copy h3 {
+  .house-sub {
+    margin: 0;
+    max-width: 18ch;
     font: var(--text-heading);
     letter-spacing: var(--tracking-heading);
     color: var(--color-paper);
   }
-  .wth-copy p {
-    max-width: var(--measure-prose);
-    font: var(--text-body);
-    color: var(--color-paper-80);
+  .house-dir {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--color-paper-20);
   }
-  .wth-copy .wth-credit {
+  .house-dir a {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, auto) minmax(0, 1fr);
+    align-items: baseline;
+    column-gap: var(--space-4);
+    padding-block: var(--space-4);
+    border-bottom: 1px solid var(--color-paper-20);
+    color: var(--color-paper);
+    text-decoration: none;
+    transition: color var(--duration-fast) ease;
+  }
+  .house-dir-no,
+  .house-dir-place {
+    font: var(--text-small);
+    font-weight: 600;
+    letter-spacing: var(--tracking-caps);
+    text-transform: uppercase;
+    color: var(--color-paper-40);
+  }
+  .house-dir-label {
+    font: var(--text-heading);
+    letter-spacing: var(--tracking-heading);
+  }
+  .house-dir-place {
+    text-align: end;
+  }
+  @media (hover: hover) {
+    .house-dir a:hover {
+      color: var(--color-heat);
+    }
+  }
+  @media (max-width: 559px) {
+    .house-dir a {
+      grid-template-columns: 2.5rem minmax(0, 1fr);
+    }
+    .house-dir-place {
+      grid-column: 2;
+      text-align: start;
+    }
+  }
+
+  /* ---------- lift ---------- */
+  /* Zero height, so the bar lies over the top of each room instead of pushing
+     the first photograph down. The stops sit in one Ink pill of their own: the
+     room names scroll underneath it, and Paper labels straight on Paper
+     letters would vanish. */
+  .house-rooms {
+    position: relative;
+  }
+  .house-lift {
+    position: sticky;
+    top: var(--nav-h);
+    z-index: 3;
+    height: 0;
+  }
+  .house-lift-bar {
+    position: absolute;
+    top: 0;
+    display: flex;
+    justify-content: flex-end;
+    padding: var(--space-3) var(--house-edge) 0;
+    /* The bar spans the room but only the stops take the pointer. */
+    pointer-events: none;
+  }
+  .house-lift-stops {
+    display: flex;
+    gap: var(--space-1);
+    margin: 0;
+    padding: var(--space-1);
+    list-style: none;
+    border-radius: var(--radius-pill);
+    background: var(--swatch-ink);
+    pointer-events: auto;
+  }
+  .house-lift-bar a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 2.75rem;
+    padding: 0 var(--space-4);
+    border-radius: var(--radius-pill);
+    color: var(--swatch-paper);
+    font: var(--text-small);
+    font-weight: 600;
+    letter-spacing: var(--tracking-caps);
+    text-transform: uppercase;
+    text-decoration: none;
+    transition:
+      background var(--duration-fast) ease,
+      color var(--duration-fast) ease;
+  }
+  .house-lift-bar a[aria-current='true'] {
+    background: var(--swatch-paper);
+    color: var(--swatch-ink);
+  }
+  @media (hover: hover) {
+    .house-lift-bar a:not([aria-current='true']):hover {
+      text-decoration: underline;
+      text-underline-offset: 0.3em;
+    }
+  }
+  /* On a phone only the stop you are on spells its name; the rest are their
+     numbers, which is how a lift shows floors anyway. */
+  @media (max-width: 699px) {
+    .house-lift-bar {
+      justify-content: flex-start;
+      padding-inline: var(--space-3);
+    }
+    .house-lift-bar a {
+      min-width: 2.75rem;
+      justify-content: center;
+      padding: 0 var(--space-3);
+    }
+    .house-lift-bar a:not([aria-current='true']) .house-lift-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+  }
+
+  /* ---------- rooms ---------- */
+  /* Pin and body share one grid cell: the body scrolls over the pinned
+     photograph, and the pin lets go when the room ends. */
+  .room {
+    --room-light: var(--color-amber);
+    display: grid;
+    scroll-margin-top: var(--nav-h);
+    color: var(--swatch-paper);
+  }
+  .room--up {
+    --room-light: var(--color-ultraviolet);
+  }
+  .room--between {
+    --room-light: var(--color-clay);
+  }
+  .room--down {
+    --room-light: var(--color-signal);
+  }
+  .room-pin,
+  .room-body {
+    grid-area: 1 / 1;
+    min-width: 0;
+  }
+  .room-pin {
+    position: sticky;
+    top: var(--nav-h);
+    align-self: start;
+    height: var(--house-view);
+    overflow: hidden;
+    background: var(--swatch-ink);
+  }
+  .room-pin :global(.room-photo) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 35%;
+  }
+  /* Ink at the top for the lift and the tag, Ink at the foot for the name. */
+  .room-shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgb(14 9 11 / 70%) 0%,
+      rgb(14 9 11 / 0%) 24%,
+      rgb(14 9 11 / 0%) 46%,
+      rgb(14 9 11 / 82%) 100%
+    );
+  }
+  .room-body {
+    position: relative;
+  }
+  .room-head {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-8);
+    min-height: var(--house-view);
+    padding: calc(var(--house-lift-h) + var(--space-4)) var(--house-edge) var(--space-8);
+  }
+  .room-tag {
+    display: flex;
+    gap: var(--space-3);
+    margin: 0;
     font: var(--text-small);
     font-weight: 600;
     letter-spacing: var(--tracking-eyebrow);
     text-transform: uppercase;
+  }
+  .room-head :global(.poster-word) {
+    --pw-h: clamp(7rem, 25vw, 23rem);
+  }
+  /* The story rises over the pinned photograph on an Ink veil, with the
+     room's own light coming up from the floor behind the words. */
+  .room-story {
+    position: relative;
+    padding: var(--space-16) var(--house-edge) var(--space-20);
+    background: linear-gradient(
+      to bottom,
+      rgb(14 9 11 / 0%) 0,
+      rgb(14 9 11 / 90%) 6rem,
+      rgb(14 9 11 / 96%) 100%
+    );
+  }
+  .room-story::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 90% at 12% 100%, var(--room-light) 0%, transparent 70%);
+    opacity: 0.4;
+    pointer-events: none;
+  }
+  .room-story-in {
+    position: relative;
+  }
+  .room-story h3 {
+    margin: 0;
+    max-width: 16ch;
+    font: var(--text-display);
+    letter-spacing: var(--tracking-display);
+  }
+  .room-story p {
+    margin-block-end: 0;
+    max-width: var(--measure-prose);
+    font: var(--text-body);
+  }
+  .room-story .room-credit {
+    font: var(--text-small);
+    font-weight: 600;
+    letter-spacing: var(--tracking-eyebrow);
+    text-transform: uppercase;
+  }
+
+  /* A portrait photograph takes half the room; the story has the other half
+     to itself, on Ink, lit from the photograph's side. */
+  @media (min-width: 900px) {
+    .room.is-tall .room-pin :global(.room-photo) {
+      width: 50%;
+      margin-inline-start: 50%;
+    }
+    .room.is-tall .room-shade {
+      inset-inline-start: 50%;
+    }
+    .room.is-tall .room-pin::before {
+      content: '';
+      position: absolute;
+      inset: 0 50% 0 0;
+      background: radial-gradient(ellipse 90% 70% at 100% 60%, var(--room-light), transparent 70%);
+      opacity: 0.32;
+    }
+    .room.is-tall .room-story {
+      width: 50%;
+      background: none;
+    }
+    .room.is-tall .room-story::before {
+      content: none;
+    }
+    .room.is-tall.is-flip .room-pin :global(.room-photo) {
+      margin-inline-start: 0;
+    }
+    .room.is-tall.is-flip .room-shade {
+      inset-inline: 0 50%;
+    }
+    .room.is-tall.is-flip .room-pin::before {
+      inset: 0 0 0 50%;
+      background: radial-gradient(ellipse 90% 70% at 0% 60%, var(--room-light), transparent 70%);
+    }
+    .room.is-tall.is-flip .room-story {
+      margin-inline-start: 50%;
+    }
+  }
+
+  .house-note {
+    margin-block: var(--space-content) 0;
+    padding-inline: var(--house-edge);
+    font: var(--text-small);
     color: var(--color-paper-40);
   }
 </style>
