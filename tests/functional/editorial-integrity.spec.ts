@@ -259,8 +259,8 @@ test('ODDference speakers have public relevance hooks and mobile-readable biogra
   await page.goto('/oddference');
   const hooks = page.locator('.spk-card .spk-hook');
   await expect(hooks).toHaveCount(6);
-  await expect(hooks.first()).toHaveText('How do you turn change into a movement?');
-  await expect(hooks.nth(1)).toContainText('efficiency and growth');
+  await expect(hooks.first()).toHaveText('How do you help people become changemakers?');
+  await expect(hooks.nth(1)).toContainText('beauty change how we do business');
   await expect(page.locator('.spk-card .spk-bio')).toHaveCount(6);
   await expect(page.locator('.spk-card .spk-bio').first()).toContainText('2008 presidential campaign');
   await expect(page.locator('.spk-card .spk-bio').last()).toContainText('human agency');
@@ -294,4 +294,23 @@ test('ODDference archive photos are monochrome and outdated ticket copy is remov
     'Why book before the full programme is announced?',
     'Where and when does ODDference take place?',
   ]);
+});
+
+
+test('ODDference public speaker positioning follows the submitted speaker bios', async ({ page }) => {
+  await page.goto('/oddference');
+  const cards = page.locator('.spk-card');
+  await expect(cards).toHaveCount(6);
+  await expect(cards.nth(1).locator('.spk-hook')).toHaveText('Can beauty change how we do business?');
+  await expect(cards.nth(2).locator('.spk-hook')).toHaveText('What type of ancestor do you want to be?');
+  await expect(cards.nth(3).locator('.spk-hook')).toHaveText(
+    'How do you listen and collaborate when nothing is certain?',
+  );
+  await expect(cards.nth(5).locator('.spk-hook')).toHaveText(
+    'What does human agency mean in the age of AI?',
+  );
+  await expect(cards.nth(1).locator('.spk-bio')).toContainText('House of Beautiful Business');
+  await expect(cards.nth(2).locator('.spk-bio')).toContainText('Leadership Legacy');
+  await expect(cards.nth(3).locator('.spk-bio')).toContainText('freelance');
+  await expect(cards.nth(5).locator('.spk-bio')).toContainText('Katapult Future Fest');
 });
