@@ -189,7 +189,7 @@ test('ODDference shows its approved eight-question FAQ after tickets and partner
     'How is ODDference different from other business conferences?',
     'Who will I meet?',
     'What can I expect from the programme?',
-    'Why buy a ticket before the full programme is announced?',
+    'Why book before the full programme is announced?',
     'Where and when does ODDference take place?',
   ];
   await expect(faq.locator('summary')).toHaveText(questions);
@@ -251,4 +251,47 @@ test('ODDference speaker bios render without mirrored flips on narrow mobile scr
   expect(geometry.backTransform).toBe('none');
   expect(geometry.bioTop).toBeGreaterThanOrEqual(geometry.frontBottom - 2);
   expect(geometry.fullHeight).toBeGreaterThan(geometry.frontHeight);
+});
+
+
+test('ODDference speakers have public relevance hooks and mobile-readable biographies', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/oddference');
+  const hooks = page.locator('.spk-card .spk-hook');
+  await expect(hooks).toHaveCount(6);
+  await expect(hooks.first()).toHaveText('How do you turn change into a movement?');
+  await expect(hooks.nth(1)).toContainText('efficiency and growth');
+  await expect(page.locator('.spk-card .spk-bio')).toHaveCount(6);
+  await expect(page.locator('.spk-card .spk-bio').first()).toContainText('2008 presidential campaign');
+  await expect(page.locator('.spk-card .spk-bio').last()).toContainText('human agency');
+
+  const present = await page.locator('.spk-card').first().evaluate((element) => ({
+    hook: getComputedStyle(element.querySelector('.spk-hook')!).display,
+    back: getComputedStyle(element.querySelector('.spk-back')!).transform,
+  }));
+  expect(present.hook).not.toBe('none');
+  expect(present.back).toBe('none');
+});
+
+test('ODDference archive photos are monochrome and outdated ticket copy is removed', async ({
+  page,
+}) => {
+  await page.goto('/oddference');
+  const past = page.locator('.oddc-past-card img').first();
+  await expect(past).toBeVisible();
+  expect(await past.evaluate((img) => getComputedStyle(img).filter)).toContain('grayscale(1)');
+  const current = page.locator('.spk-front.has-photo img').first();
+  expect(await current.evaluate((img) => getComputedStyle(img).filter)).not.toContain('grayscale(1)');
+  await expect(page.getByRole('heading', { name: 'Business problems don\'t always need business answers.' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Join ODDference 2027.' })).toBeVisible();
+  await expect(page.locator('#faq summary')).toContainText([
+    'Who is ODDference for?',
+    'Why is ODDference relevant to my work?',
+    'What will I take back to my organisation?',
+    'How is ODDference different from other business conferences?',
+    'Who will I meet?',
+    'What can I expect from the programme?',
+    'Why book before the full programme is announced?',
+    'Where and when does ODDference take place?',
+  ]);
 });
