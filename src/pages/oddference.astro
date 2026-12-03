@@ -13,6 +13,9 @@
 //   2026 session highlights are no longer rendered. Order: hero · premise ·
 //   2027 cards · themes · 2026 banner · tickets · aftermovie · FAQ.
 //
+// * 2026-12-03 (Ronny): logo wall of the speakers' organisations directly
+//   under the 2026 banner (content: `speakerOrganisations`).
+//
 // * 2026-09-17: "Who it's for" was deleted as a section; the FAQ holds
 //   its audience list. The 2026 session titles stay archived in content but
 //   no longer compete with the 2027 lineup on the public landing page.
@@ -51,6 +54,7 @@ import SectionIntro from '../components/sections/SectionIntro.astro';
 import FeatureGrid from '../components/sections/FeatureGrid.astro';
 import PricingGrid from '../components/sections/PricingGrid.astro';
 import FAQList from '../components/sections/FAQList.astro';
+import LogoStrip from '../components/sections/LogoStrip.astro';
 import Pill from '../components/primitives/Pill.astro';
 import oddferenceWordmark from '../assets/logos/oddference-wordmark.svg';
 
@@ -238,6 +242,21 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
             </div>
           </div>
         </section>
+      )
+    }
+
+    {
+      /* 4b. Logo wall (2026-12-03, Ronny): the organisations the 2026
+         speakers belong to, right under the banner. Not a partner list, so
+         the copy never says sponsor. */
+      page.speakerOrganisations && (
+        <LogoStrip
+          eyebrow={page.speakerOrganisations.eyebrow}
+          title={page.speakerOrganisations.title}
+          items={page.speakerOrganisations.items}
+          size="large"
+          compact
+        />
       )
     }
 
