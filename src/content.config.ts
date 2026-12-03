@@ -1244,7 +1244,12 @@ const pages = defineCollection({
               // telling title. `body` is the back. Both come from the speaker
               // form (Aki's "ODDference 2027 Speaker … Assets Form") where
               // the speaker filled it in.
-              tag: z.string(),
+              // Speaker roles must read like natural language, never as
+              // dot-separated keyword stacks. This is a build-time contract:
+              // a future content edit with these glyphs fails validation.
+              tag: z.string().refine((value) => !/[\u00b7\u2022\u2219\u22c5]/u.test(value), {
+                message: 'Speaker roles must use words, commas or "and", not separator dots',
+              }),
               // Public sales-page editorial framing, not confirmed session titles.
               // Four of the six speakers (Tim, Ida, Ada, Elsa) have submitted
               // first-person source information in the official responses
