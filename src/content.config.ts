@@ -1245,9 +1245,11 @@ const pages = defineCollection({
               // form (Aki's "ODDference 2027 Speaker … Assets Form") where
               // the speaker filled it in.
               tag: z.string(),
-              // Public landing-page editorial framing, separate from the
-              // speaker-supplied biography used on the noindex speaker hub.
-              // These are reasons to hear the person, never session titles.
+              // Public sales-page editorial framing, not confirmed session titles.
+              // Four of the six speakers (Tim, Ida, Ada, Elsa) have submitted
+              // first-person source information in the official responses
+              // sheet as of 2026-12-03. Henry and Ferdinando have not yet
+              // responded there; preserve only separately published facts.
               publicHook: z.string().optional(),
               publicBio: z.string().optional(),
               // Their own headshot from the speaker form. No photo yet = a
