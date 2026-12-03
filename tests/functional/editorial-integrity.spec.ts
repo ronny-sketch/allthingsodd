@@ -232,6 +232,11 @@ test('ODDference speaker bios render without mirrored flips on narrow mobile scr
   await page.goto('/oddference');
   const card = page.locator('.spk-card').filter({ has: page.locator('.spk-name', { hasText: 'Ada Parris' }) });
   await expect(card).toHaveCount(1);
+  await expect(card.locator('.spk-front .spk-name')).toBeVisible();
+  await expect(card.locator('.spk-front .spk-hook')).toHaveCount(0);
+  await expect(card.locator('.spk-back .spk-hook')).not.toBeVisible();
+  await card.locator('.spk-open').click();
+  await expect(card.locator('.spk-back .spk-hook')).toBeVisible();
   await expect(card.locator('.spk-bio')).toBeVisible();
   await expect(card.getByRole('link', { name: /adahparris\.com/ })).toBeVisible();
   const geometry = await card.evaluate((element) => {
@@ -249,8 +254,10 @@ test('ODDference speaker bios render without mirrored flips on narrow mobile scr
   });
   expect(geometry.flipTransform).toBe('none');
   expect(geometry.backTransform).toBe('none');
-  expect(geometry.bioTop).toBeGreaterThanOrEqual(geometry.frontBottom - 2);
-  expect(geometry.fullHeight).toBeGreaterThan(geometry.frontHeight);
+  expect(geometry.fullHeight).toBeGreaterThan(0);
+  await card.locator('.spk-close').click();
+  await expect(card.locator('.spk-front .spk-name')).toBeVisible();
+  await expect(card.locator('.spk-back .spk-hook')).not.toBeVisible();
 });
 
 
@@ -265,12 +272,12 @@ test('ODDference speakers have public relevance hooks and mobile-readable biogra
   await expect(page.locator('.spk-card .spk-bio').first()).toContainText('2008 presidential campaign');
   await expect(page.locator('.spk-card .spk-bio').last()).toContainText('human agency');
 
-  const present = await page.locator('.spk-card').first().evaluate((element) => ({
-    hook: getComputedStyle(element.querySelector('.spk-hook')!).display,
-    back: getComputedStyle(element.querySelector('.spk-back')!).transform,
-  }));
-  expect(present.hook).not.toBe('none');
-  expect(present.back).toBe('none');
+  const first = page.locator('.spk-card').first();
+  await expect(first.locator('.spk-front .spk-hook')).toHaveCount(0);
+  await expect(first.locator('.spk-back .spk-hook')).not.toBeVisible();
+  await first.locator('.spk-open').click();
+  await expect(first.locator('.spk-back .spk-hook')).toBeVisible();
+  expect(await first.locator('.spk-back').evaluate((element) => getComputedStyle(element).transform)).toBe('none');
 });
 
 test('ODDference archive photos are monochrome and outdated ticket copy is removed', async ({
@@ -313,4 +320,35 @@ test('ODDference public speaker positioning follows the submitted speaker bios',
   await expect(cards.nth(2).locator('.spk-bio')).toContainText('Leadership Legacy');
   await expect(cards.nth(3).locator('.spk-bio')).toContainText('freelance');
   await expect(cards.nth(5).locator('.spk-bio')).toContainText('Katapult Future Fest');
+});
+
+
+test('ODDference keeps speaker questions on the reverse and places the aftermovie after tickets', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/oddference');
+  const cards = page.locator('.spk-card');
+  await expect(cards).toHaveCount(6);
+  await expect(cards.locator('.spk-front .spk-hook')).toHaveCount(0);
+  await expect(cards.locator('.spk-back .spk-hook')).toHaveCount(6);
+  await expect(cards.first().locator('.spk-front .spk-name')).toBeVisible();
+  const order = await page.evaluate(() => {
+    const tickets = document.querySelector('#tickets');
+    const film = document.querySelector('.aftermovie-feature');
+    const faq = document.querySelector('#faq');
+    if (!tickets || !film || !faq) return null;
+    return {
+      aftermovieAfterTickets: !!(tickets.compareDocumentPosition(film) & Node.DOCUMENT_POSITION_FOLLOWING),
+      aftermovieBeforeFaq: !!(film.compareDocumentPosition(faq) & Node.DOCUMENT_POSITION_FOLLOWING),
+    };
+  });
+  expect(order).toEqual({ aftermovieAfterTickets: true, aftermovieBeforeFaq: true });
+});
+
+
+test('Work with ODD uses a collaborative invitation in its contact section', async ({ page }) => {
+  await page.goto('/work-with-odd');
+  await expect(page.getByRole('heading', { name: 'What should we make happen together?' })).toBeVisible();
+  await expect(page.getByText('What are you trying to make happen?', { exact: true })).toHaveCount(0);
 });
