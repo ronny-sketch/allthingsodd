@@ -171,6 +171,13 @@ GitHub — ronny-sketch/allthingsodd (canonical repo, version history)
    `src/pages/oddspace/membership.astro`); a meta separator is "·".
    `npm run check:identity` fails on the glyph. See `brand/BRAND-GUIDE.md` §3.
 
+## Copy formatting — no dot-separated word stacks (2026-12-03)
+
+- Never format a person's role, professional title, organisation, discipline or descriptive sentence as a string of words separated by centred dots (middle dot, bullet, bullet operator or similar glyph). **Not even in speaker cards.**
+- Use grammatical English instead: "Futurist, artist and AI ethicist", not "Futurist · Artist · AI ethicist"; "Founder and CEO at Lineage Foresight", not "Founder and CEO · Lineage Foresight".
+- Speaker-role `tag` fields in `src/content/pages/oddference-speakers.json` are checked by the Zod content schema, so CI must reject this formatting if someone reintroduces it.
+- Treat this as a global editorial preference for new/edited public copy. Existing compact metadata (dates, locations, navigation) has a separate historic design convention; do not extend that convention into speaker roles or prose.
+
 ## CMS rules
 
 - Content lives in `src/content/`, presentation lives in `src/components/` —
