@@ -1,0 +1,68 @@
+---
+// Poster type (ODDtheatre v2, 2026-12-03): a word drawn to fill its box edge
+// to edge, the way a club poster sets a name. It is a graphic, not text at a
+// size: an SVG whose one <text> is fitted to the full width with textLength,
+// and `preserveAspectRatio="none"` lets the caller's CSS height pull the
+// letters taller than Forta draws them. So it has no font-size of its own and
+// sits outside the five-step type ladder on purpose
+// (docs/design-system.md#typography, exception 8).
+//
+// Always aria-hidden. The words it draws must also exist as real text: pass
+// `label` to render them in a `.sr-only` span beside the drawing (a heading
+// whose visible glyphs are this component), or leave it out when a real
+// heading nearby already says the same thing.
+//
+// The caller sets the height: `--pw-h` on the element or an ancestor. The
+// viewBox is 1000 × CAP units and the type is sized so Forta's capital height
+// is exactly CAP, baseline on the bottom edge.
+interface Props {
+  text: string;
+  label?: string;
+  outline?: boolean;
+}
+const { text, label, outline = false } = Astro.props;
+// Forta's capital height is 0.759 of its em (canvas measureText of "H" at
+// 100px: ascent 75.9; round letters overshoot to 78 and 1.8 below, which is
+// why the drawing lets its overflow show). Forta is unicase, so the case of
+// `text` does not change what is drawn.
+const CAP = 100;
+const FONT_SIZE = CAP / 0.759;
+---
+
+{label && <span class="sr-only">{label}</span>}
+<svg
+  class:list={['poster-word', outline && 'is-outline']}
+  viewBox={`0 0 1000 ${CAP}`}
+  preserveAspectRatio="none"
+  aria-hidden="true"
+  focusable="false"
+>
+  <text x="0" y={CAP} font-size={FONT_SIZE} textLength="1000" lengthAdjust="spacingAndGlyphs"
+    >{text}</text
+  >
+</svg>
+
+<style>
+  .poster-word {
+    display: block;
+    width: 100%;
+    height: var(--pw-h, 6rem);
+    overflow: visible;
+    fill: currentcolor;
+    font-family: var(--font-display);
+    /* Forta has one weight. Inside a heading the browser's bold would be
+       faked by drawing every glyph twice, which doubles an outline. */
+    font-weight: 400;
+    text-transform: uppercase;
+    user-select: none;
+  }
+  .poster-word.is-outline {
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+  }
+  .poster-word.is-outline text {
+    vector-effect: non-scaling-stroke;
+  }
+</style>

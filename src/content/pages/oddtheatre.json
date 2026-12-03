@@ -26,6 +26,17 @@
     "primaryCta": { "label": "Blind Bird tickets", "href": "#tickets" },
     "secondaryCta": { "label": "Walk the house", "href": "#house" }
   },
+  "marquee": [
+    "One house",
+    "Two floors",
+    "One night",
+    "A night of learning",
+    "Greeters, not scanners",
+    "Watching is allowed",
+    "Every set gets a partner",
+    "Tribe leaders, not headliners",
+    "One ticket, the whole house"
+  ],
   "intro": {
     "heading": "A club that teaches without a lecture",
     "body": "ODDtheatre is the closing night of ODDfest week and ODD's own main production. It's a club, a theatre and a school at the same time. Nobody hands out homework.\n\nMusic, dance, performance and light share one building. Every set brings something onto the floor with it. You choose how close you get: in the middle of it, at the edge, or in a seat watching the whole thing move."
@@ -41,7 +52,8 @@
   },
   "house": {
     "heading": "Walk the house",
-    "sub": "Four places, one building. Tap a floor.",
+    "sub": "Four places, one building. Keep scrolling and you're walking it.",
+    "note": "The photographs are from ODDfest 2026 at Vanha Ylioppilastalo. ODDtheatre itself hasn't happened yet.",
     "stops": [
       {
         "id": "door",
@@ -89,7 +101,7 @@
       { "when": "20:00", "title": "Doors and a shared opening meditation", "body": "" },
       {
         "when": "Early evening",
-        "title": "Mini-workshops.",
+        "title": "Mini-workshops",
         "body": "They're short and tightly made, each with a beginning, a middle and an end. How to meet people on this floor, how to ask first, what's welcome and what isn't. Nobody else in town teaches this."
       },
       { "when": "All night", "title": "Sets, each paired with something on the floor", "body": "" },
@@ -106,7 +118,7 @@
       { "when": "Late", "title": "Quiet one-to-one moments in the spaces between", "body": "" },
       {
         "when": "On the way out",
-        "title": "The empathy alley.",
+        "title": "The empathy alley",
         "body": "Speakers along the corridor say kind things as you pass. You leave with a small gift: a QR code that opens something to watch or listen to on the way home, and an idea of what your own superpower is."
       }
     ]

@@ -1,18 +1,21 @@
-// "Walk the house" on /oddtheatre: four toggle buttons (aria-pressed) light one
-// level of the cross-section and swap in that stop's copy and photograph. The
-// server renders the default stop already selected, so without this script the
-// page is a still, complete picture (a <noscript> style shows every stop).
-document.querySelectorAll<HTMLElement>('[data-wth]').forEach((root) => {
-  const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-stop-btn]')];
-  const stops = [...root.querySelectorAll<HTMLElement>('[data-stop]')];
-  const levels = [...root.querySelectorAll<SVGGElement>('[data-level]')];
-  function pick(id: string): void {
-    root.dataset.active = id;
-    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.stopBtn === id)));
-    stops.forEach((s) => (s.hidden = s.dataset.stop !== id));
-    levels.forEach((g) => g.classList.toggle('is-active', g.dataset.level === id));
-  }
-  buttons.forEach((b) => b.addEventListener('click', () => pick(b.dataset.stopBtn!)));
-  // The drawing itself is a pointer shortcut; keyboard users have the buttons.
-  levels.forEach((g) => g.addEventListener('click', () => pick(g.dataset.level!)));
-});
+// "Walk the house" on /oddtheatre: the lift bar marks the room you are in.
+// Everything else is plain links and scroll, so without this script the house
+// still works and the bar is simply four links with none marked. A room is
+// "the one you are in" when it crosses the middle of the screen.
+const stops = [...document.querySelectorAll<HTMLAnchorElement>('[data-lift]')];
+if (stops.length && 'IntersectionObserver' in window) {
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const here = (entry.target as HTMLElement).dataset.room;
+        for (const a of stops) {
+          if (a.dataset.lift === here) a.setAttribute('aria-current', 'location');
+          else a.removeAttribute('aria-current');
+        }
+      }
+    },
+    { rootMargin: '-50% 0px -50% 0px' },
+  );
+  document.querySelectorAll('[data-room]').forEach((room) => io.observe(room));
+}

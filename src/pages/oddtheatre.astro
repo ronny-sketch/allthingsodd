@@ -3,21 +3,40 @@
 // ODD subpage, live but hidden (2026-12-02): `noindex`, out of the nav and
 // footer, out of the sitemap (astro.config.mjs), shared by link. The frame is
 // the same as /oddfest and /oddference (Layout + SubpageFrame, copy in
-// src/content/pages/oddtheatre.json); the night gets its own identity inside
-// it: one photograph carrying a hero, type in Paper over an Ink scrim.
+// src/content/pages/oddtheatre.json).
 //
-// The copy is a draft. Every "⚑" in the JSON is rendered by DraftNote as a
-// "Draft note", so nothing undecided is hidden. The tickets are static: the
+// v2 (2026-12-03): rebuilt as a club night's page, not an article about one.
+// v1 was centred prose under small headings with a line drawing of the house.
+// Measured against Amnesia, Hï, Fuse, Horst and Berghain, the difference was
+// not colour or motion, it was scale and position: their words are as wide as
+// the screen, their rooms are the screen, and nothing sits in a polite centred
+// column. So, inside the ODD system (Ink and Paper, Forta and Gabarito, the
+// existing accents as light):
+//
+//   - the name, the house, the theme, the talent policy and the tickets are
+//     set as poster type (PosterWord: a fitted graphic, not a sixth type size)
+//   - the house is walked by scrolling, one full-screen room per stop
+//     (WalkTheHouse)
+//   - every section runs from one shared edge, left-aligned, across the full
+//     width between the rails; nothing is centred
+//   - two bands of the night's own phrases keep moving (PhraseMarquee)
+//   - a round ticket stamp sits in the corner between the hero and the
+//     tickets, except inside the house. It is rendered off and
+//     oddtheatre-tickets.ts turns it on, so it never flashes over the hero;
+//     with scripting off a <noscript> rule shows it throughout
+//
+// The copy is still a draft. Every "⚑" in the JSON is rendered by DraftNote as
+// a "Draft note", so nothing undecided is hidden. The tickets are static: the
 // Blind Bird button opens a note, it never reaches checkout.
 import { getEntry } from 'astro:content';
 import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import SubpageFrame from '../components/sections/SubpageFrame.astro';
-import PhotoBreak from '../components/sections/PhotoBreak.astro';
 import PhotoWall from '../components/sections/PhotoWall.astro';
-import Timeline from '../components/sections/Timeline.astro';
 import PricingGrid from '../components/sections/PricingGrid.astro';
 import WalkTheHouse from '../components/sections/WalkTheHouse.astro';
+import PhraseMarquee from '../components/sections/PhraseMarquee.astro';
+import PosterWord from '../components/primitives/PosterWord.astro';
 import DraftNote from '../components/primitives/DraftNote.astro';
 import Pill from '../components/primitives/Pill.astro';
 import { photographers } from '../components/sections/photo-credits';
@@ -42,6 +61,11 @@ const credits = photographers(
 
 // "Set × partner" items split into two cells; a plain item stays one line.
 const pairs = page.pairs.items.map((item) => item.split(' × '));
+
+// "Tribe leaders, not headliners" is set as two poster lines, broken at its
+// comma. The line break does the comma's work, so the drawing drops it (the
+// heading's real text keeps it). A heading without one stays a single line.
+const policyLines = page.policy.heading.split(/,\s*/);
 
 // The tickets reuse ODDference's tier cards (PricingGrid). Static: only the
 // first tier has a button, and its link is intercepted by oddtheatre-tickets.ts.
@@ -71,155 +95,244 @@ const tiers = page.tickets.tiers.map((t, i) => ({
         src={page.hero.image}
         alt={page.hero.alt}
         widths={[800, 1200, 1600, 1920]}
-        sizes="100vw"
+        sizes="(max-width: 820px) 200vw, 100vw"
         loading="eager"
         fetchpriority="high"
       />
       <div class="otp-hero-scrim"></div>
       <div class="otp-hero-inner">
-        <span class="eyebrow otp-hero-eyebrow">{page.hero.eyebrow}</span>
-        <h1 class="otp-hero-title">{page.hero.title}</h1>
-        <p class="otp-hero-lede">{page.hero.lede}</p>
-        <p class="otp-hero-meta">{page.hero.meta}</p>
-        <DraftNote align="start" text={page.hero.metaFlag} />
-        <div class="otp-hero-cta">
-          <Pill href={page.hero.primaryCta.href} variant="ticket" magnetic>
-            {page.hero.primaryCta.label}
-          </Pill>
-          <Pill href={page.hero.secondaryCta.href} variant="outline" magnetic>
-            {page.hero.secondaryCta.label}
-          </Pill>
+        <div class="otp-hero-top">
+          <span class="otp-hero-kicker">{page.hero.eyebrow}</span>
+          <div class="otp-hero-when">
+            <span class="otp-hero-kicker">{page.hero.meta}</span>
+            <DraftNote align="start" text={page.hero.metaFlag} />
+          </div>
+        </div>
+        <div class="otp-hero-foot">
+          <h1 class="otp-hero-title">
+            <PosterWord text={page.hero.title} label={page.hero.title} />
+          </h1>
+          <div class="otp-hero-row">
+            <p class="otp-hero-lede">{page.hero.lede}</p>
+            <div class="otp-hero-cta">
+              <Pill href={page.hero.primaryCta.href} variant="ticket" magnetic>
+                {page.hero.primaryCta.label}
+              </Pill>
+              <Pill href={page.hero.secondaryCta.href} variant="outline" magnetic>
+                {page.hero.secondaryCta.label}
+              </Pill>
+            </div>
+          </div>
         </div>
       </div>
     </header>
 
-    <section>
-      <div class="wrap flow otp-prose">
-        <div class="section-head"><h2>{page.intro.heading}</h2></div>
-        {paragraphs(page.intro.body).map((p) => <p class="otp-lead reveal">{p}</p>)}
-      </div>
-    </section>
+    <div class="otp">
+      <a class="otp-stamp" href={page.hero.primaryCta.href} data-ticket-stamp data-off>
+        <span class="sr-only">{page.hero.primaryCta.label}</span>
+        <svg class="otp-stamp-ring" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+          <defs>
+            <path id="otp-stamp-path" d="M50 50 m-36 0 a36 36 0 1 1 72 0 a36 36 0 1 1 -72 0"></path>
+          </defs>
+          <text font-size="13.5">
+            <textPath href="#otp-stamp-path" textLength="224" lengthAdjust="spacing">
+              {`${page.tickets.heading} · `.repeat(3)}
+            </textPath>
+          </text>
+        </svg>
+        <svg class="otp-stamp-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M12 4v15M5.5 12.5 12 19l6.5-6.5"></path>
+        </svg>
+      </a>
 
-    <section>
-      <div class="wrap flow otp-prose">
-        <div class="section-head"><h2>{page.why.heading}</h2></div>
-        {paragraphs(page.why.body).map((p) => <p class="otp-lead reveal">{p}</p>)}
-        <DraftNote text={page.why.flag} />
-      </div>
-    </section>
-
-    <PhotoBreak image={page.breakPhoto.image} alt={page.breakPhoto.alt} tall />
-
-    <WalkTheHouse heading={page.house.heading} sub={page.house.sub} stops={page.house.stops} />
-
-    <section>
-      <div class="wrap flow">
-        <div class="section-head"><h2>{page.night.heading}</h2></div>
-        <DraftNote text={page.night.flag} />
-        <div style="--timeline-year-col: 11rem">
-          <Timeline
-            items={page.night.items.map((i) => ({ year: i.when, title: i.title, body: i.body }))}
-          />
+      <section>
+        <div class="bleed otp-band otp-split">
+          <h2 class="otp-statement reveal">{page.intro.heading}</h2>
+          <div class="otp-copy flow">
+            {paragraphs(page.intro.body).map((p) => <p class="reveal">{p}</p>)}
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section>
-      <div class="wrap flow">
-        <div class="section-head"><h2>{page.pairs.heading}</h2></div>
-        <p class="otp-lead otp-centre reveal">{page.pairs.body}</p>
-        <DraftNote text={page.pairs.flag} />
-        <ul class="otp-pairs reveal" role="list">
-          {
-            pairs.map((cells) => (
-              <li class:list={['otp-pair', cells.length === 1 && 'is-single']}>
-                {cells.map((cell, i) => (
-                  <>
-                    {i > 0 && (
-                      <span class="otp-times" aria-label="paired with">
-                        ×
-                      </span>
-                    )}
-                    <span class="otp-cell">
-                      <DraftNote inline text={cell} />
-                    </span>
-                  </>
-                ))}
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-    </section>
+      <PhraseMarquee items={page.marquee} paper />
 
-    <section>
-      <div class="wrap flow">
-        <PhotoWall photos={page.photos.items} />
-        <p class="otp-credit">
-          {page.photos.caption}
-          {credits && ` Photography: ${credits}.`}
-        </p>
-      </div>
-    </section>
+      <WalkTheHouse
+        heading={page.house.heading}
+        sub={page.house.sub}
+        stops={page.house.stops}
+        note={page.house.note}
+      />
 
-    <section>
-      <div class="wrap flow otp-prose">
-        <div class="section-head"><h2>{page.policy.heading}</h2></div>
-        <p class="otp-lead reveal">{page.policy.body}</p>
-      </div>
-    </section>
-
-    <section>
-      <div class="wrap flow otp-prose">
-        <div class="section-head"><h2>{page.light.heading}</h2></div>
-        <p class="otp-lead reveal">{page.light.body}</p>
-        <DraftNote text={page.light.flag} />
-      </div>
-    </section>
-
-    <section>
-      <div class="wrap flow otp-prose">
-        <div class="section-head"><h2>{page.finale.heading}</h2></div>
-        {paragraphs(page.finale.body).map((p) => <p class="otp-lead reveal">{p}</p>)}
-      </div>
-    </section>
-
-    <section id="tickets" class="otp-anchor">
-      <div class="wrap flow">
-        <div class="section-head">
-          <h2>{page.tickets.heading}</h2>
-          <p class="otp-sub">{page.tickets.sub}</p>
-        </div>
-        <div data-ticket-cta>
-          <PricingGrid items={tiers} />
-        </div>
-        <div id="otp-note" class="otp-ticket-note" hidden>
-          <DraftNote text={`⚑ ${page.tickets.note}`} />
-        </div>
-        <noscript
-          ><style>
-            #otp-note[hidden] {
-              display: block !important;
+      <section>
+        <div class="bleed otp-band flow">
+          <div class="otp-head">
+            <h2>{page.night.heading}</h2>
+            <DraftNote align="start" text={page.night.flag} />
+          </div>
+          <ol class="otp-run" role="list">
+            {
+              page.night.items.map((item) => (
+                <li class="otp-run-row reveal">
+                  <span class="otp-run-when">{item.when}</span>
+                  <div class="otp-run-what">
+                    <p class="otp-run-title">{item.title}</p>
+                    {item.body && <p class="otp-run-body">{item.body}</p>}
+                  </div>
+                </li>
+              ))
             }
-          </style></noscript
-        >
-      </div>
-    </section>
+          </ol>
+        </div>
+      </section>
+
+      <section>
+        <div class="bleed otp-band flow">
+          <div class="otp-head">
+            <h2>{page.pairs.heading}</h2>
+            <p class="otp-head-body">{page.pairs.body}</p>
+            <DraftNote align="start" text={page.pairs.flag} />
+          </div>
+          <ul class="otp-pairs" role="list">
+            {
+              pairs.map((cells) => (
+                <li class:list={['otp-pair', 'reveal', cells.length === 1 && 'is-single']}>
+                  {cells.map((cell, i) => (
+                    <>
+                      {i > 0 && (
+                        <span class="otp-times" aria-label="paired with">
+                          ×
+                        </span>
+                      )}
+                      <span class="otp-cell">
+                        <DraftNote inline text={cell} />
+                      </span>
+                    </>
+                  ))}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </section>
+
+      <section class="flow">
+        <div class="bleed otp-why-stage">
+          <Image
+            class="otp-why-photo"
+            src={page.breakPhoto.image}
+            alt={page.breakPhoto.alt}
+            widths={[640, 960, 1280, 1600, 1920]}
+            sizes="(max-width: 820px) 220vw, 100vw"
+          />
+          <div class="otp-why-scrim"></div>
+          <h2 class="otp-poster otp-band">
+            <PosterWord text={page.why.heading} label={page.why.heading} />
+          </h2>
+        </div>
+        <div class="bleed otp-band flow">
+          <div class="otp-columns">
+            {paragraphs(page.why.body).map((p) => <p class="reveal">{p}</p>)}
+          </div>
+          <div><DraftNote align="start" text={page.why.flag} /></div>
+        </div>
+      </section>
+
+      <section>
+        <div class="bleed otp-band flow">
+          <h2 class="otp-poster otp-poster-lines">
+            <span class="sr-only">{page.policy.heading}</span>
+            {policyLines.map((line) => <PosterWord text={line} />)}
+          </h2>
+          <div class="otp-split">
+            <p class="otp-copy reveal">{page.policy.body}</p>
+            <div class="otp-light flow reveal">
+              <h3>{page.light.heading}</h3>
+              <p>{page.light.body}</p>
+              <div><DraftNote align="start" text={page.light.flag} /></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="bleed otp-band flow">
+          <PhotoWall photos={page.photos.items} />
+          <p class="otp-credit">
+            {page.photos.caption}
+            {credits && ` Photography: ${credits}.`}
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <div class="bleed otp-band otp-split">
+          <h2 class="otp-statement reveal">{page.finale.heading}</h2>
+          <div class="otp-copy flow">
+            {paragraphs(page.finale.body).map((p) => <p class="reveal">{p}</p>)}
+          </div>
+        </div>
+      </section>
+
+      <PhraseMarquee items={page.marquee} />
+
+      <section id="tickets">
+        <div class="bleed otp-band flow">
+          <h2 class="otp-poster">
+            <PosterWord text={page.tickets.heading} label={page.tickets.heading} />
+          </h2>
+          <p class="otp-tickets-sub">{page.tickets.sub}</p>
+          <div data-ticket-cta>
+            <PricingGrid items={tiers} />
+          </div>
+          <div id="otp-note" class="otp-ticket-note" hidden>
+            <DraftNote align="start" text={`⚑ ${page.tickets.note}`} />
+          </div>
+          <noscript
+            ><style>
+              #otp-note[hidden] {
+                display: block !important;
+              }
+              .otp-stamp[data-off] {
+                opacity: 1 !important;
+                visibility: visible !important;
+              }
+            </style></noscript
+          >
+        </div>
+      </section>
+    </div>
   </SubpageFrame>
 </Layout>
 
 <script src="../scripts/oddtheatre-tickets.ts"></script>
 
 <style>
+  /* One edge for the whole page. Every block is full-bleed between the rails
+     and pads to this, so poster type, rooms and running copy all start on the
+     same line: 1.25rem on a phone, the 68px rail plus a fluid step above it. */
+  .otp-hero,
+  .otp {
+    --otp-edge: 1.25rem;
+  }
+  @media (min-width: 821px) {
+    .otp-hero,
+    .otp {
+      --otp-edge: calc(68px + clamp(1.5rem, 2.5vw, 3rem));
+    }
+  }
+  .otp-band {
+    padding-inline: var(--otp-edge);
+  }
+
+  /* ---------- hero: the poster ---------- */
   /* The hero is an edge, not a padded section (SubpageFrame's hero slot is
-     full-bleed between the rails). One photograph, an Ink scrim from the text
-     outwards, everything over it in full Paper. */
+     full-bleed between the rails). One photograph, an Ink scrim, the name as
+     wide as the house, everything over it in full Paper. */
   .otp-hero {
     position: relative;
     isolation: isolate;
     display: flex;
-    align-items: flex-end;
-    min-height: min(88svh, 52rem);
+    min-height: calc(100svh - var(--nav-h));
     overflow: hidden;
   }
   .otp-hero-photo {
@@ -229,134 +342,370 @@ const tiers = page.tickets.tiers.map((t, i) => ({
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: 60% 30%;
+    object-position: 62% 85%;
   }
   .otp-hero-scrim {
     position: absolute;
     inset: 0;
     z-index: -1;
-    background:
-      linear-gradient(to top, rgb(14 9 11 / 86%) 0%, rgb(14 9 11 / 55%) 38%, rgb(14 9 11 / 8%) 78%),
-      linear-gradient(to right, rgb(14 9 11 / 55%) 0%, rgb(14 9 11 / 0%) 65%);
+    background: linear-gradient(
+      to top,
+      rgb(14 9 11 / 92%) 0%,
+      rgb(14 9 11 / 62%) 34%,
+      rgb(14 9 11 / 6%) 66%,
+      rgb(14 9 11 / 52%) 100%
+    );
   }
   .otp-hero-inner {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    gap: var(--space-5);
+    justify-content: space-between;
+    gap: var(--space-12);
     width: 100%;
-    max-width: var(--width-wide);
-    margin-inline: auto;
-    padding: var(--space-32) var(--gutter) var(--space-12);
+    padding: var(--space-8) var(--otp-edge) var(--space-10);
     color: var(--color-paper);
   }
-  @media (min-width: 821px) {
-    .otp-hero-inner {
-      padding-inline: calc(88px + var(--space-8));
-    }
+  .otp-hero-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-8);
   }
-  .otp-hero-eyebrow {
-    color: var(--color-paper);
-  }
-  .otp-hero-title {
-    font: var(--text-hero);
-    letter-spacing: var(--tracking-hero);
-    margin: 0;
-    color: var(--color-paper);
-  }
-  .otp-hero-lede {
-    font: var(--text-heading);
-    letter-spacing: var(--tracking-heading);
-    max-width: 30ch;
-    margin: 0;
-    color: var(--color-paper);
-    text-wrap: balance;
-  }
-  .otp-hero-meta {
+  .otp-hero-kicker {
     font: var(--text-small);
     font-weight: 600;
-    letter-spacing: var(--tracking-caps);
+    letter-spacing: var(--tracking-eyebrow);
+    text-transform: uppercase;
+  }
+  /* The date and its draft flag stay together: a date with its "not final"
+     somewhere else on the screen reads as confirmed. */
+  .otp-hero-when {
+    display: grid;
+    gap: var(--space-2);
+  }
+  .otp-hero-foot {
+    display: grid;
+    gap: var(--space-8);
+  }
+  .otp-hero-title {
     margin: 0;
-    color: var(--color-paper);
+    --pw-h: clamp(6.5rem, 22vw, 20rem);
+  }
+  .otp-hero-row {
+    display: grid;
+    gap: var(--space-6);
+  }
+  @media (min-width: 900px) {
+    .otp-hero-row {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+      gap: var(--space-12);
+    }
+  }
+  .otp-hero-lede {
+    max-width: 26ch;
+    margin: 0;
+    font: var(--text-heading);
+    letter-spacing: var(--tracking-heading);
+    text-wrap: balance;
   }
   .otp-hero-cta {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-3);
-    margin-top: var(--space-3);
   }
 
-  .otp-prose {
-    max-width: 46rem;
+  /* ---------- statements and copy ---------- */
+  /* A statement beside its copy. Hero is the page's loud voice (two of them:
+     what the night is, and what it closes); copy stays Body on its measure. */
+  .otp-split {
+    display: grid;
+    gap: var(--space-content) var(--space-12);
   }
-  /* Margin-inline only: the parent's .flow owns the space between blocks. */
-  .otp-lead {
-    margin-inline: auto;
+  @media (min-width: 900px) {
+    .otp-split {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      align-items: start;
+    }
+  }
+  .otp-statement {
+    margin: 0;
+    max-width: 14ch;
+    font: var(--text-hero);
+    letter-spacing: var(--tracking-hero);
+    color: var(--color-paper);
+  }
+  .otp-copy,
+  .otp-copy p,
+  .otp-columns p {
+    max-width: var(--measure-prose);
     font: var(--text-body);
     color: var(--color-paper-80);
-    max-width: var(--measure-prose);
-    text-align: center;
   }
-  .otp-centre {
-    margin-inline: auto;
-    text-align: center;
+  .otp-copy p {
+    margin-block-end: 0;
   }
-  .otp-sub {
-    font: var(--text-body);
-    color: var(--color-paper-60);
+  p.otp-copy {
+    margin: 0;
   }
-  .otp-anchor {
-    scroll-margin-top: var(--space-16);
+  .otp-columns {
+    display: grid;
+    gap: var(--space-content) var(--space-12);
+  }
+  .otp-columns p {
+    margin: 0;
+  }
+  @media (min-width: 900px) {
+    .otp-columns {
+      grid-template-columns: repeat(2, minmax(0, var(--measure-prose)));
+    }
   }
 
-  /* Music × floor: two cells meet on a hairline. */
+  /* Poster type: a heading drawn across the full width. */
+  .otp-poster {
+    margin: 0;
+    color: var(--color-paper);
+    --pw-h: clamp(5rem, 17vw, 15rem);
+  }
+  .otp-poster-lines {
+    display: grid;
+    gap: clamp(0.75rem, 2vw, 1.75rem);
+    --pw-h: clamp(4.5rem, 14vw, 12.5rem);
+  }
+
+  /* A section's own heading on this page: Display, on the edge, with the
+     hairline under the whole head. */
+  .otp-head {
+    display: grid;
+    gap: var(--space-4);
+    padding-block-end: var(--space-6);
+    border-bottom: 1px solid var(--color-paper-20);
+  }
+  .otp-head h2 {
+    margin: 0;
+    font: var(--text-display);
+    letter-spacing: var(--tracking-display);
+    color: var(--color-paper);
+  }
+  .otp-head-body {
+    margin: 0;
+    max-width: var(--measure-prose);
+    font: var(--text-body);
+    color: var(--color-paper-80);
+  }
+
+  /* ---------- the running order ---------- */
+  /* A set-times board: when in Display, what in Heading, one row a moment.
+     .flow sets the gap above the list; the rows carry their own hairlines. */
+  .otp-run {
+    list-style: none;
+    margin-block-end: 0;
+    padding: 0;
+  }
+  .otp-run-row {
+    display: grid;
+    gap: var(--space-2) var(--space-8);
+    padding-block: var(--space-6);
+    border-bottom: 1px solid var(--color-paper-12);
+  }
+  @media (min-width: 900px) {
+    .otp-run-row {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+      align-items: baseline;
+    }
+  }
+  .otp-run-when {
+    font: var(--text-display);
+    letter-spacing: var(--tracking-display);
+    color: var(--color-paper);
+    transition: color var(--duration-fast) ease;
+  }
+  @media (hover: hover) {
+    .otp-run-row:hover .otp-run-when {
+      color: var(--color-heat);
+    }
+  }
+  .otp-run-what {
+    display: grid;
+    gap: var(--space-2);
+  }
+  .otp-run-title {
+    margin: 0;
+    max-width: 28ch;
+    font: var(--text-heading);
+    letter-spacing: var(--tracking-heading);
+    color: var(--color-paper);
+  }
+  .otp-run-body {
+    margin: 0;
+    max-width: var(--measure-prose);
+    font: var(--text-body);
+    color: var(--color-paper-80);
+  }
+
+  /* ---------- the line-up: music × floor ---------- */
   .otp-pairs {
     list-style: none;
-    margin-block: 0;
+    margin-block-end: 0;
     padding: 0;
-    max-width: 56rem;
-    margin-inline: auto;
   }
   .otp-pair {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     align-items: baseline;
-    gap: var(--space-4);
+    gap: var(--space-2) var(--space-6);
     padding-block: var(--space-6);
-    border-top: 1px solid var(--color-paper-12);
-  }
-  .otp-pair:last-child {
     border-bottom: 1px solid var(--color-paper-12);
   }
   .otp-pair.is-single {
     grid-template-columns: minmax(0, 1fr);
   }
-  /* Forta at the Body size, the site's own treatment for names in a list. */
   .otp-cell {
-    font-family: var(--font-display);
-    font-size: var(--font-size-body);
-    line-height: var(--line-height-body);
+    font: var(--text-heading);
+    letter-spacing: var(--tracking-heading);
     color: var(--color-paper);
   }
   .otp-times {
-    font-family: var(--font-body);
-    font-size: var(--font-size-body);
-    color: var(--color-paper-40);
+    font: var(--text-heading);
+    color: var(--color-heat);
   }
   @media (max-width: 700px) {
     .otp-pair {
       grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-2);
     }
   }
+
+  /* ---------- the theme: a second photograph, the word across it ---------- */
+  .otp-why-stage {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: flex-end;
+    min-height: min(78svh, 46rem);
+    padding-block-end: var(--space-8);
+    overflow: hidden;
+  }
+  .otp-why-photo {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 28%;
+  }
+  .otp-why-scrim {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(to top, rgb(14 9 11 / 88%) 0%, rgb(14 9 11 / 12%) 62%);
+  }
+  .otp-why-stage .otp-poster {
+    width: 100%;
+    color: var(--swatch-paper);
+  }
+
+  /* ---------- light credit ---------- */
+  .otp-light h3 {
+    margin: 0;
+    font: var(--text-heading);
+    letter-spacing: var(--tracking-heading);
+    color: var(--color-paper);
+  }
+  .otp-light p {
+    margin-block-end: 0;
+    max-width: var(--measure-prose);
+    font: var(--text-body);
+    color: var(--color-paper-80);
+  }
+
   .otp-credit {
     font: var(--text-small);
     color: var(--color-paper-40);
-    text-align: center;
+  }
+
+  /* ---------- the ticket stamp ---------- */
+  /* Round, because you press it. A Paper disc in the corner with the word
+     going round it; the ring turns, the arrow does not. It clears the right
+     rail on desktop and sits under the consent banner and the menu. */
+  .otp-stamp {
+    position: fixed;
+    inset-block-end: var(--space-5);
+    inset-inline-end: var(--space-4);
+    z-index: 20;
+    display: grid;
+    place-items: center;
+    width: 5rem;
+    aspect-ratio: 1;
+    border-radius: var(--radius-pill);
+    background: var(--swatch-paper);
+    color: var(--swatch-ink);
+    transition:
+      opacity var(--duration-fast) ease,
+      visibility 0s,
+      transform var(--duration-base) var(--ease-spring);
+  }
+  @media (min-width: 821px) {
+    .otp-stamp {
+      inset-inline-end: calc(68px + var(--space-6));
+      inset-block-end: var(--space-6);
+      width: 6.5rem;
+    }
+  }
+  .otp-stamp[data-off] {
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity var(--duration-fast) ease,
+      visibility 0s var(--duration-fast);
+  }
+  .otp-stamp svg {
+    grid-area: 1 / 1;
+  }
+  .otp-stamp-ring {
+    width: 100%;
+    height: 100%;
+    fill: currentcolor;
+    font-family: var(--font-display);
+    text-transform: uppercase;
+  }
+  .otp-stamp-arrow {
+    width: 34%;
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  /* The global ring is currentColor, which is Ink here, on an Ink page. */
+  .otp-stamp:focus-visible {
+    outline-color: var(--swatch-paper);
+  }
+  @media (hover: hover) {
+    .otp-stamp:hover {
+      transform: scale(1.06);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .otp-stamp-ring {
+      animation: otp-stamp-turn 18s linear infinite;
+    }
+    @keyframes otp-stamp-turn {
+      to {
+        transform: rotate(1turn);
+      }
+    }
+  }
+
+  /* ---------- tickets ---------- */
+  .otp-tickets-sub {
+    margin-block-end: 0;
+    font: var(--text-heading);
+    letter-spacing: var(--tracking-heading);
+    color: var(--color-paper);
   }
   .otp-ticket-note {
     max-width: var(--measure-prose);
-    margin-inline: auto;
   }
   .otp-ticket-note[hidden] {
     display: none;
