@@ -552,11 +552,13 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
     color: var(--color-paper);
     text-wrap: balance;
   }
+  /* Speaker roles are readable sentences, not all-caps eyebrow labels.
+     Do not introduce middle-dot role separators; the content schema rejects them. */
   .spk-tag {
     margin: var(--space-2) 0 0;
     font: var(--text-small);
-    letter-spacing: var(--tracking-eyebrow);
-    text-transform: uppercase;
+    letter-spacing: normal;
+    text-transform: none;
     color: var(--color-paper-80);
   }
   .spk-back {
