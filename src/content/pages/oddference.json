@@ -253,25 +253,6 @@
       "speakers": "Karoliina Jarenko, Simo Routarinne & Mikko Heikinpoika"
     }
   ],
-  "speakerOrganisations": {
-    "eyebrow": "ODDference 2026",
-    "title": "Where they came from.",
-    "items": [
-      { "name": "Marimekko", "logo": "../../assets/partners/logo-marimekko.svg" },
-      { "name": "Supercell", "logo": "../../assets/partners/logo-supercell.svg" },
-      { "name": "Genelec", "logo": "../../assets/partners/logo-genelec.svg" },
-      { "name": "Sitra", "logo": "../../assets/partners/logo-sitra.svg" },
-      { "name": "Kalevala", "logo": "../../assets/partners/logo-kalevala.svg" },
-      { "name": "Meow Wolf", "logo": "../../assets/partners/logo-meowwolf.svg" },
-      { "name": "National Museum of Finland", "logo": "../../assets/partners/logo-kansallismuseo.svg" },
-      { "name": "Amos Rex", "logo": "../../assets/partners/logo-amosrex.svg" },
-      { "name": "University of Southern Denmark", "logo": "../../assets/partners/logo-sdu.svg" },
-      { "name": "University of Turku", "logo": "../../assets/partners/logo-utu.svg" },
-      { "name": "Tampere University", "logo": "../../assets/partners/logo-tampere.svg" },
-      { "name": "Helsinki Book Fair", "logo": "../../assets/partners/logo-helsinkikirjamessut.svg" },
-      { "name": "LIWLIG", "logo": "../../assets/partners/logo-liwlig.svg" }
-    ]
-  },
   "aftermovie": {
     "title": "Watch the ODDference 2026 aftermovie",
     "label": "Play the aftermovie · 1:36",
