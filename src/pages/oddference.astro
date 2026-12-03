@@ -3,19 +3,19 @@
 // specified — the same treatment /oddspace got the same day — and cut down
 // on 2026-09-17 ("fewer things, shown better"):
 //
-//   1 hero · 2 the premise · 3 three reasons · 4 past speakers ·
-//   5 session highlights · 6 tickets & partnership · 7 FAQ
+//   1 hero · 2 premise · 3 confirmed 2027 speakers · 4 three themes ·
+//   5 past-speaker banner · 6 aftermovie · 7 tickets & partnership · 8 FAQ
 //
 // * 2026-12-02 (Ronny): the confirmed 2027 speakers as a name cloud right
 //   under the premise, then the 2026 speakers as a rolling photo banner
 //   (was the 5 × 2 PersonGrid, which /oddference/speakers/ still uses),
-//   then the reasons. Order now: hero · premise · 2027 cloud · 2026 banner ·
-//   reasons · session highlights · aftermovie · tickets · FAQ.
+//   then the three themes. 2026 speaker banner now follows those themes;
+//   2026 session highlights are no longer rendered. Order: hero · premise ·
+//   2027 cards · themes · 2026 banner · aftermovie · tickets · FAQ.
 //
-// * 2026-09-17: speakers 25 → 10 in one compact 5 × 2 grid (2 × 5 on
-//   phones), session highlights 12 → 5 as a tight ruled list directly under
-//   them, and "Who it's for" deleted outright (section, `whoItsFor` content,
-//   schema and CMS field). Its audience list still lives in the FAQ answer.
+// * 2026-09-17: "Who it's for" was deleted as a section; the FAQ holds
+//   its audience list. The 2026 session titles stay archived in content but
+//   no longer compete with the 2027 lineup on the public landing page.
 //
 // What changed, and why none of it is "hidden for later":
 //
@@ -160,41 +160,6 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
       )
     }
 
-    {
-      /* 2c. The 2026 speakers as a rolling banner: credibility, not a
-         chapter. The list is rendered twice for a seamless loop; the copy is
-         aria-hidden. Hover pauses it; reduced motion stops it and lets the
-         row scroll by hand instead (see the CSS). */
-      pastSpeakers.length > 0 && (
-        <section class="oddc-sub oddc-past-sub">
-          <div class="wrap">
-            <div class="section-head">
-              <span class="eyebrow">Past speakers · ODDference 2026</span>
-              <h2>Who joined us last time.</h2>
-            </div>
-          </div>
-          <div class="oddc-past">
-            <div class="oddc-past-track">
-              {[false, true].map((copy) => (
-                <ul class="oddc-past-list" aria-hidden={copy ? 'true' : undefined}>
-                  {pastSpeakers.map((p) => (
-                    <li class="oddc-past-card">
-                      {p.image && <Image src={p.image} alt="" width={360} />}
-                      <span class="oddc-past-name">{p.name}</span>
-                      <span class="oddc-past-role">
-                        {p.role}
-                        {p.organisation && `, ${p.organisation}`}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              ))}
-            </div>
-          </div>
-        </section>
-      )
-    }
-
     <!-- 3. The three selling points — major editorial blocks, not FeatureGrid
          cards: each gets real width and, where a real archive photo fits, its
          own image. The section head above them is new (2026-09-11); without
@@ -229,6 +194,41 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
     </section>
 
     {
+      /* 4. The 2026 speakers as a rolling banner: credibility, not a
+         chapter. The list is rendered twice for a seamless loop; the copy is
+         aria-hidden. Hover pauses it; reduced motion stops it and lets the
+         row scroll by hand instead (see the CSS). */
+      pastSpeakers.length > 0 && (
+        <section class="oddc-sub oddc-past-sub">
+          <div class="wrap">
+            <div class="section-head">
+              <span class="eyebrow">Past speakers · ODDference 2026</span>
+              <h2>Who joined us last time.</h2>
+            </div>
+          </div>
+          <div class="oddc-past">
+            <div class="oddc-past-track">
+              {[false, true].map((copy) => (
+                <ul class="oddc-past-list" aria-hidden={copy ? 'true' : undefined}>
+                  {pastSpeakers.map((p) => (
+                    <li class="oddc-past-card">
+                      {p.image && <Image src={p.image} alt="" width={360} />}
+                      <span class="oddc-past-name">{p.name}</span>
+                      <span class="oddc-past-role">
+                        {p.role}
+                        {p.organisation && `, ${p.organisation}`}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              ))}
+            </div>
+          </div>
+        </section>
+      )
+    }
+
+    {
       /* The real 2027 programme, once one exists — renders nothing while
          empty, same "don't invent it" rule as the aftermovie and partner
          blocks below. Sits here, above the 2026 proof, because that is where
@@ -254,39 +254,8 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
     }
 
     {
-      /* 5. Session highlights — what was actually discussed, which is the
-         half of the 2026 proof a roster of names can't carry. Page-scoped
-         markup rather than ProgrammeList: these have no date, time or venue
-         (the three things that component's left column exists for), and a
-         real 2027 programme would use ProgrammeList properly. Same reasoning
-         as the `.oddc-reason` blocks above. */
-      page.sessionHighlights && page.sessionHighlights.length > 0 && (
-        <section class="oddc-sub oddc-sessions-sub">
-          <div class="wrap flow">
-            <div class="section-head">
-              <span class="eyebrow">Session highlights · ODDference 2026</span>
-              <h2>What was on stage.</h2>
-            </div>
-            <ol class="oddc-sessions reveal">
-              {page.sessionHighlights.map((s) => (
-                <li class="oddc-session">
-                  <h3>{s.title}</h3>
-                  <p class="oddc-session-meta">
-                    <span class="oddc-session-format">{s.format}</span>
-                    {s.speakers}
-                  </p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-      )
-    }
-
-    {
-      /* 5b. The ODDference 2026 aftermovie, between what was on stage and
-         the ticket ask: having read the session list, the reader can watch
-         the room. */
+      /* 5. The ODDference 2026 aftermovie, following the past speakers
+         and preceding the ticket section. */
       page.aftermovie && <AftermovieFeature {...page.aftermovie} />
     }
 
@@ -600,7 +569,51 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
     color: var(--color-signal-bright);
   }
 
-  /* 2c. The 2026 banner. Each copy of the list carries its own trailing gap,
+  /* Touch/narrow layouts use ordinary cards, not 3D flipping. On iOS
+     Safari the reverse side's name was bleeding through mirrored, and
+     the bio was hard to access while scrolling. Keep front and bio in
+     normal document order so no interaction is needed to read a speaker. */
+  @media (hover: none), (max-width: 640px) {
+    .spk-card {
+      aspect-ratio: auto;
+      perspective: none;
+    }
+    .spk-card .spk-flip,
+    .spk-card:hover .spk-flip,
+    .spk-card:focus-within .spk-flip {
+      display: flex;
+      flex-direction: column;
+      height: auto;
+      transform: none;
+      transform-style: flat;
+      transition: none;
+    }
+    .spk-face {
+      position: relative;
+      inset: auto;
+      overflow: visible;
+      backface-visibility: visible;
+      -webkit-backface-visibility: visible;
+    }
+    .spk-front {
+      aspect-ratio: 4 / 5;
+    }
+    .spk-back {
+      transform: none;
+      border: 0;
+      border-top: 1px solid var(--color-paper-12);
+      padding: var(--space-5);
+      gap: var(--space-3);
+    }
+    .spk-back-name {
+      display: none;
+    }
+    .spk-link {
+      margin-top: 0;
+    }
+  }
+
+  /* 4. The 2026 banner. Each copy of the list carries its own trailing gap,
      so moving the track by -50% (one copy) loops without a seam. Edges fade
      out rather than cut. */
   .oddc-past {
@@ -666,59 +679,6 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
     }
     .oddc-past-list[aria-hidden='true'] {
       display: none;
-    }
-  }
-
-  /* 5. Session highlights — five, as a ruled list (2026-09-17; was twelve
-     in a two-column grid of tall cells). An <ol>: a deliberate
-     selection in a deliberate order. Titles are Forta at Body, like Media's
-     resource rows: at Heading size a phone column broke every title into
-     four or five lines. Above 1024px format + speakers sit beside the
-     title; at 1024px and below they stack under it. */
-  .oddc-sessions {
-    list-style: none;
-    /* Block-end only: the top is the wrap's flow step, which `margin: 0`
-       would outrank and zero. */
-    margin-block-end: 0;
-    padding: 0;
-  }
-  .oddc-session {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 18rem);
-    column-gap: 3rem;
-    align-items: baseline;
-    padding-block: var(--space-4);
-  }
-  .oddc-session:first-child {
-    padding-top: 0;
-  }
-  .oddc-session + .oddc-session {
-    border-top: 1px solid var(--color-paper-12);
-  }
-  .oddc-session h3 {
-    margin: 0;
-    font: var(--text-heading);
-    font-size: var(--font-size-body);
-    letter-spacing: var(--tracking-heading);
-    color: var(--color-paper);
-    overflow-wrap: break-word;
-  }
-  .oddc-session-meta {
-    margin: 0;
-    font: var(--text-small);
-    color: var(--color-paper-60);
-  }
-  .oddc-session-format {
-    display: block;
-    font-weight: 600;
-    letter-spacing: var(--tracking-eyebrow);
-    text-transform: uppercase;
-    color: var(--color-signal);
-  }
-  @media (max-width: 1024px) {
-    .oddc-session {
-      grid-template-columns: minmax(0, 1fr);
-      row-gap: 0.4rem;
     }
   }
 
