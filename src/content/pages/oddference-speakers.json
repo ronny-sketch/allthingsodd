@@ -50,7 +50,9 @@
         "link": {
           "label": "henrydesio.com",
           "href": "https://www.henrydesio.com/"
-        }
+        },
+        "publicHook": "How do you turn change into a movement?",
+        "publicBio": "Henry helped run Barack Obama's 2008 presidential campaign before serving in the White House. Today he works on a question every leader faces: how do you get people to create change themselves, rather than wait for it to come from above?"
       },
       {
         "number": "02",
@@ -61,7 +63,9 @@
         "link": {
           "label": "timleberecht.com",
           "href": "https://www.timleberecht.com/"
-        }
+        },
+        "publicHook": "What if business were about more than efficiency and growth?",
+        "publicBio": "A former design-industry marketing leader and co-founder of the House of Beautiful Business, Tim asks what business loses when winning and efficiency become its only measures of success. His work makes room for beauty, emotion and meaning in how organisations operate."
       },
       {
         "number": "03",
@@ -72,7 +76,9 @@
         "link": {
           "label": "adahparris.com",
           "href": "https://adahparris.com/"
-        }
+        },
+        "publicHook": "Who gets to shape our technological future?",
+        "publicBio": "A futurist, artist and AI ethicist, Ada asks whose voices and knowledge count when technology reshapes society. Her work challenges leaders to listen more carefully before deciding what the future should look like — and who it should serve."
       },
       {
         "number": "04",
@@ -83,7 +89,9 @@
         "link": {
           "label": "elsasaisio.com",
           "href": "https://elsasaisio.com/"
-        }
+        },
+        "publicHook": "What can acting teach us about listening, trust and presence?",
+        "publicBio": "On stage and screen, Elsa's work depends on listening closely, responding in the moment and building trust with other people. She brings a perspective on collaboration from a profession where presence is not a leadership slogan, but part of the craft."
       },
       {
         "number": "05",
@@ -93,7 +101,9 @@
         "link": {
           "label": "ferdinando.biz",
           "href": "https://www.ferdinando.biz/"
-        }
+        },
+        "publicHook": "How do you make people reconsider what's possible?",
+        "publicBio": "Ferdinando is a magician and experience designer who uses wonder to unsettle assumptions. His work invites people and organisations to experience how easily what seems impossible can become imaginable — and why surprise can open up new thinking."
       },
       {
         "number": "06",
@@ -104,7 +114,9 @@
         "link": {
           "label": "lineageforesight.xyz",
           "href": "https://www.lineageforesight.xyz/"
-        }
+        },
+        "publicHook": "What should remain human in an AI-shaped world?",
+        "publicBio": "Ida founded Lineage Foresight to explore where culture, technology and organisational change meet. Her current work asks what happens to human agency as AI shapes more of our decisions — and what we should be careful not to give away."
       }
     ]
   },
