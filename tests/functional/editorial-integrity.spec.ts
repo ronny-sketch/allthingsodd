@@ -238,7 +238,7 @@ test('ODDference speaker bios render without mirrored flips on narrow mobile scr
   await card.locator('.spk-open').click();
   await expect(card.locator('.spk-back .spk-hook')).toBeVisible();
   await expect(card.locator('.spk-bio')).toBeVisible();
-  await expect(card.getByRole('link', { name: /adahparris\\.com/ })).toBeVisible();
+  await expect(card.getByRole('link', { name: /adahparris\.com/ })).toBeVisible();
   const geometry = await card.evaluate((element) => {
     const front = element.querySelector<HTMLElement>('.spk-front')!;
     const back = element.querySelector<HTMLElement>('.spk-back')!;
@@ -344,4 +344,11 @@ test('ODDference keeps speaker questions on the reverse and places the aftermovi
     };
   });
   expect(order).toEqual({ aftermovieAfterTickets: true, aftermovieBeforeFaq: true });
+});
+
+
+test('Work with ODD uses a collaborative invitation in its contact section', async ({ page }) => {
+  await page.goto('/work-with-odd');
+  await expect(page.getByRole('heading', { name: 'What should we make happen together?' })).toBeVisible();
+  await expect(page.getByText('What are you trying to make happen?', { exact: true })).toHaveCount(0);
 });
