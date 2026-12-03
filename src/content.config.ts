@@ -1115,16 +1115,6 @@ const pages = defineCollection({
         // sense; it's populated for this rebuild (10 confirmed 2026
         // speakers with real photos).
         speakers: z.array(personItem).optional(),
-        // Logo wall under the 2026 banner (2026-12-03): the organisations the
-        // 2026 speakers belong to today. Not partners or sponsors; the copy
-        // must not say so. Renders nothing when absent.
-        speakerOrganisations: z
-          .object({
-            eyebrow: z.string(),
-            title: z.string(),
-            items: z.array(z.object({ name: z.string(), logo: image() })),
-          })
-          .optional(),
         ticketsHeading: z.string(),
         // The 2027 speaker cloud's words (2026-12-02). The names are not here:
         // they are `lineup.speakers` in oddference-speakers.json, the one list
