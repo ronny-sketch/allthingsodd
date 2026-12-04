@@ -628,13 +628,17 @@ on wording.
 
 **Fix**: specs read copy from `src/content` through `tests/content.ts` in
 place of repeating it. Facts (prices, capacities, areas) are checked as
-facts. Banned-phrase rules stay as they were. A line whose wording is
-itself a decision, or whose text lives in `src/` and not in the content
-files, keeps its literal under a `// copy-pin: <reason>` comment.
-`scripts/check-test-copy.mjs` (in `checks` and in `npm run quality`) fails
-a pull request that repeats content copy in a spec without that marker. On
-a push to `main` it only warns: the guard against held copy edits must
-never be the thing that holds one.
+facts. A test whose title names a rule keeps that rule as a short pattern
+(the accessibility answer still says access is being verified; the
+membership pages still say what is not included), and banned phrases stay
+banned. A line whose wording is itself a decision, or whose text lives in
+`src/` and not in the content files, keeps its literal. Each of those sits
+under a `// copy-pin: <reason>` comment. `scripts/check-test-copy.mjs` (in
+`checks` and in `npm run quality`) fails a pull request that repeats
+content copy as a quoted string in a spec without that marker. It does not
+read regex patterns, so a rule written as one is the author's to justify.
+On a push to `main` the guard only warns: the guard against held copy
+edits must never be the thing that holds one.
 
 **What did not change**: the tiers, the gates, `cancel-in-progress` on
 `main`, the publish and the live-SHA verification. A content push still

@@ -131,6 +131,7 @@ test.describe('/tickets with the sale closed', () => {
     await expect(row.locator('.tix-row-price-vat')).toHaveText('+ VAT 25.5%');
     // "Not yet on sale" — not "sold out", not "sale ended". The tier is fine;
     // the checkout is what is not ready.
+    // copy-pin: status label written by src/scripts/oddference-tickets.ts, not by the content files
     await expect(row.locator('.tix-status-badge')).toHaveText('Not yet on sale');
   });
 
@@ -175,6 +176,7 @@ test.describe('/oddference with the sale closed', () => {
     await page.locator('#tickets').scrollIntoViewIfNeeded();
 
     const card = page.locator('[data-ticket-slug="blind-bird"]');
+    // copy-pin: status label written by src/scripts/oddference-tickets.ts, not by the content files
     await expect(card.locator('.pricing-status')).toHaveText('Not yet on sale');
     // copy-pin: closed-sale label written by the sync script (src/scripts/oddference-tickets.ts), not by the content files
     await expect(card.locator('a.pill')).toHaveText('See ticket details');
@@ -204,6 +206,7 @@ test.describe('/oddference with the sale closed', () => {
     await expect(card.locator('a.pill')).toHaveText(
       content('oddference').tickets.find((t: any) => t.syncSlug === 'early-bird').ctaLabel,
     );
+    await expect(card.locator('a.pill')).not.toHaveText(/buy/i);
     await ctx.close();
   });
 

@@ -167,7 +167,8 @@ test('"ready to join" asks start, use, team and studio, and explains ODDstudio',
   await expect(page.locator('#msf-err-start')).toHaveText('When would you like to start?');
   await expect(page.locator('#msf-err-use')).toBeVisible();
   await page.getByText("What's ODDstudio?").click();
-  await expect(page.locator('.msf-more')).toContainText('€100');
+  // copy-pin: written in src/components/sections/MembershipForm.astro, not in the content files
+  await expect(page.locator('.msf-more')).toContainText('€100 / month');
   await page.check('#msf-start-next_month');
   await page.check('#msf-use-most_weekdays');
   await page.check('#msf-team');

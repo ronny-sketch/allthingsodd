@@ -750,14 +750,14 @@ test('the space descriptions still match the event info pack', async ({ page }) 
   expect(areas.length, 'the form quotes floor areas').toBeGreaterThan(0);
   for (const area of areas) await expect(pack).toContainText(area);
   for (const { capacity } of rooms) {
-    if (capacity) await expect(pack).toContainText(new RegExp(`\\b${capacity}\\b`));
+    if (capacity) await expect(pack).toContainText(new RegExp(`\\b${capacity} (people|seated)\\b`));
   }
   await expect(pack).not.toContainText('230 people');
   // The two room facts the form repeats in words (SPACE_INFO.more): the
   // Gallery's back door and the Auditorium's seats. One word each, so
   // rewording the sentence around the fact does not fail this.
-  await expect(pack).toContainText(/emergency/i);
-  await expect(pack).toContainText(/fixed/i);
+  await expect(pack).toContainText(/emergency exit/i);
+  await expect(pack).toContainText(/fixed tier/i);
   // Every paragraph of the pack's sections (the combined capacity, the
   // Auditorium's fixed seating, the Gallery's emergency exit) is on the page.
   for (const section of infoPack.sections) {
@@ -1043,7 +1043,8 @@ test('a first event here asks for one to three viewing times, and sends them', a
   await page.check('#bk-before-false');
   const visit = page.locator('#bk-visit');
   await expect(visit).toBeVisible();
-  await expect(visit).toContainText('30-minute');
+  // copy-pin: written in src/components/sections/BookingEnquiryForm.astro, not in the content files
+  await expect(visit).toContainText('30-minute look round');
   // Next without a time is refused, on this question.
   await page.click(NEXT);
   await expect(page.locator('#bk-visit-err')).toContainText('Pick one to three times');

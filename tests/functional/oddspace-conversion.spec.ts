@@ -25,7 +25,10 @@ const membership = content('oddspace-membership');
 // Rate card lanes and rates are picked by their ids; the words on screen come from content.
 const lane = (id: string) => venue.rateCard.lanes.find((l: any) => l.id === id);
 const rate = (laneId: string, id: string) => lane(laneId).rates.find((r: any) => r.id === id).label;
-// The card for a space is the entry that links to its page.
+// Cards are found by where they link, not by their position.
+const venueButton = space.spaces.find(
+  (s: any) => s.href === '/oddspace/venue/#booking-form',
+).goLabel;
 const studioButton = (slug: string) =>
   content(slug).spaces.find((s: any) => s.href === '/oddstudio/').goLabel;
 
@@ -42,6 +45,8 @@ test('the membership page carries the price and the studio carve-out', async ({ 
   // The carve-out itself — the thing a member otherwise learns from an
   // invoice. Same defect /oddstudio exists to prevent.
   expect(body).toContain(membership.notIncluded.headline);
+  // copy-pin: the page must say the studio is not included
+  expect(body).toMatch(/not included/i);
   expect(body).toContain('ODDstudio');
 });
 
@@ -53,6 +58,8 @@ test('the membership page says what membership does NOT get you', async ({ page 
   // A shared space is not a private office, and saying so here is cheaper
   // than saying it to a disappointed member in week two.
   for (const item of membership.notIncluded.items) expect(text).toContain(item);
+  // copy-pin: the page must say a member gets no private office or reserved desk
+  expect(text).toMatch(/private office|fixed, reserved desk/i);
 });
 
 // Rewritten 2026-09-24. This used to assert the opposite — that the page
@@ -86,6 +93,10 @@ test('the venue page publishes the whole rate card', async ({ page }) => {
   // You do not have to be a member to book, which is the single most common
   // wrong assumption about this space.
   expect(body).toContain(venue.intro);
+  // copy-pin: the page must say you do not have to be a member to book
+  expect(body).toMatch(
+    /do not need to be a member|don't need to be a member|No membership needed/i,
+  );
 });
 
 test('the rate card prices a selection and carries it into the enquiry', async ({ page }) => {
@@ -219,15 +230,13 @@ test('the venue page does not invent capacities, dimensions or AV specifications
 test('both pages keep the unverified-accessibility answer rather than reassuring', async ({
   page,
 }) => {
-  for (const [route, slug] of [
-    [MEMBERSHIP, 'oddspace-membership'],
-    [VENUE, 'oddspace-venue'],
-  ]) {
+  for (const route of [MEMBERSHIP, VENUE]) {
     await page.goto(route);
     const body = (await page.locator('body').textContent()) ?? '';
-    // Found by topic, not by wording.
-    const answer = content(slug).faq.find((item: any) => /accessib/i.test(item.question)).answer;
-    expect(body, `${route} dropped the honest accessibility answer`).toContain(answer);
+    // The rule is the honest answer, not the reassurance, so the wording is pinned.
+    expect(body, `${route} dropped the honest accessibility answer`).toMatch(
+      /still verifying the building's accessibility details/i,
+    );
   }
 });
 
@@ -262,7 +271,7 @@ test('ODDspace event links: browse the venue first, or go straight to a quote', 
     'href',
     '/oddspace/venue/',
   );
-  for (const label of [space.spaces[1].goLabel, space.eventEnquiry.cta.label]) {
+  for (const label of [venueButton, space.eventEnquiry.cta.label]) {
     await expect(page.getByRole('link', { name: label }).first()).toHaveAttribute(
       'href',
       '/oddspace/venue/#booking-form',

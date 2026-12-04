@@ -70,7 +70,9 @@ test('"Info" nav dropdown reveals Work with ODD/About/Media/Contact and each nav
     c.label,
     c.href.replace(/\/$/, ''),
   ]);
-  expect(children.map(([, path]) => path)).toContain('/work-with-odd');
+  expect(children.map(([, path]) => path)).toEqual(
+    expect.arrayContaining(['/work-with-odd', '/about', '/media', '/contact']),
+  );
   for (const [label, path] of children) {
     await page.goto('/');
     await page.locator('.nav-info-trigger').hover();

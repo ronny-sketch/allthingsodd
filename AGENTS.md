@@ -612,7 +612,8 @@ branch or a draft PR to ask again.
    repeat a headline, label, question or sentence from `src/content` as a
    string in a test**: an editor rewording it would then hold the deploy
    for everyone. Read it from the content file, or find the element by a
-   stable hook. `npm run check:test-copy` fails a PR that does otherwise.
+   stable hook. `npm run check:test-copy` fails a PR that repeats copy as a quoted
+   string (it does not read regex patterns, so do not hide copy in one).
    The one exception is a line whose wording is itself a decision: keep
    the literal and write `// copy-pin: <why, with the date>` above it.
    If a test's name states a rule ("does not answer an accessibility

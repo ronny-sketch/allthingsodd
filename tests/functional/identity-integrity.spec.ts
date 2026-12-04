@@ -260,7 +260,10 @@ test('About carries the two-year figures, both buttons, the launch photo and the
   await expect(buttons.nth(0)).toHaveAttribute('href', /impact_report/);
   await expect(buttons.nth(1)).toHaveAttribute('href', '/oddfest-2026/');
 
-  await expect(page.locator('.photo-break img')).toHaveAttribute('alt', /ODDfest 2026 launch/);
+  await expect(page.locator('.photo-break img')).toHaveAttribute(
+    'alt',
+    content('about').launchPhoto.alt,
+  );
   expect(await page.locator('.photo-wall img').count()).toBeGreaterThan(0);
 });
 

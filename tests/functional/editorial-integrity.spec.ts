@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { escapeHtml, page as content } from '../content';
+import { page as content } from '../content';
 
 const home = content('index');
 const oddference = content('oddference');
@@ -7,9 +7,6 @@ const speakers = content('oddference-speakers').lineup.speakers;
 // The text a speaker card shows on its back: the public bio, else the hub bio.
 const bio = (s: any) => s.publicBio ?? s.body;
 const questions = oddference.faq.map((item: any) => item.question);
-// The honest "we are still verifying" FAQ answer; found by topic, not by wording.
-const accessibilityAnswer = (slug: string) =>
-  content(slug).faq.find((item: any) => /accessib/i.test(item.question)).answer;
 
 // Guards the specific editorial facts that drifted between merged branches
 // and shipped to production anyway, because nothing compared the rendered
@@ -166,7 +163,8 @@ test('ODDspace does not answer an accessibility question with reassurance', asyn
   // actually needs it: membership and venue booking.
   for (const route of ['/oddspace/membership', '/oddspace/venue']) {
     const body = await (await request.get(route)).text();
-    expect(body).toContain(escapeHtml(accessibilityAnswer(route.slice(1).replace('/', '-'))));
+    // copy-pin: the honest accessibility answer, not reassurance
+    expect(body).toMatch(/We are still verifying the building(?:'|&#39;)s accessibility details/);
   }
 });
 
