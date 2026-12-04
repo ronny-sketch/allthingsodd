@@ -295,9 +295,9 @@ test('ODDference is positioned as where creative expertise meets business and so
   }
   await page.goto('/oddference');
   await expect(page).toHaveTitle(/^ODDference 2027/);
-  await expect(page.locator('h1')).toContainText(
-    'Where creative expertise meets business and society',
-  );
+  // 2026-12-03: the h1 carries the 2027 theme. The positioning line stays in
+  // the description and on the homepage card, checked below.
+  await expect(page.locator('h1')).toContainText('The Creative Advantage');
   for (const meta of ['meta[name="description"]', 'meta[property="og:description"]']) {
     await expect(page.locator(meta)).toHaveAttribute(
       'content',
