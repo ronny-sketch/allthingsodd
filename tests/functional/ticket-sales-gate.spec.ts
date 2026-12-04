@@ -4,6 +4,7 @@ import {
   PUBLIC_HOSTS,
   STRIPE_PUBLISHABLE_KEY,
 } from '../../src/scripts/tickets/config';
+import { page as content } from '../content';
 
 // The sale gate — see salesEnabled()'s comment in
 // src/scripts/tickets/config.ts for the incident this exists to prevent.
@@ -64,6 +65,7 @@ const CATALOG = {
   ok: true,
   event: {
     slug: 'oddference-2027',
+    // copy-pin: mocked backend response; the event name as the real catalogue returns it, not page copy
     name: 'ODDference 2027',
     currency: 'EUR',
     pricesIncludeTax: false,
@@ -80,7 +82,7 @@ const CATALOG = {
       taxRateBps: 2550,
       maxPerOrder: 10,
       admissionsPerUnit: 1,
-      benefits: ['Full ODDference 2027 access'],
+      benefits: [content('oddference').tickets[0].benefits[0]],
       availableToPurchase: 10,
     },
   ],
@@ -174,6 +176,7 @@ test.describe('/oddference with the sale closed', () => {
 
     const card = page.locator('[data-ticket-slug="blind-bird"]');
     await expect(card.locator('.pricing-status')).toHaveText('Not yet on sale');
+    // copy-pin: closed-sale label written by the sync script (src/scripts/oddference-tickets.ts), not by the content files
     await expect(card.locator('a.pill')).toHaveText('See ticket details');
     await expect(card.locator('a.pill')).not.toHaveText(/buy/i);
     // The badge states a sale deadline ("Available until 1 Nov 2026"). On a
@@ -197,7 +200,10 @@ test.describe('/oddference with the sale closed', () => {
     // "Sold out" is final, so the fallback may say it.
     const card = page.locator('[data-ticket-slug="early-bird"]');
     await expect(card.locator('.pricing-status')).toBeHidden();
-    await expect(card.locator('a.pill')).toHaveText('See ticket details');
+    // The build-time label, as the editor wrote it.
+    await expect(card.locator('a.pill')).toHaveText(
+      content('oddference').tickets.find((t: any) => t.syncSlug === 'early-bird').ctaLabel,
+    );
     await ctx.close();
   });
 

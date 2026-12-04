@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { page as content } from '../content';
 
 // The two ODDspace conversion journeys (2026-09-11): /oddspace/membership and
 // /oddspace/venue. Both were asked for so that someone can decide, or plan an
@@ -18,6 +19,16 @@ const MEMBERSHIP = '/oddspace/membership/';
 const VENUE = '/oddspace/venue/';
 const SPACE = '/oddspace/';
 
+const space = content('oddspace');
+const venue = content('oddspace-venue');
+const membership = content('oddspace-membership');
+// Rate card lanes and rates are picked by their ids; the words on screen come from content.
+const lane = (id: string) => venue.rateCard.lanes.find((l: any) => l.id === id);
+const rate = (laneId: string, id: string) => lane(laneId).rates.find((r: any) => r.id === id).label;
+// The card for a space is the entry that links to its page.
+const studioButton = (slug: string) =>
+  content(slug).spaces.find((s: any) => s.href === '/oddstudio/').goLabel;
+
 test('the membership page carries the price and the studio carve-out', async ({ page }) => {
   await page.goto(MEMBERSHIP);
   const body = (await page.locator('body').textContent()) ?? '';
@@ -30,7 +41,7 @@ test('the membership page carries the price and the studio carve-out', async ({ 
 
   // The carve-out itself — the thing a member otherwise learns from an
   // invoice. Same defect /oddstudio exists to prevent.
-  expect(body).toMatch(/not included/i);
+  expect(body).toContain(membership.notIncluded.headline);
   expect(body).toContain('ODDstudio');
 });
 
@@ -41,7 +52,7 @@ test('the membership page says what membership does NOT get you', async ({ page 
   const text = (await exclusions.textContent()) ?? '';
   // A shared space is not a private office, and saying so here is cheaper
   // than saying it to a disappointed member in week two.
-  expect(text).toMatch(/private office|fixed, reserved desk/i);
+  for (const item of membership.notIncluded.items) expect(text).toContain(item);
 });
 
 // Rewritten 2026-09-24. This used to assert the opposite — that the page
@@ -74,9 +85,7 @@ test('the venue page publishes the whole rate card', async ({ page }) => {
   expect(body).toMatch(/\+ VAT 25\.5%/);
   // You do not have to be a member to book, which is the single most common
   // wrong assumption about this space.
-  expect(body).toMatch(
-    /do not need to be a member|don't need to be a member|No membership needed/i,
-  );
+  expect(body).toContain(venue.intro);
 });
 
 test('the rate card prices a selection and carries it into the enquiry', async ({ page }) => {
@@ -86,15 +95,15 @@ test('the rate card prices a selection and carries it into the enquiry', async (
 
   // Company, full day: €1,200 + the house technician is not offered on a
   // package that already includes staff, so the figure is the rate itself.
-  await card.getByRole('radio', { name: 'Company or organisation' }).check();
-  await card.getByRole('radio', { name: /Full day or evening/ }).check();
+  await card.getByRole('radio', { name: lane('company').name }).check();
+  await card.getByRole('radio', { name: rate('company', 'full') }).check();
   await expect(card.locator('.vrc-estimate-figure')).toHaveText('€1,200');
   await expect(card.locator('.vrc-estimate-vat')).toContainText('€1,506');
 
   // Creative organisation, flat fee, with the technician: €300 + €200.
-  await card.getByRole('radio', { name: 'Creative organisation' }).check();
-  await card.getByRole('radio', { name: /Flat fee/ }).check();
-  await card.getByRole('checkbox', { name: /House technician/ }).check();
+  await card.getByRole('radio', { name: lane('creative').name }).check();
+  await card.getByRole('radio', { name: rate('creative', 'flat') }).check();
+  await card.getByRole('checkbox', { name: lane('creative').addOns[0].label }).check();
   await expect(card.locator('.vrc-estimate-figure')).toHaveText('€500');
   // €500 × 1.255 is €627.50 exactly. Float maths used to print €628 here
   // and €125 (not €125.50) for a €100 half day.
@@ -102,7 +111,7 @@ test('the rate card prices a selection and carries it into the enquiry', async (
 
   // The revenue share has no price of its own; whatever is added to it is
   // only what is payable upfront, and the figure has to say so.
-  await card.getByRole('radio', { name: /Revenue share/ }).check();
+  await card.getByRole('radio', { name: rate('creative', 'share') }).check();
   await expect(card.locator('.vrc-estimate-figure')).toHaveText('€200 upfront');
   await expect(card.locator('.vrc-estimate-vat')).toHaveText('+ VAT 25.5% · €251 incl. VAT');
 
@@ -127,20 +136,20 @@ test('the rate card rounds VAT to the cent', async ({ page }) => {
 
   // Company, half day: €750 net is €941.25 gross, to the cent. (Members
   // came off the card on 2026-09-24; their €100 half day was the old example.)
-  await card.getByRole('radio', { name: 'Company or organisation' }).check();
-  await card.getByRole('radio', { name: /Half day/ }).check();
+  await card.getByRole('radio', { name: lane('company').name }).check();
+  await card.getByRole('radio', { name: rate('company', 'half') }).check();
   await expect(figure).toHaveText('€750');
   await expect(vat).toHaveText('+ VAT 25.5% · €941.25 incl. VAT');
 
   // Revenue share with nothing added: no money, and no VAT line.
-  await card.getByRole('radio', { name: 'Creative organisation' }).check();
-  await card.getByRole('radio', { name: /Revenue share/ }).check();
+  await card.getByRole('radio', { name: lane('creative').name }).check();
+  await card.getByRole('radio', { name: rate('creative', 'share') }).check();
   await expect(figure).toHaveText('€0 upfront');
   await expect(vat).toHaveText('');
 
   // A fractional net keeps its cents, and VAT rounds half-up once:
   // €99.99 × 1.255 = €125.48745 → €125.49.
-  await card.getByRole('radio', { name: 'Company or organisation' }).check();
+  await card.getByRole('radio', { name: lane('company').name }).check();
   await card.locator('.vrc-panel[data-lane="company"] input[value="half"]').evaluate((input) => {
     input.dataset.price = '99.99';
     input.dispatchEvent(new Event('change', { bubbles: true }));
@@ -174,8 +183,8 @@ test.describe('without JavaScript', () => {
     // The script is what turns the card into a picker. If it never runs, the
     // visitor gets the whole card instead of an empty box — which is the
     // point of rendering every lane server-side.
-    for (const lane of ['Creative organisation', 'Company']) {
-      expect(body, `${lane} disappeared without JS`).toContain(lane);
+    for (const { name } of venue.rateCard.lanes) {
+      expect(body, `${name} disappeared without JS`).toContain(name);
     }
     for (const price of ['€300', '€750', '€1,200']) {
       expect(body, `${price} disappeared without JS`).toContain(price);
@@ -210,12 +219,15 @@ test('the venue page does not invent capacities, dimensions or AV specifications
 test('both pages keep the unverified-accessibility answer rather than reassuring', async ({
   page,
 }) => {
-  for (const route of [MEMBERSHIP, VENUE]) {
+  for (const [route, slug] of [
+    [MEMBERSHIP, 'oddspace-membership'],
+    [VENUE, 'oddspace-venue'],
+  ]) {
     await page.goto(route);
     const body = (await page.locator('body').textContent()) ?? '';
-    expect(body, `${route} dropped the honest accessibility answer`).toMatch(
-      /still verifying the building's accessibility details/i,
-    );
+    // Found by topic, not by wording.
+    const answer = content(slug).faq.find((item: any) => /accessib/i.test(item.question)).answer;
+    expect(body, `${route} dropped the honest accessibility answer`).toContain(answer);
   }
 });
 
@@ -246,11 +258,11 @@ test('ODDspace event links: browse the venue first, or go straight to a quote', 
   // the enquiry closed: people want to see the rooms and the rates before
   // they are asked anything (2026-10-23). The links that say they enquire
   // or quote still open the form.
-  await expect(page.getByRole('link', { name: /Organise an event/ }).first()).toHaveAttribute(
+  await expect(page.getByRole('link', { name: space.secondaryCta.label }).first()).toHaveAttribute(
     'href',
     '/oddspace/venue/',
   );
-  for (const label of [/Enquire about the gallery/, /Plan your event/]) {
+  for (const label of [space.spaces[1].goLabel, space.eventEnquiry.cta.label]) {
     await expect(page.getByRole('link', { name: label }).first()).toHaveAttribute(
       'href',
       '/oddspace/venue/#booking-form',
@@ -268,10 +280,7 @@ test('Organise an event lands on the venue page with the enquiry closed', async 
   await page.goto(SPACE);
   await page.getByRole('button', { name: 'Reject all' }).click();
   await expect(page.locator('[data-consent-banner]')).not.toHaveClass(/is-visible/);
-  await page
-    .getByRole('link', { name: /Organise an event/ })
-    .first()
-    .click();
+  await page.getByRole('link', { name: space.secondaryCta.label }).first().click();
   await expect(page).toHaveURL(/\/oddspace\/venue\/$/);
   await expect(page.locator('#bookingEnquiryForm')).toHaveAttribute('data-ready', 'true');
   await expect(page.locator('dialog[open]')).toHaveCount(0);
@@ -281,7 +290,9 @@ test('the ODDstudio card links to the studio page from both ODDspace pages', asy
   for (const route of [SPACE, VENUE]) {
     await page.goto(route);
     await expect(
-      page.getByRole('link', { name: 'Learn more about ODDstudio' }).first(),
+      page
+        .getByRole('link', { name: studioButton(route === SPACE ? 'oddspace' : 'oddspace-venue') })
+        .first(),
       `${route} lost its ODDstudio button`,
     ).toHaveAttribute('href', '/oddstudio/');
   }

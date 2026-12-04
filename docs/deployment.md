@@ -604,6 +604,53 @@ correctly; it had simply never gotten the chance to run before, since
 `deploy` depends on both other jobs passing first). The "CloudCannon edit →
 live" loop this doc describes above is real and working as of that run.
 
+### 2026-12-04: a reworded sentence no longer holds the deploy
+
+**The second time the same thing kept copy off the live site** (25–27.10,
+then 3–4.12): an editor reworded copy on `main`, a functional test repeated
+the old sentence as a string, the test went red and the deploy was skipped,
+as designed. On 3–4.12 the ODDference hero and premise sat undeployed for
+about 16 hours (runs 47165553390, 47176158093, nightly 47267199465, 47307620651) while the site served the previous build.
+
+Nothing in the pipeline was broken. Scope, the gates, the Cloudflare
+publish, the live-SHA check and the `not-live` issue all did their jobs
+(issues #250, #251 and #253 opened and closed themselves). The October fix
+(#191) told editors and agents to grep `tests/` for the old wording and
+change the test in the same commit. That is a rule someone has to remember,
+and an editing tool that commits one file at a time cannot follow it: the
+test fix of 4.12 arrived as two commits, the first could not pass, and the
+second waited ten minutes in the queue behind it.
+
+**Measured, not assumed**: `scripts/simulate-copy-edit.mjs` reverses the
+word order of every prose value in the content files on a throwaway branch
+(PR #254). The content tier went red on 35 of 356 tests. Those 35 depended
+on wording.
+
+**Fix**: specs read copy from `src/content` through `tests/content.ts` in
+place of repeating it. Facts (prices, capacities, areas) are checked as
+facts. Banned-phrase rules stay as they were. A line whose wording is
+itself a decision, or whose text lives in `src/` and not in the content
+files, keeps its literal under a `// copy-pin: <reason>` comment.
+`scripts/check-test-copy.mjs` (in `checks` and in `npm run quality`) fails
+a pull request that repeats content copy in a spec without that marker. On
+a push to `main` it only warns: the guard against held copy edits must
+never be the thing that holds one.
+
+**What did not change**: the tiers, the gates, `cancel-in-progress` on
+`main`, the publish and the live-SHA verification. A content push still
+runs the Chromium functional suite before it goes live (about 7 minutes
+from push to live). That run is what catches a line too long for a phone,
+a dead link, a schema error (3.12, run 47080343394) and a price that
+disagrees with the ticket backend (26.11, run 45807547382).
+
+**Confirmed**: CONFIRMED_PLACEHOLDER
+
+**Reading a queued run**: only one run at a time on `main`. A second push
+waits as "pending" with no jobs until the first finishes, and a third
+replaces the second, which then shows as cancelled with no jobs. Nothing is
+lost: scope diffs against what is live, so the run that does start tests
+every undeployed commit.
+
 ## Deploy verification
 
 **The incident (2026-08-31)**: production served content from before commit

@@ -1,4 +1,5 @@
 import { test, expect } from '../base';
+import { site } from '../content';
 
 // Real interaction/navigation QA — distinct from tests/visual/pages.spec.ts,
 // which only screenshots and checks for console errors. This file clicks
@@ -58,17 +59,18 @@ test('"Info" nav dropdown reveals Work with ODD/About/Media/Contact and each nav
 
   // Real DOM text is mixed-case ("About") — it only *renders* uppercase via
   // the Forta display font's glyph design, not CSS text-transform or content.
-  const children: [string, string][] = [
-    // Work with ODD lives here, not in the primary nav (2026-09-22). It was
-    // briefly promoted to a top-level item and moved back. It is the
-    // commercial route, so of the four it is the one whose reachability
-    // actually costs money if it breaks — which is why it is asserted here
-    // rather than left to the two in-content CTA tests below.
-    ['Work with ODD', '/work-with-odd'],
-    ['About', '/about'],
-    ['Media', '/media'],
-    ['Contact', '/contact'],
-  ];
+  // The four come from the nav in global.json (Nav.astro's one item with
+  // children). Work with ODD lives here, not in the primary nav (2026-09-22).
+  // It was briefly promoted to a top-level item and moved back. It is the
+  // commercial route, so of the four it is the one whose reachability
+  // actually costs money if it breaks — which is why it is asserted here
+  // rather than left to the two in-content CTA tests below.
+  const infoItem = site.nav.find((item: any) => item.children);
+  const children: [string, string][] = infoItem.children.map((c: any) => [
+    c.label,
+    c.href.replace(/\/$/, ''),
+  ]);
+  expect(children.map(([, path]) => path)).toContain('/work-with-odd');
   for (const [label, path] of children) {
     await page.goto('/');
     await page.locator('.nav-info-trigger').hover();

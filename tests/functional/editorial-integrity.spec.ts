@@ -1,4 +1,15 @@
 import { test, expect } from '@playwright/test';
+import { escapeHtml, page as content } from '../content';
+
+const home = content('index');
+const oddference = content('oddference');
+const speakers = content('oddference-speakers').lineup.speakers;
+// The text a speaker card shows on its back: the public bio, else the hub bio.
+const bio = (s: any) => s.publicBio ?? s.body;
+const questions = oddference.faq.map((item: any) => item.question);
+// The honest "we are still verifying" FAQ answer; found by topic, not by wording.
+const accessibilityAnswer = (slug: string) =>
+  content(slug).faq.find((item: any) => /accessib/i.test(item.question)).answer;
 
 // Guards the specific editorial facts that drifted between merged branches
 // and shipped to production anyway, because nothing compared the rendered
@@ -13,19 +24,22 @@ test('home tells the story in the order the copy master specifies', async ({ pag
 
   // Source order, not merely "the section exists somewhere" — the two are
   // exactly what a visual snapshot cannot tell apart once a section moves.
-  const order = await page.evaluate(() => {
-    const html = document.documentElement.innerHTML;
-    return {
-      whyOdd: html.indexOf('Why ODD'),
-      whatWeDo: html.indexOf('What we do'),
-      proof: html.indexOf('home-proof'),
-      audience: html.indexOf('Who ODD is for'),
-      featuredIn: html.indexOf('Featured in'),
-      workWithOdd: html.indexOf('wwo-band'),
-      video: html.indexOf('video-and-pictures'),
-      participate: html.indexOf('Ways to take part'),
-    };
-  });
+  const order = await page.evaluate(
+    (copy) => {
+      const html = document.documentElement.innerHTML;
+      return {
+        whyOdd: html.indexOf(copy.whyOdd),
+        whatWeDo: html.indexOf('What we do'),
+        proof: html.indexOf('home-proof'),
+        audience: html.indexOf('Who ODD is for'),
+        featuredIn: html.indexOf('Featured in'),
+        workWithOdd: html.indexOf('wwo-band'),
+        video: html.indexOf('video-and-pictures'),
+        participate: html.indexOf(copy.participate),
+      };
+    },
+    { whyOdd: home.whatOddIs.eyebrow, participate: home.participateTitle },
+  );
 
   for (const [name, index] of Object.entries(order)) {
     expect(index, `home section "${name}" is missing`).toBeGreaterThan(-1);
@@ -58,27 +72,32 @@ test('every audience split on home puts creatives before business', async ({ pag
   // silently regresses: both of these sections take their order from content
   // (Converge's `creativeFirst`, index.json's `participate` array), so a
   // reordered JSON array is all it would take.
+  // The participate band's headings come from content; each side is found by
+  // where its cards point, so rewording "For creatives" cannot break the test.
+  const sideOf = (href: string) =>
+    home.participate.find((item: any) => item.href.startsWith(href)).audience;
   const splits = await page.evaluate(() => {
-    const html = document.documentElement.innerHTML;
-    const audience = html.indexOf('Who ODD is for');
-    const participate = html.indexOf('Ways to take part');
+    const first = document.querySelector('.converge-col--creative');
+    const second = document.querySelector('.converge-col--business');
     return {
-      converge: {
-        creative: html.indexOf('For creatives', audience),
-        business: html.indexOf('For business', audience),
-      },
-      participate: {
-        creative: html.indexOf('For creatives', participate),
-        business: html.indexOf('For business', participate),
-      },
+      convergeCreativeFirst: !!(
+        first &&
+        second &&
+        first.compareDocumentPosition(second) & Node.DOCUMENT_POSITION_FOLLOWING
+      ),
+      participateHeads: [...document.querySelectorAll('.participate-group-head')].map((h) =>
+        h.textContent?.trim(),
+      ),
     };
   });
 
-  for (const [section, { creative, business }] of Object.entries(splits)) {
-    expect(creative, `"${section}" has no creative side`).toBeGreaterThan(-1);
-    expect(business, `"${section}" has no business side`).toBeGreaterThan(-1);
-    expect(creative, `"${section}" puts business before creatives`).toBeLessThan(business);
-  }
+  expect(splits.convergeCreativeFirst, 'the audience section puts business before creatives').toBe(
+    true,
+  );
+  expect(
+    splits.participateHeads,
+    'the participate band must put creatives before business',
+  ).toEqual([sideOf('/oddfest/'), sideOf('/oddference/')]);
 });
 
 test('ODDfest tells its story in the order Ronny asked for', async ({ page }) => {
@@ -124,7 +143,7 @@ test('ODDfest no longer promises an unbuilt shared platform', async ({ request }
 
 test('the participation band uses the approved final wording', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { name: 'Ways to take part.' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: home.participateTitle })).toBeVisible();
 });
 
 test('no page still carries the superseded participation wording', async ({ page, request }) => {
@@ -147,7 +166,7 @@ test('ODDspace does not answer an accessibility question with reassurance', asyn
   // actually needs it: membership and venue booking.
   for (const route of ['/oddspace/membership', '/oddspace/venue']) {
     const body = await (await request.get(route)).text();
-    expect(body).toMatch(/We are still verifying the building(?:'|&#39;)s accessibility details/);
+    expect(body).toContain(escapeHtml(accessibilityAnswer(route.slice(1).replace('/', '-'))));
   }
 });
 
@@ -182,16 +201,6 @@ test('ODDference shows its approved eight-question FAQ after tickets and partner
   await expect(faq.getByRole('heading', { name: 'Frequently asked questions' })).toBeVisible();
   await expect(faq.locator('details')).toHaveCount(8);
 
-  const questions = [
-    'Who is ODDference for?',
-    'Why is ODDference relevant to my work?',
-    'What will I take back to my organisation?',
-    'How is ODDference different from other business conferences?',
-    'Who will I meet?',
-    'What can I expect from the programme?',
-    'Why book before the full programme is announced?',
-    'Where and when does ODDference take place?',
-  ];
   await expect(faq.locator('summary')).toHaveText(questions);
 
   const positions = await page.evaluate(() => ({
@@ -204,11 +213,12 @@ test('ODDference shows its approved eight-question FAQ after tickets and partner
   await expect(firstItem).not.toHaveAttribute('open', '');
   await firstItem.locator('summary').click();
   await expect(firstItem).toHaveAttribute('open', '');
-  await expect(firstItem).toContainText('decision-makers who recognise');
+  await expect(firstItem).toContainText(oddference.faq[0].answer);
 });
 
-
-test('ODDference shows the 2026 speaker banner after its three themes and omits the former session list', async ({ page }) => {
+test('ODDference shows the 2026 speaker banner after its three themes and omits the former session list', async ({
+  page,
+}) => {
   await page.goto('/oddference');
   await expect(page.locator('.oddc-past-sub')).toHaveCount(1);
   await expect(page.locator('.oddc-sessions-sub')).toHaveCount(0);
@@ -220,17 +230,24 @@ test('ODDference shows the 2026 speaker banner after its three themes and omits 
     if (!themes || !past || !tickets) return null;
     return {
       themesBeforePast: !!(themes.compareDocumentPosition(past) & Node.DOCUMENT_POSITION_FOLLOWING),
-      pastBeforeTickets: !!(past.compareDocumentPosition(tickets) & Node.DOCUMENT_POSITION_FOLLOWING),
+      pastBeforeTickets: !!(
+        past.compareDocumentPosition(tickets) & Node.DOCUMENT_POSITION_FOLLOWING
+      ),
     };
   });
   expect(order).toEqual({ themesBeforePast: true, pastBeforeTickets: true });
 });
 
-test('ODDference speaker bios render without mirrored flips on narrow mobile screens', async ({ page }) => {
+test('ODDference speaker bios render without mirrored flips on narrow mobile screens', async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('/oddference');
-  const card = page.locator('.spk-card').filter({ has: page.locator('.spk-name', { hasText: 'Ada Parris' }) });
+  const ada = speakers.find((s: any) => s.link.href.includes('adahparris.com'));
+  const card = page
+    .locator('.spk-card')
+    .filter({ has: page.locator('.spk-name', { hasText: ada.title }) });
   await expect(card).toHaveCount(1);
   await expect(card.locator('.spk-front .spk-name')).toBeVisible();
   await expect(card.locator('.spk-front .spk-hook')).toHaveCount(0);
@@ -260,24 +277,27 @@ test('ODDference speaker bios render without mirrored flips on narrow mobile scr
   await expect(card.locator('.spk-back .spk-hook')).not.toBeVisible();
 });
 
-
-test('ODDference speakers have public relevance hooks and mobile-readable biographies', async ({ page }) => {
+test('ODDference speakers have public relevance hooks and mobile-readable biographies', async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/oddference');
   const hooks = page.locator('.spk-card .spk-hook');
   await expect(hooks).toHaveCount(6);
-  await expect(hooks.first()).toHaveText('How do you help people become changemakers?');
-  await expect(hooks.nth(1)).toContainText('beauty change how we do business');
+  await expect(hooks.first()).toHaveText(speakers[0].publicHook);
+  await expect(hooks.nth(1)).toHaveText(speakers[1].publicHook);
   await expect(page.locator('.spk-card .spk-bio')).toHaveCount(6);
-  await expect(page.locator('.spk-card .spk-bio').first()).toContainText('2008 presidential campaign');
-  await expect(page.locator('.spk-card .spk-bio').last()).toContainText('human agency');
+  await expect(page.locator('.spk-card .spk-bio').first()).toContainText(bio(speakers[0]));
+  await expect(page.locator('.spk-card .spk-bio').last()).toContainText(bio(speakers[5]));
 
   const first = page.locator('.spk-card').first();
   await expect(first.locator('.spk-front .spk-hook')).toHaveCount(0);
   await expect(first.locator('.spk-back .spk-hook')).not.toBeVisible();
   await first.locator('.spk-open').click();
   await expect(first.locator('.spk-back .spk-hook')).toBeVisible();
-  expect(await first.locator('.spk-back').evaluate((element) => getComputedStyle(element).transform)).toBe('none');
+  expect(
+    await first.locator('.spk-back').evaluate((element) => getComputedStyle(element).transform),
+  ).toBe('none');
 });
 
 test('ODDference archive photos are monochrome and outdated ticket copy is removed', async ({
@@ -288,40 +308,25 @@ test('ODDference archive photos are monochrome and outdated ticket copy is remov
   await expect(past).toBeVisible();
   expect(await past.evaluate((img) => getComputedStyle(img).filter)).toContain('grayscale(1)');
   const current = page.locator('.spk-front.has-photo img').first();
-  expect(await current.evaluate((img) => getComputedStyle(img).filter)).not.toContain('grayscale(1)');
-  await expect(page.getByRole('heading', { name: 'What can business and wider society learn from creative expertise?' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Join ODDference 2027.' })).toBeVisible();
-  await expect(page.locator('#faq summary')).toContainText([
-    'Who is ODDference for?',
-    'Why is ODDference relevant to my work?',
-    'What will I take back to my organisation?',
-    'How is ODDference different from other business conferences?',
-    'Who will I meet?',
-    'What can I expect from the programme?',
-    'Why book before the full programme is announced?',
-    'Where and when does ODDference take place?',
-  ]);
+  expect(await current.evaluate((img) => getComputedStyle(img).filter)).not.toContain(
+    'grayscale(1)',
+  );
+  await expect(page.getByRole('heading', { name: oddference.concept.headline })).toBeVisible();
+  await expect(page.getByRole('heading', { name: oddference.ticketsHeading })).toBeVisible();
+  await expect(page.locator('#faq summary')).toContainText(questions);
 });
 
-
-test('ODDference public speaker positioning follows the submitted speaker bios', async ({ page }) => {
+test('ODDference public speaker positioning follows the submitted speaker bios', async ({
+  page,
+}) => {
   await page.goto('/oddference');
   const cards = page.locator('.spk-card');
   await expect(cards).toHaveCount(6);
-  await expect(cards.nth(1).locator('.spk-hook')).toHaveText('Can beauty change how we do business?');
-  await expect(cards.nth(2).locator('.spk-hook')).toHaveText('What type of ancestor do you want to be?');
-  await expect(cards.nth(3).locator('.spk-hook')).toHaveText(
-    'How do you listen and collaborate when nothing is certain?',
-  );
-  await expect(cards.nth(5).locator('.spk-hook')).toHaveText(
-    'What does human agency mean in the age of AI?',
-  );
-  await expect(cards.nth(1).locator('.spk-bio')).toContainText('House of Beautiful Business');
-  await expect(cards.nth(2).locator('.spk-bio')).toContainText('Leadership Legacy');
-  await expect(cards.nth(3).locator('.spk-bio')).toContainText('freelance');
-  await expect(cards.nth(5).locator('.spk-bio')).toContainText('Katapult Future Fest');
+  for (const i of [1, 2, 3, 5]) {
+    await expect(cards.nth(i).locator('.spk-hook')).toHaveText(speakers[i].publicHook);
+    await expect(cards.nth(i).locator('.spk-bio')).toContainText(bio(speakers[i]));
+  }
 });
-
 
 test('ODDference keeps speaker questions on the reverse and places the aftermovie after tickets', async ({
   page,
@@ -339,16 +344,21 @@ test('ODDference keeps speaker questions on the reverse and places the aftermovi
     const faq = document.querySelector('#faq');
     if (!tickets || !film || !faq) return null;
     return {
-      aftermovieAfterTickets: !!(tickets.compareDocumentPosition(film) & Node.DOCUMENT_POSITION_FOLLOWING),
+      aftermovieAfterTickets: !!(
+        tickets.compareDocumentPosition(film) & Node.DOCUMENT_POSITION_FOLLOWING
+      ),
       aftermovieBeforeFaq: !!(film.compareDocumentPosition(faq) & Node.DOCUMENT_POSITION_FOLLOWING),
     };
   });
   expect(order).toEqual({ aftermovieAfterTickets: true, aftermovieBeforeFaq: true });
 });
 
-
 test('Work with ODD uses a collaborative invitation in its contact section', async ({ page }) => {
   await page.goto('/work-with-odd');
-  await expect(page.getByRole('heading', { name: 'What should we make happen together?' })).toBeVisible();
-  await expect(page.getByText('What are you trying to make happen?', { exact: true })).toHaveCount(0);
+  await expect(
+    page.getByRole('heading', { name: content('work-with-odd').contact.title }),
+  ).toBeVisible();
+  await expect(page.getByText('What are you trying to make happen?', { exact: true })).toHaveCount(
+    0,
+  );
 });

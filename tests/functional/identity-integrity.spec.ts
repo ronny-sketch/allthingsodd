@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { escapeHtml, page as content } from '../content';
 
 // The site's own identity, asserted on the rendered HTML.
 //
@@ -17,6 +18,7 @@ import { test, expect } from '@playwright/test';
 // Neither can cover the other's ground.
 
 const CANONICAL_ORIGIN = 'https://allthingsodd.co';
+// copy-pin: the site's name is the naming rule this file protects ("All Things ODD" is only the website's name)
 const SITE_NAME = 'All Things ODD';
 
 // Every public route, so a stale name cannot survive on the one page nobody
@@ -104,14 +106,17 @@ test('the WebSite entity is named All Things ODD and keeps the publisher factual
   expect(organization!['@id']).toBe(`${CANONICAL_ORIGIN}/#organization`);
   expect(organization!.name).toBe(SITE_NAME);
   expect(organization!.alternateName).toBe('ODD');
+  // copy-pin: legal name of the association, an identity fact fixed by registration, not editorial copy
   expect(organization!.legalName).toBe('New Nordic Way rf');
 });
 
-test('the homepage title leads with All Things ODD; product pages stay product-first', async ({ request }) => {
+test('the homepage title leads with All Things ODD; product pages stay product-first', async ({
+  request,
+}) => {
   const home = await (await request.get('/')).text();
-  expect(home).toMatch(
-    /<title>All Things ODD — ODDfest, ODDference &amp; ODDspace \| Helsinki<\/title>/,
-  );
+  const homeTitle = home.match(/<title>([^<]*)<\/title>/)![1];
+  expect(homeTitle).toBe(escapeHtml(content('index').seo.title));
+  expect(homeTitle.startsWith(SITE_NAME), `home title is "${homeTitle}"`).toBe(true);
 
   // The rename must not have been swept across every page — ODDfest,
   // ODDference and ODDspace are still their own products and still lead
@@ -221,14 +226,16 @@ test("the homepage renders ODD's cumulative two-year proof", async ({ page }) =>
   }
 
   // The abbreviation must not cost the claim its meaning for a screen reader.
-  await expect(section.locator('.proof-value .sr-only')).toHaveText('More than €400,000');
+  const srValue = content('index').proof.items.find((i: any) => i.srValue).srValue;
+  await expect(section.locator('.proof-value .sr-only')).toHaveText(srValue);
+  await expect(section.locator('.proof-value .sr-only')).toHaveText(/400,000/);
 
   // 2026-09-14: both of the section's links are buttons, and the one under the
   // figures is the ODDfest 2026 thank-you page. The 2025 Impact Report — and
   // the scope note it needed under cumulative figures — is About's to link.
   await expect(section.locator('.section-intro a.pill')).toHaveAttribute('href', '/about/');
   await expect(section.locator('.proof-follow a.pill')).toHaveAttribute('href', '/oddfest-2026/');
-  await expect(section.locator('.proof-follow-lead')).toContainText('made by hundreds of people');
+  await expect(section.locator('.proof-follow-lead')).toContainText(content('index').proof.ctaLead);
   await expect(section.locator('a[href*="impact_report"]')).toHaveCount(0);
 });
 
@@ -295,15 +302,15 @@ test('ODDference is positioned as where creative expertise meets business and so
   }
   await page.goto('/oddference');
   await expect(page).toHaveTitle(/^ODDference 2027/);
-  await expect(page.locator('h1')).toContainText('The Creative Advantage');
+  await expect(page.locator('h1')).toContainText(content('oddference').title);
+  // copy-pin: the approved ODDference positioning line (decision of 2026-09-28, named in this test's title)
+  const POSITIONING = 'Where creative expertise meets business and society.';
   for (const meta of ['meta[name="description"]', 'meta[property="og:description"]']) {
     await expect(page.locator(meta)).toHaveAttribute(
       'content',
-      /^Where creative expertise meets business and society\./,
+      new RegExp(`^${POSITIONING.replace(/\./g, '\\.')}`),
     );
   }
   await page.goto('/');
-  await expect(page.locator('main')).toContainText(
-    'Where creative expertise meets business and society.',
-  );
+  await expect(page.locator('main')).toContainText(POSITIONING);
 });

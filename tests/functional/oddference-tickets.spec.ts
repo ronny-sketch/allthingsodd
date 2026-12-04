@@ -1,6 +1,7 @@
 import { test, expect, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { CATALOG_ROUTE, catalogBody } from '../catalog-fixture';
+import { TICKET_DISPLAY_DESCRIPTIONS } from '../../src/scripts/tickets/config';
 
 // The deadline is copy the team edits (Blind Bird moved from 1 Nov to 1 Dec
 // on 2026-10-12), so the expected badge comes from the page file, not a literal.
@@ -9,6 +10,13 @@ const oddference: { tickets?: { syncSlug?: string; badgeLabel?: string }[] } = J
 );
 const badgeOf = (slug: string) => oddference.tickets?.find((t) => t.syncSlug === slug)?.badgeLabel;
 const blindBirdBadge = badgeOf('blind-bird');
+
+// The badge states a real deadline (a day and a month), not a sales opinion.
+// The sentence around the date is the editor's.
+function expectDeadline(text: string | undefined) {
+  expect(text).toMatch(/\b\d{1,2}\b/);
+  expect(text).toMatch(/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b/i);
+}
 
 // The /oddference marketing page's ticket block must never be a second
 // source of truth for price or sale state. On main @ 3a656fe it was: the
@@ -52,6 +60,7 @@ test('ticket prices and states come from the catalog, not the page', async ({ pa
   await expect(blindBird.locator('.pricing-badge')).toBeVisible();
 
   const early = page.locator('[data-ticket-slug="early-bird"]');
+  // copy-pin: status label written by the sync script (src/scripts/oddference-tickets.ts), not by the content files; oddtheatre.json repeats it only by coincidence
   await expect(early.locator('.pricing-status')).toHaveText('Available after Blind Bird');
   expectPrice(await early.locator('.pricing-price').textContent(), '399');
   await expect(early.locator('.pricing-badge')).toBeHidden();
@@ -123,7 +132,7 @@ test('the sale-phase boundary moves the conversion emphasis with it', async ({ p
   await expect(early.locator('a.pill')).toHaveText('Buy Early Bird');
   // Its own deadline, not the "Recommended" fallback (2026-12-02).
   await expect(early.locator('.pricing-badge')).toBeVisible();
-  expect(badgeOf('early-bird')).toMatch(/^Until \d{1,2} \w+/);
+  expectDeadline(badgeOf('early-bird'));
   await expect(early.locator('.pricing-badge')).toHaveText(badgeOf('early-bird')!);
 });
 
@@ -157,7 +166,8 @@ test('the badge on the live tier states the sale deadline', async ({ page }) => 
 
   const badge = page.locator('[data-ticket-slug="blind-bird"] .pricing-badge');
   await expect(badge).toBeVisible();
-  expect(blindBirdBadge).toMatch(/^Until \d{1,2} \w{3} \d{4} or sold out$/);
+  expectDeadline(blindBirdBadge);
+  expect(blindBirdBadge).toMatch(/\b\d{4}\b/);
   await expect(badge).toHaveText(blindBirdBadge!);
   // The catalog has no field for this text, so the sync must leave it alone
   // rather than overwrite it with anything of its own.
@@ -292,32 +302,28 @@ test('the build-time fallback still matches the live catalog', async ({ page, re
   }
 });
 
-
-test('approved Bird ticket copy stays consistent between ODDference and the ticket shop', async ({ page }) => {
+test('approved Bird ticket copy stays consistent between ODDference and the ticket shop', async ({
+  page,
+}) => {
   await page.route(CATALOG_ROUTE, (route) =>
     route.fulfill({ contentType: 'application/json', body: catalogBody() }),
   );
   await page.goto('/oddference');
   await tickets(page);
-  await expect(page.locator('[data-ticket-slug="blind-bird"] .pricing-desc')).toHaveText(
-    'For those who believed in ODDference before the full picture emerged.',
-  );
-  await expect(page.locator('[data-ticket-slug="early-bird"] .pricing-desc')).toHaveText(
-    'Secure your place early and save €100 compared to the regular ticket price.',
-  );
+  // The approved descriptions live in src/scripts/tickets/config.ts, which
+  // overrides the catalogue's own. Both pages must show exactly those.
+  for (const [slug, text] of Object.entries(TICKET_DISPLAY_DESCRIPTIONS)) {
+    await expect(page.locator(`[data-ticket-slug="${slug}"] .pricing-desc`)).toHaveText(text);
+  }
   const regular = page.locator('[data-ticket-slug="regular"]');
   await expect(regular.locator('.pricing-name')).toHaveText('ODD Bird');
-  await expect(regular.locator('.pricing-desc')).toHaveText(
-    'Your ticket to two days of unexpected perspectives and extraordinary encounters.',
-  );
 
+  // The shop must say the same as the marketing page.
   await page.goto('/tickets');
   const row = page.locator('[data-ticket-id="tt_regular"]');
   await expect(row.locator('.tix-row-name')).toHaveText('ODD Bird');
-  await expect(row.locator('.tix-row-desc')).toHaveText(
-    'Your ticket to two days of unexpected perspectives and extraordinary encounters.',
-  );
+  await expect(row.locator('.tix-row-desc')).toHaveText(TICKET_DISPLAY_DESCRIPTIONS.regular);
   await expect(page.locator('[data-ticket-id="tt_early_bird"] .tix-row-desc')).toHaveText(
-    'Secure your place early and save €100 compared to the regular ticket price.',
+    TICKET_DISPLAY_DESCRIPTIONS['early-bird'],
   );
 });
