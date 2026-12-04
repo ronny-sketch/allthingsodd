@@ -56,6 +56,9 @@ Never fix either one by adding decoration.
 - **Every animation has a reduced-motion branch,** and animation never makes
   content visible.
 - **Photographs are real ODD moments.** No stock, no generated people, no renders.
+  A venue visual for a plan or a pitch is not a photograph of a moment: it
+  starts from a real photograph of that room, does not change the room or its
+  dimensions, and is captioned as a visual.
 - **On a photograph, only Paper or Ink.** Everything placed over a photo — type,
   the mark, a lockup, a caption, a credit, a rule — is Paper at full opacity over
   a dark or scrimmed photo, or Ink over a light one. Never an accent (Ember,
@@ -66,8 +69,12 @@ Never fix either one by adding decoration.
   ticket backend are the source; say "not announced" instead.
 - **British English.** Organisation, centre, colour, programme.
 - **Product names are one word:** ODDfest, ODDference, ODDspace, ODDstudio,
-  ODDagency. Never "ODD Fest", "Oddfest", "ODDFest". "All Things ODD" is the
-  site/publisher name, not a replacement for ODD in a sentence.
+  ODDagency. Never "ODD Fest", "Oddfest", "ODDFest". A named night follows the
+  same rule (ODDtheatre). "All Things ODD" is the site/publisher name, not a
+  replacement for ODD in a sentence.
+- **A role or a title is written as English,** not as words with dots between
+  them: "Founder and CEO at Lineage Foresight". Dates and places in a line of
+  meta keep the middle dot.
 
 ---
 
@@ -135,7 +142,10 @@ does this under `@media (hover: none)`.
 **The living layer.** `.grain` is in `odd.css` and is enough on its own — one
 living thing per view is the rule, not one of each. Steam, rails, warping type
 and the archive mosaic are website features; do not reimplement them badly
-somewhere else, and never add motion that content depends on.
+somewhere else, and never add motion that content depends on. Two documented
+exceptions, each frozen on one frame (`brand/social/README.md`): the site's
+warp as the title of a social cover, and the steam in the breathing-mark
+post. Nowhere else.
 
 ---
 
@@ -256,14 +266,17 @@ no channel. The rules do not bend for that; these two answer it:
 - **Print:** set Small first (9–11pt on A3–A2), then scale the whole ladder by the
   same ratios. Never enlarge one step alone. Margin = half the mark's height.
   No grain in print.
-- **Social:** 4:5 feed, 9:16 stories. Type sits in a Paper or Ink block, not on
-  the photograph — unless there is a scrim under it, and then it is Paper or
-  Ink only, full strength, never an accent or a grey.
+- **Social:** 4:5 feed, 9:16 stories. The model is `brand/social/README.md`: a
+  post is news from ODD, every other frame a photograph with a Forta heading in
+  Paper over the Ink scrim, every other frame text on Ink that uses the whole
+  frame. On a photograph, Paper or Ink only, full strength, never an accent or
+  a grey. The mark appears where it has a job, never in a corner to fill space.
 - **Signage:** Forta names the room, Gabarito says where it is, one hairline per
   division.
 - The mark keeps its clear space (half its height) everywhere.
 - **Video:** `brand/VIDEO.md`, the bar every ODD video clears before anyone sees it:
   cut to the music's measured hits, three formats, the checks run on every build.
+  Type sits straight on the picture, never on a solid box.
 
 ## 10. When you think the system needs something new
 
@@ -412,6 +425,7 @@ brand/tokens/                brand-tokens.json + the drift check
 brand/logos/                 build.py, rasterize.mjs, svg/, png/
 brand/fonts/                 Forta + Gabarito, OFL
 brand/deck/                  the PowerPoint system (isolated tooling)
+brand/social/                ODD on Instagram and LinkedIn: formats, generator, idea bank
 brand/VIDEO.md               the bar for video: picture, sound, rhythm, the checks
 brand/AUDIT.md               what the 2026-09-18 audit found
 brand/CHANGELOG.md           what changed, and why

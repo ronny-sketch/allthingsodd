@@ -16,8 +16,16 @@ more. It needs to be better.
   footage, no footage we do not have the right to use. A person's name never sits on a
   face.
 - **The brand's own type and marks.** The mark and the lockups as `brand/logos/build.py`
-  draws them, names in Forta, the address in Gabarito, Ink and Paper, a scrim under any
-  type that sits on a photograph. The mark keeps its clear space.
+  draws them, names in Forta, the address in Gabarito, Ink and Paper, at most a soft
+  scrim under type that sits on a photograph (below). The mark keeps its clear space.
+- **Type straight on the picture.** Never a solid Ink box or panel behind the words
+  (Ronny, 16 October 2026: the slab broke the picture). Paper, over at most a soft,
+  feathered scrim with no edges; size and spacing carry the hierarchy. If an accent is
+  wanted, the ground is not a photograph: a full-frame Ink field, or smoke.
+- **Centred on the frame.** Type and marks sit on the frame's own centre (540, 960 on a
+  9:16), by the ink, both ways, to within a pixel, with a lockup's lines centred under
+  it. Not on the Reels safe box's centre (540, 875), which read as off-centre (Ronny,
+  26 October 2026). Measure it on the render; do not nudge it by eye.
 - **Three formats from one build**, and a cover frame for each: 4:5 (1080×1350) for the
   feed and LinkedIn, 9:16 (1080×1920) for Stories, and 9:16 for Reels and TikTok with
   the lockup and the address clear of the caption and the buttons down the right.

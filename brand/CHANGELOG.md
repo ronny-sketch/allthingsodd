@@ -1,5 +1,44 @@
 # Brand system changelog
 
+## 1.10 — 2026-12-04 · The brand book catches up
+
+`/brand-book/` still said "1.0 · September 2026" while the rules had moved
+nine times. No new colour, size, radius or token. The book now carries what
+1.1 to 1.9 decided, plus four rules that lived only in the social README or
+in Ronny's notes.
+
+- **A changelog on the page.** Chapter 01 lists what changed since 1.0 and
+  where in the book it is. A rule that lands in this file gets a row there.
+- **Paper or Ink on photographs** (1.5) is in chapters 04, 06 and 10. The
+  book's own example broke it: a 55% eyebrow and an 80% line over a photo.
+  Both are full Paper now.
+- **The book's lists take the hairline dash** (1.8). Ten lists were still
+  drawn with the browser's round marker.
+- **Decks** (1.6, 1.7) have their rules in chapter 17, ahead of the
+  PowerPoint template: full-strength type, the mark at 160 × 51px, two
+  margins, the 96px cover, words first. **Still open:** `brand/deck/` was
+  never rebuilt to those rules (its eyebrows are a grey step, `odd.mjs`
+  `eyebrow()`); the chapter says so until it is.
+- **Poster type** (1.9) is the third exception in chapter 07.
+- **Social** in chapter 16 is the October model from `social/README.md`. The
+  demo post used the band layout that was rejected in October; it is a
+  photograph with its heading now.
+- **Video** has a section in chapter 16, from `VIDEO.md`.
+- **Forms** (1.3, 1.4) are in chapter 12.
+- **Names.** ODDstudio and ODDagency are live pages, so they are no longer
+  drawn as future products. ODDtheatre is listed as a name in use; it has no
+  lockup file.
+- **Written down for the first time** (all Ronny's, decided earlier):
+  no solid box behind type in a video (16 Oct) and type centred on the
+  frame's own centre (26 Oct), both now in `VIDEO.md` §2; a venue visual
+  starts from a real photograph of that room (19 Oct), chapter 10; the
+  social cover is the one place the site's warp is used off the site,
+  guide §3.5.
+- Guide §9 no longer says social type sits in a block beside the photograph.
+  It points at the model in `social/README.md`, whose story clearance now
+  reads 250px in both places (one line still said 320px).
+- The invitation demo showed a doors time the site does not state. Gone.
+
 ## 1.9 — 2026-12-03 · Poster type, on one page
 
 ODDtheatre's page was rebuilt to read as a club night's own site. One new
