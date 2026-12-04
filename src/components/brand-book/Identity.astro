@@ -46,16 +46,23 @@ const family = [
   },
 ];
 const later = [
-  { logo: oddstudio, name: 'ODDstudio', role: 'The recording studio inside ODDspace.' },
+  {
+    logo: oddstudio,
+    name: 'ODDstudio',
+    role: 'The creative music studio at ODDspace.',
+    live: true,
+  },
   {
     logo: oddagency,
     name: 'ODDagency',
-    role: 'Project work with organisations, under Work with ODD.',
+    role: 'Project work with companies, cities and institutions, under Work with ODD.',
+    live: true,
   },
   {
     logo: oddcity,
     name: 'ODDcity',
     role: 'Generated, not yet used — proof the system takes the next name without a redesign.',
+    live: false,
   },
 ];
 ---
@@ -201,7 +208,8 @@ const later = [
         </div>
       </div>
       <figcaption>
-        <span class="bb-verdict">Do</span> — on a photograph, with the Ink scrim under it.
+        <span class="bb-verdict">Do</span> — on a photograph: Paper over a dark or scrimmed one, Ink over
+        a light one. Full strength, nothing else.
       </figcaption>
     </figure>
   </div>
@@ -266,6 +274,41 @@ const later = [
       <figcaption>
         <span class="bb-verdict bb-verdict--dont">Don’t</span> break the name. It is ODDfest: one word,
         ODD in capitals.
+      </figcaption>
+    </figure>
+    <figure>
+      <div class="bb-misuse-stage">
+        <span
+          style="display: grid; place-items: center; width: 5.5rem; aspect-ratio: 1; outline: 1px dashed var(--color-paper-35);"
+        >
+          <Image src={markPaper} alt="" width={300} style="width: 100%; height: auto;" />
+        </span>
+      </div>
+      <figcaption>
+        <span class="bb-verdict bb-verdict--dont">Don’t</span> box it in a square. It is a wordmark, 3.15
+        to 1; in a square it shrinks to a strip.
+      </figcaption>
+    </figure>
+    <figure>
+      <div class="bb-misuse-stage">
+        <span
+          style="display: block; position: relative; width: 78%; aspect-ratio: 4 / 3; outline: 1px solid var(--color-paper-12);"
+        >
+          {
+            ['top: 8%; left: 6%;', 'top: 8%; right: 6%;', 'bottom: 8%; left: 6%;'].map((corner) => (
+              <Image
+                src={markPaper}
+                alt=""
+                width={300}
+                style={`position: absolute; ${corner} width: 22%; height: auto; opacity: 0.4;`}
+              />
+            ))
+          }
+        </span>
+      </div>
+      <figcaption>
+        <span class="bb-verdict bb-verdict--dont">Don’t</span> scatter it. The mark appears where it has
+        a job, never faintly in every corner.
       </figcaption>
     </figure>
   </div>
@@ -336,7 +379,7 @@ const later = [
     <div class="bb-arch-products">
       {
         later.map((p) => (
-          <div class="is-future">
+          <div class:list={{ 'is-future': !p.live }}>
             <Image src={p.logo} alt={p.name} height={28} />
             <p>{p.role}</p>
           </div>
@@ -375,7 +418,13 @@ const later = [
   <dl class="bb-spec">
     <dt>Correct</dt>
     <dd>
-      ODD · ODDfest · ODDference · ODDspace · ODDstudio · ODDagency · Work with ODD · All Things ODD
+      ODD · ODDfest · ODDference · ODDspace · ODDstudio · ODDagency · ODDtheatre · Work with ODD ·
+      All Things ODD
+    </dd>
+    <dt>A night inside a product</dt>
+    <dd>
+      ODDtheatre, the closing night of ODDfest, follows the same rule and is set in Forta. It has no
+      lockup file; the script makes one the day it needs it.
     </dd>
     <dt>Never</dt>
     <dd>

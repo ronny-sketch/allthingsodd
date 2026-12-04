@@ -154,6 +154,31 @@ const doDont = [
     'Write what is actually true, including what is undecided.',
     'Publish a figure the site cannot stand behind.',
   ],
+  [
+    'Set anything that sits on a photograph in Paper or Ink, at full strength.',
+    'Put an accent or a grey on top of a photograph.',
+  ],
+  [
+    'Mark a list with the hairline dash, or give each item its own line.',
+    'Leave in the bullet dot a tool put there.',
+  ],
+  [
+    'Keep the mark at 3.15 to 1 and use it only where it has a job.',
+    'Box it in a square, or repeat it faintly in every corner.',
+  ],
+  ['Set every line of a deck in full Paper or full Ink.', 'Grey a secondary line on a slide.'],
+  [
+    'In a video, set type straight on the picture, over a soft scrim at most.',
+    'Drop a solid Ink box behind the words.',
+  ],
+  [
+    'Start a venue visual from a real photograph of that room.',
+    'Make up a room from a text prompt.',
+  ],
+  [
+    'Write a role as English: “Founder and CEO at Lineage Foresight”.',
+    'Stack a person’s roles as words with dots between them.',
+  ],
 ];
 ---
 
@@ -209,7 +234,7 @@ const doDont = [
           style="width: min(100%, 15rem); height: auto;"
         />
         <p class="t-heading" style="margin: 0;">
-          Helsinki’s creative week, bringing cultural and creative scenes together.
+          Helsinki’s creative week of independently made events.
         </p>
         <p class="t-eyebrow">Helsinki · 2027</p>
       </div>
@@ -285,23 +310,21 @@ const doDont = [
     </figure>
 
     <figure class="bb-figure span-4">
-      <div class="bb-social">
-        <div class="bb-social-photo">
-          <Image
-            src={social}
-            alt=""
-            width={800}
-            widths={[400, 800]}
-            sizes="(max-width: 820px) 100vw, 25vw"
-          />
-        </div>
-        <div class="bb-social-body">
-          <p>Creative work needs more than moments.</p>
-          <span>ODDspace · Vallila</span>
+      <div class="bb-scrim" style="aspect-ratio: 4 / 5;">
+        <Image
+          src={social}
+          alt=""
+          width={800}
+          widths={[400, 800]}
+          sizes="(max-width: 820px) 100vw, 25vw"
+        />
+        <div>
+          <p class="t-heading">Return.</p>
         </div>
       </div>
       <figcaption>
-        Instagram, 4:5. The inversion carries the caption; the photograph never has type on it.
+        Instagram, 4:5. The photograph fills the frame and carries one heading: Forta, in Paper,
+        bottom left, over the Ink scrim. The frame after it is text on Ink, and explains.
       </figcaption>
     </figure>
 
@@ -310,8 +333,8 @@ const doDont = [
         <Image src={markInk} alt="" width={200} />
         <p><span>You are invited.</span> ODDference 2027.</p>
         <dl>
-          <dt>Date</dt><dt>Place</dt><dt>Doors</dt>
-          <dd>22–23 April 2027</dd><dd>Tanssin talo</dd><dd>09:00</dd>
+          <dt>Date</dt><dt>Place</dt><dt>City</dt>
+          <dd>22–23 April 2027</dd><dd>Tanssin talo</dd><dd>Helsinki</dd>
         </dl>
       </div>
       <figcaption>
@@ -369,8 +392,9 @@ const doDont = [
     <dd>Ink and Paper are the only grounds. No grain in print — it is a screen texture.</dd>
     <dt>Social</dt>
     <dd>
-      4:5 for feed, 9:16 for stories. Type never sits on the photograph unless a scrim is under it;
-      the caption block carries it instead.
+      4:5 for the feed, 9:16 for stories. The profile grid crops a post to 3:4, so words keep 64px
+      from a post’s edges and 250px from a story’s top and bottom. On a photograph, Paper or Ink
+      only. The model is below.
     </dd>
     <dt>Physical</dt>
     <dd>
@@ -381,6 +405,114 @@ const doDont = [
     <dd>
       Arial stands in for Gabarito where the font cannot be installed. Forta has no substitute: set
       the statement as an image or leave it out.
+    </dd>
+  </dl>
+
+  <h3 class="bb-h3">Social: news from ODD</h3>
+  <div class="bb-prose">
+    <p>
+      Since October 2026 a post is news from ODD, built as a carousel: every other frame a
+      photograph, every other frame text on Ink. The formats made for the profile grid in September
+      (the loud figure, the strike, the portraits, the rooms on Paper) are still in <code
+        >brand/social/</code
+      >, with the generator and the idea bank.
+    </p>
+  </div>
+  <dl class="bb-spec">
+    <dt>The cover</dt>
+    <dd>
+      One design, chosen once: the photograph under an Ink veil, the Forta title through the site’s
+      warp, the photographer up the right edge. The title is a positioning line with no full stop,
+      the one headline that drops it. The dateline gives one fact a line.
+    </dd>
+    <dt>Photographs</dt>
+    <dd>
+      Each carries a heading: Forta, in Paper, 80px on a 1080px frame, in two lines, at the bottom
+      or the top. Headings are reasons to the reader and run parallel through the carousel: “Host a
+      club night.” “Host a performance.”
+    </dd>
+    <dt>Text frames</dt>
+    <dd>
+      Ink, and the whole frame is used: the lead at the top, the explanation at the bottom, the same
+      64px left edge as the headings. A claim, its substance, a short kicker.
+    </dd>
+    <dt>The mark</dt>
+    <dd>
+      Where it has a job: a window onto a photograph, one lobe a frame across a three-part post, the
+      closing card. Never in a corner to fill a space.
+    </dd>
+    <dt>The card</dt>
+    <dd>
+      A carousel closes on Paper: the product and date, the offer, the mark filled with the cover
+      photograph, “Read more at:” and the page. There is no “Link in bio” frame.
+    </dd>
+    <dt>Stories</dt>
+    <dd>
+      1080 × 1920. A carousel can bring two: a line that turns, and a question over the photograph
+      with “See more ↓”.
+    </dd>
+    <dt>LinkedIn</dt>
+    <dd>
+      The same frames for a different reader, the organisation: a seven-page document, with the
+      address printed on the ask and on the card, because its pages are not clickable.
+    </dd>
+    <dt>Words</dt>
+    <dd>
+      “We” and “you”. A fragment is fine in a post. A fact is said once, nothing is bold, and where
+      it helps, one thing is left unsaid.
+    </dd>
+    <dt>Credits</dt>
+    <dd>
+      The cover names its photographer on the frame. Everyone else is credited in the caption.
+    </dd>
+  </dl>
+
+  <h3 class="bb-h3">Video</h3>
+  <div class="bb-prose">
+    <p>
+      A video clears the bar in <code>brand/VIDEO.md</code> before anyone sees it, the team included.
+      That bar is the minimum, not the ambition.
+    </p>
+  </div>
+  <dl class="bb-spec">
+    <dt>Picture</dt>
+    <dd>
+      Real ODD footage only: our events, our space, our people. No stock and nothing generated. A
+      person’s name never sits on a face.
+    </dd>
+    <dt>Type</dt>
+    <dd>
+      Names in Forta, the address in Gabarito, set straight on the picture in Paper. Never a solid
+      Ink box behind the words; at most a soft, feathered scrim. Size and spacing carry the
+      hierarchy. If an accent is wanted, the ground is a full-frame Ink field or smoke, never the
+      picture.
+    </dd>
+    <dt>Centre</dt>
+    <dd>
+      Type and marks sit on the frame’s own centre, measured on the render and never nudged by eye.
+    </dd>
+    <dt>Formats</dt>
+    <dd>
+      Three from one build, each with a cover frame: 4:5 at 1080 × 1350 for the feed and LinkedIn,
+      9:16 at 1080 × 1920 for Stories, and 9:16 for Reels and TikTok with the lockup and the address
+      clear of the caption and the buttons.
+    </dd>
+    <dt>Sound</dt>
+    <dd>
+      The music as its composers made it: never looped, cut or stretched. −14 LUFS integrated, true
+      peak at −1.5 dBTP or lower. Rights before render, composers credited in the caption.
+    </dd>
+    <dt>Rhythm</dt>
+    <dd>
+      Every cut and every landing sits on a hit the track actually has, measured from the sound and
+      checked on the finished file.
+    </dd>
+    <dt>Words</dt>
+    <dd>On screen, only the names and the address, unless a voice carries more.</dd>
+    <dt>Hand-over</dt>
+    <dd>
+      Every build runs its checks. An agent hands the files over with a note on each cut; a person
+      posts.
     </dd>
   </dl>
 </Chapter>
@@ -416,6 +548,52 @@ const doDont = [
     ))
   }
 
+  <h3 class="bb-h3">Rules for every deck</h3>
+  <div class="bb-prose">
+    <p>
+      Written in October 2026, after two reviews of one deck. They hold whether the deck is
+      PowerPoint from the template below, slides built in code, or a PDF.
+    </p>
+  </div>
+  <dl class="bb-spec">
+    <dt>Words first</dt>
+    <dd>
+      A deck is written before it is laid out. Titles are claims, not topics, and the deck has to
+      read without a presenter when it is sent ahead.
+    </dd>
+    <dt>Type</dt>
+    <dd>
+      Paper or Ink at full strength on every slide: eyebrows, numerals, labels, sources and credits
+      too. No accent in text and no grey, which vanishes on a projector. A figure that needs a
+      colour code gets a small solid marker beside the numeral.
+    </dd>
+    <dt>The mark</dt>
+    <dd>
+      A wordmark at 3.15 to 1, never in a square box. Bottom right on every content slide at 160 ×
+      51px on a 1920px slide (about 1.1 × 0.35in in PowerPoint), 72px from the right edge and 56px
+      from the bottom. Top right on the cover and the close, at 240 × 76px.
+    </dd>
+    <dt>Two margins</dt>
+    <dd>
+      Eyebrow, footer and mark sit in the outer margin, 56px from the top and bottom edges. Title
+      and body stay inside the 128px content margin.
+    </dd>
+    <dt>The cover</dt>
+    <dd>One title at 96px and one sentence.</dd>
+    <dt>Photographs</dt>
+    <dd>
+      Full-bleed under the Ink scrim, or in hairline cells. Anything on them is Paper or Ink. The
+      credit names the photographer, the event and the year.
+    </dd>
+    <dt>Lists</dt>
+    <dd>No bullet dot. One item a line, or hairline rows.</dd>
+    <dt>Other people’s names</dt>
+    <dd>
+      A partner or a client is named once they have agreed to it. Until then, name the category.
+    </dd>
+  </dl>
+
+  <h3 class="bb-h3">The PowerPoint template</h3>
   <dl class="bb-spec">
     <dt>Template</dt>
     <dd>
@@ -442,7 +620,9 @@ const doDont = [
     <dt>Making a new deck</dt>
     <dd>
       Start from the template, delete what you do not need, and keep the archetypes intact. One
-      statement a slide; a slide with two competing headlines is two slides.
+      statement a slide; a slide with two competing headlines is two slides. The template predates
+      the October rules: until it is rebuilt, set its eyebrows to full Paper or Ink and its mark to
+      160 × 51px.
     </dd>
   </dl>
 </Chapter>
@@ -494,10 +674,16 @@ const doDont = [
     <dd>Every change this system made to the site, and why.</dd>
     <dt>brand/logos/build.py</dt>
     <dd>The lockup generator. The only correct way to make a new one.</dd>
+    <dt>brand/social/</dt>
+    <dd>
+      ODD on Instagram and LinkedIn: the signature, the formats, the generator and the idea bank.
+    </dd>
+    <dt>brand/VIDEO.md</dt>
+    <dd>The bar every ODD video clears: picture, sound, rhythm and the checks.</dd>
   </dl>
 </Chapter>
 
-<Chapter id="do-dont" num="19" title="Do / Don’t" statement="Ten decisions that keep it ODD.">
+<Chapter id="do-dont" num="19" title="Do / Don’t" statement="Seventeen decisions that keep it ODD.">
   <div class="bb-table-wrap">
     <table class="bb-table">
       <thead>

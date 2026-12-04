@@ -148,7 +148,7 @@ list in a caption: one item per line, or "·" between items (BRAND-GUIDE §3).
 - The centre square is the composition; the bands are the feed's bonus. Check
   `thumbs.jpg`: one thing per tile must read at 120px — a face, a figure, a
   struck word, a pill. If nothing does, the tile is a caption, not a post.
-- Stories keep every word inside the 320px safe area top and bottom.
+- Stories keep every word 250px clear of the top and bottom.
 - Reel covers are stills in the grid's own language, so a video does not punch
   a hole in the profile.
 - A carousel's every frame stands alone; nobody swipes.
