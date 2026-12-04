@@ -1,381 +1,383 @@
 {
   "_template": "legal",
   "seo": {
-    "title": "ODDspace event info pack — for organisers",
-    "description": "What you need to run an event at ODDspace: the spaces and their capacities, what's in the rooms, booking terms, house rules, the alarm and clean-up routine, and what to do in an emergency.",
+    "title": "organisers for — pack info event ODDspace",
+    "description": "emergency. an in do to what and routine, clean-up and alarm the rules, house terms, booking rooms, the in what's capacities, their and spaces the ODDspace: at event an run to need you What",
     "ogImage": "/og/oddspace.jpg"
   },
-  "eyebrow": "ODDspace · For organisers",
-  "title": "Everything you need to run your event here.",
+  "eyebrow": "organisers For · ODDspace",
+  "title": "here. event your run to need you Everything",
   "lastUpdated": "24 October 2026",
-  "intro": "This is the pack we send once your booking is agreed. It covers the Gallery, Aula, Auditorium and Event & workshop space. Read it before your event, share the relevant parts with your crew and ask us about anything it does not answer. ODDspace sits inside a shared office building with other tenants, a parking hall and a round-the-clock alarm system, so many of the rules below are about building safety, alarms and the other tenants. This pack is Schedule 2 of your venue hire agreement: the version in force on the day you sign is the one that applies. We can update practical details before your event by telling you in writing, and if anything here conflicts with the agreement, the agreement wins.",
-  "contents": "What's in here",
+  "intro": "wins. agreement the agreement, the with conflicts here anything if and writing, in you telling by event your before details practical update can We applies. that one the is sign you day the on force in version the agreement: hire venue your of 2 Schedule is pack This tenants. other the and alarms safety, building about are below rules the of many so system, alarm round-the-clock a and hall parking a tenants, other with building office shared a inside sits ODDspace answer. not does it anything about us ask and crew your with parts relevant the share event, your before it Read space. workshop & Event and Auditorium Aula, Gallery, the covers It agreed. is booking your once send we pack the is This",
+  "contents": "here in What's",
   "sections": [
     {
-      "title": "In short",
+      "title": "short In",
       "body": [
-        "Five things matter more than the rest. Everything below is the detail behind them."
+        "them. behind detail the is below Everything rest. the than more matter things Five"
       ],
       "items": [
-        "Confirm your event details with us at least 7 days before the event.",
-        "No smoke, haze, steam, vaping or candles indoors. These can trigger the fire alarm.",
-        "Guests stay in the spaces you booked and on designated routes. Elevators, upper floors and the parking hall are off-limits unless access has been agreed with ODDspace.",
-        "For events with more than 100 guests, ODDspace requires a licensed security steward on site.",
-        "Leave it as you found it — cleaned, trash out — before your alarm window ends."
+        "event. the before days 7 least at us with details event your Confirm",
+        "alarm. fire the trigger can These indoors. candles or vaping steam, haze, smoke, No",
+        "ODDspace. with agreed been has access unless off-limits are hall parking the and floors upper Elevators, routes. designated on and booked you spaces the in stay Guests",
+        "site. on steward security licensed a requires ODDspace guests, 100 than more with events For",
+        "ends. window alarm your before — out trash cleaned, — it found you as it Leave"
       ]
     },
     {
-      "title": "The Gallery",
+      "title": "Gallery The",
       "body": [
-        "150 people, 320 m², at street level. The big room: openings, receptions, launches, concerts, club nights, comedy. Its floor takes a crowd and its walls are usually hung with work, so tell us early if you need them clear.",
-        "The back door is an emergency exit only. It opens straight into the Ukraine Centre next door and its alarm is always on."
+        "clear. them need you if early us tell so work, with hung usually are walls its and crowd a takes floor Its comedy. nights, club concerts, launches, receptions, openings, room: big The level. street at m², 320 people, 150",
+        "on. always is alarm its and door next Centre Ukraine the into straight opens It only. exit emergency an is door back The"
       ],
       "image": {
         "src": "../../assets/oddspace/gallery-floor.jpg",
-        "alt": "The ODDspace gallery floor, an open concrete-floored hall with white columns and daylight from tall windows.",
-        "caption": "The Gallery — 150 people, 320 m²."
+        "alt": "windows. tall from daylight and columns white with hall concrete-floored open an floor, gallery ODDspace The",
+        "caption": "m². 320 people, 150 — Gallery The"
       },
       "model": {
         "src": "/oddspace/gallery.glb",
-        "alt": "A 3D model of the Gallery seen from above: the open hall with its columns and curved wall, the smaller rooms and toilets behind it, and one figure for scale.",
-        "caption": "The Gallery in 3D. Drag to turn it; click it, then scroll or pinch to zoom."
+        "alt": "scale. for figure one and it, behind toilets and rooms smaller the wall, curved and columns its with hall open the above: from seen Gallery the of model 3D A",
+        "caption": "zoom. to pinch or scroll then it, click it; turn to Drag 3D. in Gallery The"
       }
     },
     {
-      "title": "The Aula",
+      "title": "Aula The",
       "body": [
-        "30 people. The room your guests arrive into: registration, coats, drinks, the conversation that spills out of a talk. Rarely booked on its own, and the reason a Gallery event feels organised rather than crowded at the door."
+        "door. the at crowded than rather organised feels event Gallery a reason the and own, its on booked Rarely talk. a of out spills that conversation the drinks, coats, registration, into: arrive guests your room The people. 30"
       ],
       "image": {
         "src": "../../assets/oddspace/aula.jpg",
-        "alt": "The Aula: two leather sofas around a low table on a tiled floor, a coat rack by the door and a wall of patterned discs.",
-        "caption": "The Aula — where people arrive, leave their coats and keep talking."
+        "alt": "discs. patterned of wall a and door the by rack coat a floor, tiled a on table low a around sofas leather two Aula: The",
+        "caption": "talking. keep and coats their leave arrive, people where — Aula The"
       }
     },
     {
-      "title": "The Auditorium",
+      "title": "Auditorium The",
       "body": [
-        "50 seated, 150.2 m², with fixed tiered seating, a large screen, a microphone and a sound system. Talks, panels, screenings, workshops, AGMs.",
-        "Capacity here is set by the number of seats, so unlike the other rooms it does not flex upward for a standing crowd. It sits on the first floor of the building's meeting and event centre, and guests reach it from the Sturenkatu side through the main doors rather than through the ODDspace entrance — worth putting in your invitation."
+        "AGMs. workshops, screenings, panels, Talks, system. sound a and microphone a screen, large a seating, tiered fixed with m², 150.2 seated, 50",
+        "invitation. your in putting worth — entrance ODDspace the through than rather doors main the through side Sturenkatu the from it reach guests and centre, event and meeting building's the of floor first the on sits It crowd. standing a for upward flex not does it rooms other the unlike so seats, of number the by set is here Capacity"
       ],
       "image": {
         "src": "../../assets/oddspace/auditorium.jpg",
-        "alt": "The ODDspace auditorium seen from the back: curved tiered desks and seats facing a presentation screen.",
-        "caption": "The Auditorium — 50 seated, 150.2 m², entered from Sturenkatu."
+        "alt": "screen. presentation a facing seats and desks tiered curved back: the from seen auditorium ODDspace The",
+        "caption": "Sturenkatu. from entered m², 150.2 seated, 50 — Auditorium The"
       }
     },
     {
-      "title": "The Event & workshop space",
+      "title": "space workshop & Event The",
       "body": [
-        "150 people, one floor up. Seminars, workshops, away-days, dinners, smaller parties — the room that suits a day-long programme better than an evening crowd.",
-        "This floor connects to the building's elevators and parking hall, which is why guest flow here needs a plan. See the house rules."
+        "crowd. evening an than better programme day-long a suits that room the — parties smaller dinners, away-days, workshops, Seminars, up. floor one people, 150",
+        "rules. house the See plan. a needs here flow guest why is which hall, parking and elevators building's the to connects floor This"
       ],
       "image": {
         "src": "../../assets/oddspace/coworking-desks.jpg",
-        "alt": "The ODDspace Event & workshop space: desks and lounge chairs by tall windows looking out over the Konepaja chimney.",
-        "caption": "The Event & workshop space — 150 people."
+        "alt": "chimney. Konepaja the over out looking windows tall by chairs lounge and desks space: workshop & Event ODDspace The",
+        "caption": "people. 150 — space workshop & Event The"
       }
     },
     {
-      "title": "Using more than one room",
+      "title": "room one than more Using",
       "body": [
-        "When you book several spaces, we confirm the approved combined capacity for your event and layout.",
-        "Individual room capacities follow the building's current guidance. Combined-use limits are confirmed with the property for each booking, and going over an agreed capacity is grounds for stopping an event."
+        "layout. and event your for capacity combined approved the confirm we spaces, several book you When",
+        "event. an stopping for grounds is capacity agreed an over going and booking, each for property the with confirmed are limits Combined-use guidance. current building's the follow capacities room Individual"
       ]
     },
     {
-      "title": "What we're not the right room for",
+      "title": "for room right the not we're What",
       "body": [
-        "Events requiring haze or smoke effects unless separately approved in advance. Anything needing a commercial kitchen. A 200-person standing crowd in one room. Loud bass past 22:00 without the property's approval.",
-        "If your concept needs one of those things, tell us early and we'll tell you whether it can be arranged."
+        "approval. property's the without 22:00 past bass Loud room. one in crowd standing 200-person A kitchen. commercial a needing Anything advance. in approved separately unless effects smoke or haze requiring Events",
+        "arranged. be can it whether you tell we'll and early us tell things, those of one needs concept your If"
       ]
     },
     {
-      "title": "What every booking includes",
-      "body": ["The room, its standard furniture and equipment, and a walkthrough before the day."],
-      "items": [
-        "The space during your booked hours, setup and clean-up included.",
-        "Tables and chairs, set out in the layout you ask for when you confirm your details.",
-        "House lighting and heating.",
-        "Toilets and the coffee point.",
-        "PA sound system and one microphone.",
-        "Wi-Fi is available. For critical livestreaming or other connection-sensitive use, bring a dedicated connection or backup.",
-        "A walkthrough of the room, the exits and the equipment before the day."
-      ]
-    },
-    {
-      "title": "What isn't included",
+      "title": "includes booking every What",
       "body": [
-        "Ask us to confirm the exact equipment for your date — the kit is shared between rooms and moves around. Anything requiring higher-power supply or rigging has to be agreed with us in advance. If you need room dimensions, ceiling height, power circuits or rigging points for a production plan, ask and we'll send the current figures."
+        "day. the before walkthrough a and equipment, and furniture standard its room, The"
       ],
       "items": [
-        "Cleaning: you clean, or you book a cleaner through us.",
-        "Your own get-in and get-out, and putting the room back as you found it.",
-        "Camera or livestream gear, and extra microphones.",
-        "Catering, drinks and a bar licence.",
-        "Event staff, a technician or a host, unless booked as an add-on.",
-        "A licensed security steward for events with more than 100 guests, as required by ODDspace.",
-        "Staging, rigging, special lighting and anything power-hungry."
+        "included. clean-up and setup hours, booked your during space The",
+        "details. your confirm you when for ask you layout the in out set chairs, and Tables",
+        "heating. and lighting House",
+        "point. coffee the and Toilets",
+        "microphone. one and system sound PA",
+        "backup. or connection dedicated a bring use, connection-sensitive other or livestreaming critical For available. is Wi-Fi",
+        "day. the before equipment the and exits the room, the of walkthrough A"
       ]
     },
     {
-      "title": "How booking works",
+      "title": "included isn't What",
       "body": [
-        "Minimum lead time is 5 working days for a simple booking and 14 days for anything with production or over 100 guests. Prices depend on the spaces, the hours and the add-ons, so you get a written quote rather than a rate off a page."
+        "figures. current the send we'll and ask plan, production a for points rigging or circuits power height, ceiling dimensions, room need you If advance. in us with agreed be to has rigging or supply higher-power requiring Anything around. moves and rooms between shared is kit the — date your for equipment exact the confirm to us Ask"
       ],
       "items": [
-        "Ask: tell us the date, the spaces, a rough headcount and what you're doing.",
-        "Offer: we check availability against the building's maintenance schedule and send a quote.",
-        "Confirm: you sign the venue hire agreement and the date is held.",
-        "Details, 7 days before: you confirm the final times, headcount and on-site contact. We notify the building's security company, maintenance and the owner, and book the alarms off for your window.",
-        "Event day: keys are handed to you from the lobby, and someone from ODDspace is reachable throughout.",
-        "After: clean the space, restore the original layout, take out the rubbish, return the keys and settle the final invoice."
+        "us. through cleaner a book you or clean, you Cleaning:",
+        "it. found you as back room the putting and get-out, and get-in own Your",
+        "microphones. extra and gear, livestream or Camera",
+        "licence. bar a and drinks Catering,",
+        "add-on. an as booked unless host, a or technician a staff, Event",
+        "ODDspace. by required as guests, 100 than more with events for steward security licensed A",
+        "power-hungry. anything and lighting special rigging, Staging,"
       ]
     },
     {
-      "title": "Cancellation, damage and insurance",
+      "title": "works booking How",
       "body": [
-        "Your signed venue hire agreement governs the booking. The summary below is for reference."
+        "page. a off rate a than rather quote written a get you so add-ons, the and hours the spaces, the on depend Prices guests. 100 over or production with anything for days 14 and booking simple a for days working 5 is time lead Minimum"
       ],
       "items": [
-        "Cancelled 14 days or more before the event: free of charge.",
-        "7–13 days before: 50% of the booking. 3–6 days before: 75%. Under 3 days or a no-show: 100%.",
-        "If we cancel for a reason that isn't your breach of the agreement or force majeure, the hire fee you've paid comes back in full. Third-party costs we've ordered at your request and can't get back are charged on top of any cancellation fee.",
-        "Damage or loss caused by you, your crew, your suppliers or your guests is yours to cover, normal wear and tear excepted. Check that your insurance covers it.",
-        "Every event needs the organiser's own liability insurance, appropriate to what you're running. Show us the certificate if we ask.",
-        "If the space is left uncleaned, we clean it and bill you. A false fire alarm or a security call-out caused by your event is billed to you, as are the property's charges for anyone still inside after your window ends.",
-        "Invoices are due 14 days from the invoice date unless your agreement says otherwise, with late interest under the Finnish Interest Act.",
-        "The booking is for your event only. You can't pass the space on, sublet it or run something else in it without our written OK."
+        "doing. you're what and headcount rough a spaces, the date, the us tell Ask:",
+        "quote. a send and schedule maintenance building's the against availability check we Offer:",
+        "held. is date the and agreement hire venue the sign you Confirm:",
+        "window. your for off alarms the book and owner, the and maintenance company, security building's the notify We contact. on-site and headcount times, final the confirm you before: days 7 Details,",
+        "throughout. reachable is ODDspace from someone and lobby, the from you to handed are keys day: Event",
+        "invoice. final the settle and keys the return rubbish, the out take layout, original the restore space, the clean After:"
       ]
     },
     {
-      "title": "Before your event",
+      "title": "insurance and damage Cancellation,",
       "body": [
-        "Seven days before the event, send us the final details: date, the full time window from first crew in to last person out, the spaces, the largest number of people inside at once, what happens, your on-site contact person and their phone, who is cleaning, plus anything about alcohol, music after 22:00, filming or equipment you're bringing in.",
-        "We pass that to the building's security company (Securitas), property maintenance (ISS) and the owner (YIT), including the names and numbers of your on-site contact and your security steward, handled under our privacy policy. If it arrives late, the building's alarms stay on and the event can't go ahead as planned."
+        "reference. for is below summary The booking. the governs agreement hire venue signed Your"
       ],
       "items": [
-        "At booking: spaces, hours and quote agreed, agreement signed. Tell us now about alcohol, music after 22:00, more than 100 guests, or anything you're rigging.",
-        "Before the event: check which authority notifications, safety documents and music or alcohol licences your event requires, and file them by the relevant deadlines.",
-        "7 days before: final details confirmed with us. We notify Securitas, ISS and YIT and book your alarm window.",
-        "The day before: final headcount, crew briefed on the exits and house rules, cleaning sorted.",
-        "On the day: keys from the lobby, walk the exits with your crew, doors open.",
-        "After: clean, trash out, smoking area cleared, everyone out before the window closes, keys back."
+        "charge. of free event: the before more or days 14 Cancelled",
+        "100%. no-show: a or days 3 Under 75%. before: days 3–6 booking. the of 50% before: days 7–13",
+        "fee. cancellation any of top on charged are back get can't and request your at ordered we've costs Third-party full. in back comes paid you've fee hire the majeure, force or agreement the of breach your isn't that reason a for cancel we If",
+        "it. covers insurance your that Check excepted. tear and wear normal cover, to yours is guests your or suppliers your crew, your you, by caused loss or Damage",
+        "ask. we if certificate the us Show running. you're what to appropriate insurance, liability own organiser's the needs event Every",
+        "ends. window your after inside still anyone for charges property's the are as you, to billed is event your by caused call-out security a or alarm fire false A you. bill and it clean we uncleaned, left is space the If",
+        "Act. Interest Finnish the under interest late with otherwise, says agreement your unless date invoice the from days 14 due are Invoices",
+        "OK. written our without it in else something run or it sublet on, space the pass can't You only. event your for is booking The"
       ]
     },
     {
-      "title": "Your time window is your alarm window",
+      "title": "event your Before",
       "body": [
-        "We ask the building to switch the alarms off for exactly the window you give us. Make it run from the first crew member in to the last person out after clean-up.",
-        "When the window ends, the alarms switch back on automatically. Give us 18:00–02:00 and the alarms are armed at 02:00, whether or not everyone has left. After that, a door held open longer than 30 seconds — or opened any way other than with a key or the door's own button — triggers the alarm and a security guard call-out, which the property can bill to the event.",
-        "Being in the building between 22:00 and 06:00, and amplified music after 22:00, both need the property's approval in advance. We arrange it, but only if we know in time."
-      ]
-    },
-    {
-      "title": "What the organiser is responsible for",
-      "body": [
-        "Some responsibilities sit with ODDspace and others with the organiser. The organiser is responsible for the following.",
-        "Authority and licensing requirements depend on the event format, size and programme. Check the current requirements with the relevant authorities and rights organisations before filing or applying, and send us any safety or rescue documents required for your event if we ask for them."
+        "in. bringing you're equipment or filming 22:00, after music alcohol, about anything plus cleaning, is who phone, their and person contact on-site your happens, what once, at inside people of number largest the spaces, the out, person last to in crew first from window time full the date, details: final the us send event, the before days Seven",
+        "planned. as ahead go can't event the and on stay alarms building's the late, arrives it If policy. privacy our under handled steward, security your and contact on-site your of numbers and names the including (YIT), owner the and (ISS) maintenance property (Securitas), company security building's the to that pass We"
       ],
       "items": [
-        "For more than 100 guests, a licensed security steward booked through a security company. This is an ODDspace booking requirement; tell us who it is.",
-        "Alcohol. ODDspace does not provide an alcohol licence. The organiser is responsible for any permits, licensed service and age checks required for the event unless agreed otherwise in writing.",
-        "Music. The organiser is responsible for any music licences required for the event unless agreed otherwise in writing. Check the current requirements with the relevant rights organisations.",
-        "Keeping guests out of the elevators, elevator lobbies, upper floors and the parking hall. Plan it: a crew member or steward at the stairwell, and clear signage.",
-        "Telling us what your guests need in terms of access, so we can walk the route with you before you publish your invitation.",
-        "Briefing your crew on the house rules and the code of conduct, both of which come with your booking."
+        "rigging. you're anything or guests, 100 than more 22:00, after music alcohol, about now us Tell signed. agreement agreed, quote and hours spaces, booking: At",
+        "deadlines. relevant the by them file and requires, event your licences alcohol or music and documents safety notifications, authority which check event: the Before",
+        "window. alarm your book and YIT and ISS Securitas, notify We us. with confirmed details final before: days 7",
+        "sorted. cleaning rules, house and exits the on briefed crew headcount, final before: day The",
+        "open. doors crew, your with exits the walk lobby, the from keys day: the On",
+        "back. keys closes, window the before out everyone cleared, area smoking out, trash clean, After:"
       ]
     },
     {
-      "title": "Arrival, access and getting here",
+      "title": "window alarm your is window time Your",
       "body": [
-        "ODDspace is at Teollisuuskatu 9D in Vallila. The building is Kiinteistö Oy Sturenportti, whose official address is Sturenkatu 16 — the one to give emergency services. Trams and buses stop on Teollisuuskatu and Sturenkatu.",
-        "Tell your guests the exact entrance: the Gallery, Aula and Event & workshop space are entered from Teollisuuskatu 9D, while the Auditorium is reached from the Sturenkatu side through the building's main doors. Include the correct entrance in your guest information."
+        "clean-up. after out person last the to in member crew first the from run it Make us. give you window the exactly for off alarms the switch to building the ask We",
+        "event. the to bill can property the which call-out, guard security a and alarm the triggers — button own door's the or key a with than other way any opened or — seconds 30 than longer open held door a that, After left. has everyone not or whether 02:00, at armed are alarms the and 18:00–02:00 us Give automatically. on back switch alarms the ends, window the When",
+        "time. in know we if only but it, arrange We advance. in approval property's the need both 22:00, after music amplified and 06:00, and 22:00 between building the in Being"
+      ]
+    },
+    {
+      "title": "for responsible is organiser the What",
+      "body": [
+        "following. the for responsible is organiser The organiser. the with others and ODDspace with sit responsibilities Some",
+        "them. for ask we if event your for required documents rescue or safety any us send and applying, or filing before organisations rights and authorities relevant the with requirements current the Check programme. and size format, event the on depend requirements licensing and Authority"
       ],
       "items": [
-        "Keys are handed to you from the lobby at the start of your window and returned as agreed. Don't let anyone you don't know in through the building's access-controlled doors, and tell us immediately if a key or badge goes missing. Keys, codes and alarm instructions are for your crew only and come back to us at the end of your window. A lost key or badge is yours to pay for, including new locks and any security call-out.",
-        "Load-in: the service yard and loading dock are up the left-hand ramp from Elimäenkatu. Nothing can be delivered before your booked setup time, and pallets or gear left in the yard, corridors or stairwells are removed by the building without warning.",
-        "Parking: there's no visitor parking, and the parking hall is permit-only. A few short-term spaces on the lower yard take a parking disc for two hours, patrolled by the parking company. Point guests at public transport.",
-        "Setting up: we'll show you where the chairs and tables live. Setting the room up your way, and putting it back, is yours to do — book enough hours for both ends. Furniture stays in the building.",
-        "Catering: bring your own food and drink, or your own caterer. There's a coffee point and a fridge, no commercial kitchen, and cooking or heating equipment needs to be agreed in advance. Caterers take their own waste with them."
+        "is. it who us tell requirement; booking ODDspace an is This company. security a through booked steward security licensed a guests, 100 than more For",
+        "writing. in otherwise agreed unless event the for required checks age and service licensed permits, any for responsible is organiser The licence. alcohol an provide not does ODDspace Alcohol.",
+        "organisations. rights relevant the with requirements current the Check writing. in otherwise agreed unless event the for required licences music any for responsible is organiser The Music.",
+        "signage. clear and stairwell, the at steward or member crew a it: Plan hall. parking the and floors upper lobbies, elevator elevators, the of out guests Keeping",
+        "invitation. your publish you before you with route the walk can we so access, of terms in need guests your what us Telling",
+        "booking. your with come which of both conduct, of code the and rules house the on crew your Briefing"
       ]
     },
     {
-      "title": "House rules",
+      "title": "here getting and access Arrival,",
       "body": [
-        "These rules protect building safety and can affect whether an event is allowed to continue. The fire detectors react to smoke, vapour and steam, and false alarms or security call-outs may be charged to the event organiser when caused by the event."
+        "Sturenkatu. and Teollisuuskatu on stop buses and Trams services. emergency give to one the — 16 Sturenkatu is address official whose Sturenportti, Oy Kiinteistö is building The Vallila. in 9D Teollisuuskatu at is ODDspace",
+        "information. guest your in entrance correct the Include doors. main building's the through side Sturenkatu the from reached is Auditorium the while 9D, Teollisuuskatu from entered are space workshop & Event and Aula Gallery, the entrance: exact the guests your Tell"
       ],
       "items": [
-        "No smoke, haze, steam, vaping or candles indoors. Smoke and haze machines are not allowed for now — they need separate arrangements with building maintenance.",
-        "Smoking only outside at the entrance door, using the smoking pole for cigarette butts.",
-        "Open doors with a key or the door's own button, never by forcing the handle or lever, and never keep one open longer than 30 seconds. Never leave the door to your event unattended.",
-        "The Gallery's back door is an emergency exit only. It leads straight into the Ukraine Centre next door and its alarm is always on. In a real emergency it's an exit like any other.",
-        "Guests stay in the spaces you booked. Elevators are for your crew's load-in and trash runs only.",
-        "Keep exits clear: nothing in stairwells, corridors or in front of exits and exit signs, and no wedging fire doors open.",
-        "Amplified music after 22:00, and anyone in the building between 22:00 and 06:00, need the property's approval, arranged in advance through us.",
-        "Nothing nailed, taped or glued to the walls, no structural changes and nothing installed without asking first — freestanding is fine, and whatever we approve comes down before your window ends.",
-        "Brand your event, not the venue: ODDspace branding stays visible and the space stays ODDspace.",
-        "No animals except service animals."
+        "call-out. security any and locks new including for, pay to yours is badge or key lost A window. your of end the at us to back come and only crew your for are instructions alarm and codes Keys, missing. goes badge or key a if immediately us tell and doors, access-controlled building's the through in know don't you anyone let Don't agreed. as returned and window your of start the at lobby the from you to handed are Keys",
+        "warning. without building the by removed are stairwells or corridors yard, the in left gear or pallets and time, setup booked your before delivered be can Nothing Elimäenkatu. from ramp left-hand the up are dock loading and yard service the Load-in:",
+        "transport. public at guests Point company. parking the by patrolled hours, two for disc parking a take yard lower the on spaces short-term few A permit-only. is hall parking the and parking, visitor no there's Parking:",
+        "building. the in stays Furniture ends. both for hours enough book — do to yours is back, it putting and way, your up room the Setting live. tables and chairs the where you show we'll up: Setting",
+        "them. with waste own their take Caterers advance. in agreed be to needs equipment heating or cooking and kitchen, commercial no fridge, a and point coffee a There's caterer. own your or drink, and food own your bring Catering:"
       ]
     },
     {
-      "title": "After your event",
+      "title": "rules House",
       "body": [
-        "The space should look exactly as it did when you arrived. This is the part most often underestimated, so book time for it inside your window."
+        "event. the by caused when organiser event the to charged be may call-outs security or alarms false and steam, and vapour smoke, to react detectors fire The continue. to allowed is event an whether affect can and safety building protect rules These"
       ],
       "items": [
-        "Vacuum and mop the floors, clean the toilets, and put furniture and equipment back where they were. If it's left dirty, we clean it and bill you.",
-        "Take the trash out: elevator to the 3rd floor, through the glass door to the inner yard, sorted into the right bins. Special waste, like electrical or chemical waste, leaves with you.",
-        "Empty the smoking pole and pick up butts and litter in the yard outside the entrance.",
-        "Lights off, windows and doors closed and locked, everything you brought taken with you, keys returned as agreed — before the alarm window ends.",
-        "Anything left behind after your window may be removed or disposed of at your cost after a reasonable time. Leave nothing in the yard, corridors or stairwells: the building clears those without notice and without liability."
+        "maintenance. building with arrangements separate need they — now for allowed not are machines haze and Smoke indoors. candles or vaping steam, haze, smoke, No",
+        "butts. cigarette for pole smoking the using door, entrance the at outside only Smoking",
+        "unattended. event your to door the leave Never seconds. 30 than longer open one keep never and lever, or handle the forcing by never button, own door's the or key a with doors Open",
+        "other. any like exit an it's emergency real a In on. always is alarm its and door next Centre Ukraine the into straight leads It only. exit emergency an is door back Gallery's The",
+        "only. runs trash and load-in crew's your for are Elevators booked. you spaces the in stay Guests",
+        "open. doors fire wedging no and signs, exit and exits of front in or corridors stairwells, in nothing clear: exits Keep",
+        "us. through advance in arranged approval, property's the need 06:00, and 22:00 between building the in anyone and 22:00, after music Amplified",
+        "ends. window your before down comes approve we whatever and fine, is freestanding — first asking without installed nothing and changes structural no walls, the to glued or taped nailed, Nothing",
+        "ODDspace. stays space the and visible stays branding ODDspace venue: the not event, your Brand",
+        "animals. service except animals No"
       ]
     },
     {
-      "title": "In an emergency",
+      "title": "event your After",
       "body": [
-        "Call 112. Say: Sturenkatu 16, Helsinki, ODDspace, entrance Teollisuuskatu 9D — then which floor and what happened. Stay on the line until you're told to hang up, and send someone out to meet the rescue services.",
-        "This is the short English version of the building's rescue plan. The full documents, in Finnish, come with your booking."
+        "window. your inside it for time book so underestimated, often most part the is This arrived. you when did it as exactly look should space The"
       ],
       "items": [
-        "Fire: rescue anyone in immediate danger, warn others, press a fire alarm button and call 112, extinguish only if it's safe, close doors and windows behind you, and guide the fire brigade in. Extinguishers and hose reels are on every floor.",
-        "When the fire alarm sounds: everyone leaves at once by the nearest exit and never by elevator. You evacuate your own event — check toilets and side rooms, and help anyone with limited mobility.",
-        "Assembly point: the pavements outside the building's doors on Elimäenkatu, Sturenkatu and Teollisuuskatu. Don't wait in the doorways, don't leave and don't go back in until the fire brigade says so, and tell them if someone may still be inside.",
-        "Illness or injury: check whether the person responds and is breathing, put them in the recovery position if they're unconscious but breathing, start CPR if they're not, and call 112. The defibrillator is on the 3rd floor next to the Sture 16 restaurant cashier.",
-        "Water leak: cut the power near the leak if it's safe, then call ISS property maintenance on 0200 15 500, and 112 if needed.",
-        "Power cut: emergency lighting stays on and elevators stop. Stuck in an elevator, press its alarm button or call Onelift on 020 766 9766.",
-        "Threatening behaviour: stay calm, don't turn your back, keep a way out, move others away and call 112. If the person is armed, don't resist — call once you're safe.",
-        "General warning siren, a one-minute rising and falling tone: go inside, close doors and windows, and follow the news."
+        "you. bill and it clean we dirty, left it's If were. they where back equipment and furniture put and toilets, the clean floors, the mop and Vacuum",
+        "you. with leaves waste, chemical or electrical like waste, Special bins. right the into sorted yard, inner the to door glass the through floor, 3rd the to elevator out: trash the Take",
+        "entrance. the outside yard the in litter and butts up pick and pole smoking the Empty",
+        "ends. window alarm the before — agreed as returned keys you, with taken brought you everything locked, and closed doors and windows off, Lights",
+        "liability. without and notice without those clears building the stairwells: or corridors yard, the in nothing Leave time. reasonable a after cost your at of disposed or removed be may window your after behind left Anything"
       ]
     },
     {
-      "title": "Questions organisers actually ask",
+      "title": "emergency an In",
       "body": [
-        "Every one of these has been sent to us by someone running an event here. If yours isn't answered, ask — and it will end up on this page."
+        "services. rescue the meet to out someone send and up, hang to told you're until line the on Stay happened. what and floor which then — 9D Teollisuuskatu entrance ODDspace, Helsinki, 16, Sturenkatu Say: 112. Call",
+        "booking. your with come Finnish, in documents, full The plan. rescue building's the of version English short the is This"
+      ],
+      "items": [
+        "floor. every on are reels hose and Extinguishers in. brigade fire the guide and you, behind windows and doors close safe, it's if only extinguish 112, call and button alarm fire a press others, warn danger, immediate in anyone rescue Fire:",
+        "mobility. limited with anyone help and rooms, side and toilets check — event own your evacuate You elevator. by never and exit nearest the by once at leaves everyone sounds: alarm fire the When",
+        "inside. be still may someone if them tell and so, says brigade fire the until in back go don't and leave don't doorways, the in wait Don't Teollisuuskatu. and Sturenkatu Elimäenkatu, on doors building's the outside pavements the point: Assembly",
+        "cashier. restaurant 16 Sture the to next floor 3rd the on is defibrillator The 112. call and not, they're if CPR start breathing, but unconscious they're if position recovery the in them put breathing, is and responds person the whether check injury: or Illness",
+        "needed. if 112 and 500, 15 0200 on maintenance property ISS call then safe, it's if leak the near power the cut leak: Water",
+        "9766. 766 020 on Onelift call or button alarm its press elevator, an in Stuck stop. elevators and on stays lighting emergency cut: Power",
+        "safe. you're once call — resist don't armed, is person the If 112. call and away others move out, way a keep back, your turn don't calm, stay behaviour: Threatening",
+        "news. the follow and windows, and doors close inside, go tone: falling and rising one-minute a siren, warning General"
+      ]
+    },
+    {
+      "title": "ask actually organisers Questions",
+      "body": [
+        "page. this on up end will it and — ask answered, isn't yours If here. event an running someone by us to sent been has these of one Every"
       ],
       "faq": [
         {
-          "q": "Who lets us in, and when do we get the key?",
+          "q": "key? the get we do when and in, us lets Who",
           "a": [
-            "We agree it with you when you confirm the details a week before: either you collect the key from the lobby at the start of your window, or someone from ODD hands it to you. If you'd rather have it before the day, say so and we'll arrange that."
+            "that. arrange we'll and so say day, the before it have rather you'd If you. to it hands ODD from someone or window, your of start the at lobby the from key the collect you either before: week a details the confirm you when you with it agree We"
           ]
         },
         {
-          "q": "Can we get in earlier than the time we agreed?",
+          "q": "agreed? we time the than earlier in get we Can",
           "a": [
-            "Usually yes, but not on the morning. The hours you give us are the hours the building's alarms are switched off, and moving them means telling the security company, maintenance and the property owner again. Ask a few days ahead and it's straightforward."
+            "straightforward. it's and ahead days few a Ask again. owner property the and maintenance company, security the telling means them moving and off, switched are alarms building's the hours the are us give you hours The morning. the on not but yes, Usually"
           ]
         },
         {
-          "q": "Who do we call during the event if something needs someone from ODDspace?",
+          "q": "ODDspace? from someone needs something if event the during call we do Who",
           "a": [
-            "The person who took your booking. Their direct number comes with your confirmation, and someone from ODDspace is reachable by phone for the whole of your window.",
-            "Anything urgent — fire, injury, a threat — is 112 first, then us."
+            "window. your of whole the for phone by reachable is ODDspace from someone and confirmation, your with comes number direct Their booking. your took who person The",
+            "us. then first, 112 is — threat a injury, fire, — urgent Anything"
           ]
         },
         {
-          "q": "Can we come and see the space before the event?",
+          "q": "event? the before space the see and come we Can",
           "a": [
-            "Yes, and we'd rather you did. Walk it with us, see where the exits, the chairs and the light switches are, and brief your volunteers from that rather than from this page."
+            "page. this from than rather that from volunteers your brief and are, switches light the and chairs the exits, the where see us, with it Walk did. you rather we'd and Yes,"
           ]
         },
         {
-          "q": "Who is responsible if a guest is injured?",
+          "q": "injured? is guest a if responsible is Who",
           "a": [
-            "Responsibility in Finland generally follows negligence: someone failed a duty of care. An accident happening doesn't by itself make anyone liable.",
-            "Roughly how it divides: a guest tripping on sound stairs with nothing wrong with them, quite possibly nobody. Stairs that are slippery, badly lit, missing a railing or unmarked, ODDspace and possibly the building owner. A light, decoration or speaker your crew rigged, the organiser. A permanent fixture of ours coming down, ODDspace and possibly the building owner. Your cables across a walkway, the organiser. Something involving our staff, our tech or our service, ODDspace.",
-            "That's the principle, not legal advice, and it's why a public event needs the organiser's own liability insurance."
+            "liable. anyone make itself by doesn't happening accident An care. of duty a failed someone negligence: follows generally Finland in Responsibility",
+            "ODDspace. service, our or tech our staff, our involving Something organiser. the walkway, a across cables Your owner. building the possibly and ODDspace down, coming ours of fixture permanent A organiser. the rigged, crew your speaker or decoration light, A owner. building the possibly and ODDspace unmarked, or railing a missing lit, badly slippery, are that Stairs nobody. possibly quite them, with wrong nothing with stairs sound on tripping guest a divides: it how Roughly",
+            "insurance. liability own organiser's the needs event public a why it's and advice, legal not principle, the That's"
           ]
         },
         {
-          "q": "Where do we gather if the building has to be evacuated?",
+          "q": "evacuated? be to has building the if gather we do Where",
           "a": [
-            "The pavements outside the building's doors, on Elimäenkatu, Sturenkatu and Teollisuuskatu. Don't hold people in the doorways, and nobody goes back in until the fire brigade says so.",
-            "You evacuate your own event, so walk the exits with your crew before doors open and know who is checking the toilets."
+            "so. says brigade fire the until in back goes nobody and doorways, the in people hold Don't Teollisuuskatu. and Sturenkatu Elimäenkatu, on doors, building's the outside pavements The",
+            "toilets. the checking is who know and open doors before crew your with exits the walk so event, own your evacuate You"
           ]
         },
         {
-          "q": "Can a guest wander into the rest of the building?",
+          "q": "building? the of rest the into wander guest a Can",
           "a": [
-            "The doors into the rest of the building are access-controlled and your guests can't open them. What they can do is follow someone through one, which is why the door to your event is never left unattended and why elevators, elevator lobbies, upper floors and the parking hall are out of bounds.",
-            "If someone does end up somewhere they shouldn't, walk them back rather than leaving it — the alarms are the building's, not ours."
+            "bounds. of out are hall parking the and floors upper lobbies, elevator elevators, why and unattended left never is event your to door the why is which one, through someone follow is do can they What them. open can't guests your and access-controlled are building the of rest the into doors The",
+            "ours. not building's, the are alarms the — it leaving than rather back them walk shouldn't, they somewhere up end does someone If"
           ]
         },
         {
-          "q": "Can we close the door once the event has started?",
+          "q": "started? has event the once door the close we Can",
           "a": [
-            "Yes, and it's usually the calmest way to run a door: staff it for the arrival window, tell your guests the cut-off in advance, then close it. Don't prop it open while you wait, and don't hold it open longer than 30 seconds."
+            "seconds. 30 than longer open it hold don't and wait, you while open it prop Don't it. close then advance, in cut-off the guests your tell window, arrival the for it staff door: a run to way calmest the usually it's and Yes,"
           ]
         },
         {
-          "q": "Is there a table for registration, and are there chairs?",
+          "q": "chairs? there are and registration, for table a there Is",
           "a": [
-            "Yes to both. Tell us the layout you want when you confirm your details and we'll set it out before you arrive — a registration table by the door, chairs in rows or clusters, whatever the event needs.",
-            "Put it back the way you found it at the end."
+            "needs. event the whatever clusters, or rows in chairs door, the by table registration a — arrive you before out it set we'll and details your confirm you when want you layout the us Tell both. to Yes",
+            "end. the at it found you way the back it Put"
           ]
         },
         {
-          "q": "Will the toilets be stocked?",
+          "q": "stocked? be toilets the Will",
           "a": [
-            "We keep them stocked. For a big event tell us the headcount a week ahead and we'll check them before you arrive; for anything over a hundred people it's worth bringing a spare pack yourself, and taking your rubbish out with the rest."
+            "rest. the with out rubbish your taking and yourself, pack spare a bringing worth it's people hundred a over anything for arrive; you before them check we'll and ahead week a headcount the us tell event big a For stocked. them keep We"
           ]
         }
       ]
     },
     {
-      "title": "Floor plan: street level",
+      "title": "level street plan: Floor",
       "body": [
-        "Everything at street level, colour-coded: the Gallery in red, the Aula in yellow, the Auditorium and its lobby in green, and the music studio in blue. The studio is ODDstudio and is booked separately from events — it is on the plan so you can see what sits behind which wall, not because it comes with your booking.",
-        "Teollisuuskatu runs along the bottom edge. Your ODDspace contact still walks the exits with you on site: that is the version that matters on the night."
+        "booking. your with comes it because not wall, which behind sits what see can you so plan the on is it — events from separately booked is and ODDstudio is studio The blue. in studio music the and green, in lobby its and Auditorium the yellow, in Aula the red, in Gallery the colour-coded: level, street at Everything",
+        "night. the on matters that version the is that site: on you with exits the walks still contact ODDspace Your edge. bottom the along runs Teollisuuskatu"
       ],
       "image": {
         "src": "../../assets/oddspace/floorplan-street-level.png",
-        "alt": "Colour-coded floor plan of the street level: the Gallery outlined in red on the left, the Aula in yellow in the middle, the music studio in blue to its right, and the Auditorium with its lobby in green at the top right.",
-        "caption": "Street level — Gallery (red), Aula (yellow), music studio (blue), Auditorium and lobby (green)."
+        "alt": "right. top the at green in lobby its with Auditorium the and right, its to blue in studio music the middle, the in yellow in Aula the left, the on red in outlined Gallery the level: street the of plan floor Colour-coded",
+        "caption": "(green). lobby and Auditorium (blue), studio music (yellow), Aula (red), Gallery — level Street"
       }
     },
     {
-      "title": "Floor plan: 2nd floor",
+      "title": "floor 2nd plan: Floor",
       "body": [
-        "The Event & workshop space is outlined in purple: the whole floor ODDspace holds upstairs, with its own toilets and small rooms inside the outline. The building's lifts and lift lobbies sit immediately outside it, along with the numbered parking bays, so guest flow on this floor needs a plan."
+        "plan. a needs floor this on flow guest so bays, parking numbered the with along it, outside immediately sit lobbies lift and lifts building's The outline. the inside rooms small and toilets own its with upstairs, holds ODDspace floor whole the purple: in outlined is space workshop & Event The"
       ],
       "image": {
         "src": "../../assets/oddspace/floorplan-second-floor.png",
-        "alt": "Floor plan of the second floor with the ODDspace Event & workshop space outlined and shaded in purple, surrounded by the rest of the building's floor plate and numbered parking bays.",
-        "caption": "2nd floor — the Event & workshop space in purple."
+        "alt": "bays. parking numbered and plate floor building's the of rest the by surrounded purple, in shaded and outlined space workshop & Event ODDspace the with floor second the of plan Floor",
+        "caption": "purple. in space workshop & Event the — floor 2nd"
       }
     },
     {
-      "title": "Building safety documents",
+      "title": "documents safety Building",
       "body": [
-        "The property's own documents, in Finnish, last updated 9 June 2026. \"In an emergency\" above is the short English version of them; these are the full text, and they are what a public-event notification or your own rescue plan should attach.",
-        "They are also published by the property at pelsu.fi/sturenkatu16."
+        "attach. should plan rescue own your or notification public-event a what are they and text, full the are these them; of version English short the is above emergency\" an \"In 2026. June 9 updated last Finnish, in documents, own property's The",
+        "pelsu.fi/sturenkatu16. at property the by published also are They"
       ],
       "links": [
         {
-          "label": "Pelastussuunnitelma — building rescue plan",
+          "label": "plan rescue building — Pelastussuunnitelma",
           "href": "/oddspace/sturenportti-pelastussuunnitelma-fi.PDF",
-          "note": "PDF, 41 pages, Finnish. Building facts, safety equipment, safety contacts and every emergency procedure."
+          "note": "procedure. emergency every and contacts safety equipment, safety facts, Building Finnish. pages, 41 PDF,"
         },
         {
-          "label": "Toimintaohjeet — emergency instructions",
+          "label": "instructions emergency — Toimintaohjeet",
           "href": "/oddspace/sturenportti-toimintaohjeet-fi.PDF",
-          "note": "PDF, 13 pages, Finnish. What to do in a fire, an alarm, an injury, a leak, a power cut or a threat."
+          "note": "threat. a or cut power a leak, a injury, an alarm, an fire, a in do to What Finnish. pages, 13 PDF,"
         },
         {
-          "label": "Yleinen turvallisuusohje — general safety instructions",
+          "label": "instructions safety general — turvallisuusohje Yleinen",
           "href": "/oddspace/sturenportti-yleinen-turvallisuusohje-fi.PDF",
-          "note": "PDF, 1 page, Finnish. Emergency numbers, the assembly point and the key locations in the building."
+          "note": "building. the in locations key the and point assembly the numbers, Emergency Finnish. page, 1 PDF,"
         }
       ]
     }
   ],
   "contact": {
-    "title": "Who to call",
+    "title": "call to Who",
     "body": [
-      "Emergencies are always 112 first. For anything else, your ODDspace contact's direct number comes with your booking confirmation, and someone from ODDspace is reachable by phone throughout your event window.",
-      "Water leaks and technical faults, when you can't reach us: ISS property maintenance on 0200 15 500, weekdays 15:00–07:00 and weekends around the clock.",
-      "Anything that goes against the ODDspace code of conduct can be reported to Georgii directly at georgii@oddfest.co, or to hello@oddfest.co."
+      "window. event your throughout phone by reachable is ODDspace from someone and confirmation, booking your with comes number direct contact's ODDspace your else, anything For first. 112 always are Emergencies",
+      "clock. the around weekends and 15:00–07:00 weekdays 500, 15 0200 on maintenance property ISS us: reach can't you when faults, technical and leaks Water",
+      "hello@oddfest.co. to or georgii@oddfest.co, at directly Georgii to reported be can conduct of code ODDspace the against goes that Anything"
     ],
     "name": "Georgii Iuzefovich, ODDspace",
     "email": "georgii@oddfest.co",

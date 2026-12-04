@@ -1,40 +1,40 @@
 {
   "_template": "home",
   "seo": {
-    "title": "All Things ODD — ODDfest, ODDference & ODDspace | Helsinki",
-    "description": "ODD builds events, spaces and projects that strengthen creative work and bring creative and cultural expertise closer to business and wider society.",
+    "title": "Helsinki | ODDspace & ODDference ODDfest, — ODD Things All",
+    "description": "society. wider and business to closer expertise cultural and creative bring and work creative strengthen that projects and spaces events, builds ODD",
     "ogImage": "/og/home.jpg"
   },
   "hero": {
-    "mosaicAlt": "People, performances, talks and encounters from ODD in Helsinki."
+    "mosaicAlt": "Helsinki. in ODD from encounters and talks performances, People,"
   },
   "opening": {
-    "headline": "ODD builds better conditions for creative work — and brings creatives, business and society closer together.",
+    "headline": "together. closer society and business creatives, brings and — work creative for conditions better builds ODD",
     "primaryCta": {
-      "label": "See what we do",
+      "label": "do we what See",
       "href": "#four"
     }
   },
   "whatOddIs": {
-    "eyebrow": "Why ODD",
-    "headline": "Finland has extraordinary creative talent. We build the places, events and connections that help creative work go further.",
-    "body": "The talent is here. What is often missing are the connections around it: places to work, people to meet, partners to build with and routes to new opportunities.\n\nODD creates those connections through events, spaces and projects — helping creative work reach new audiences, find new partners and meet business, institutions and wider society.",
+    "eyebrow": "ODD Why",
+    "headline": "further. go work creative help that connections and events places, the build We talent. creative extraordinary has Finland",
+    "body": "opportunities. new to routes and with build to partners meet, to people work, to places it: around connections the are missing often is What here. is talent The\n\nsociety. wider and institutions business, meet and partners new find audiences, new reach work creative helping — projects and spaces events, through connections those creates ODD",
     "missingPieces": [
-      "Places to work",
-      "Reasons to gather",
-      "People to collaborate with",
-      "Routes to funding"
+      "work to Places",
+      "gather to Reasons",
+      "with collaborate to People",
+      "funding to Routes"
     ],
     "cta": {
-      "label": "Why we exist →",
+      "label": "→ exist we Why",
       "href": "/about/"
     }
   },
   "twoWaysIn": {
-    "intro": "ODD connects and translates between creative fields, business and wider society.",
+    "intro": "society. wider and business fields, creative between translates and connects ODD",
     "creative": {
-      "lede": "Work, meet people and find collaborators.",
-      "body": "Work from ODDspace. Host an event at ODDfest. Meet people across disciplines and use the parts of ODD that are useful to your practice.",
+      "lede": "collaborators. find and people meet Work,",
+      "body": "practice. your to useful are that ODD of parts the use and disciplines across people Meet ODDfest. at event an Host ODDspace. from Work",
       "tracks": [
         {
           "label": "ODDfest",
@@ -47,15 +47,15 @@
       ]
     },
     "business": {
-      "lede": "Meet creatives from different fields.",
-      "body": "Come to ODDference, build a partnership or bring us a brief where cultural understanding and creative expertise matter.",
+      "lede": "fields. different from creatives Meet",
+      "body": "matter. expertise creative and understanding cultural where brief a us bring or partnership a build ODDference, to Come",
       "tracks": [
         {
           "label": "ODDference",
           "href": "/oddference/"
         },
         {
-          "label": "Work with ODD",
+          "label": "ODD with Work",
           "href": "/work-with-odd/"
         }
       ]
@@ -77,22 +77,22 @@
       },
       {
         "value": "€400K+",
-        "label": "Directly into creative & cultural industries",
+        "label": "industries cultural & creative into Directly",
         "srValue": "More than €400,000"
       }
     ],
-    "ctaLead": "ODDfest 2026 was made by hundreds of people.",
+    "ctaLead": "people. of hundreds by made was 2026 ODDfest",
     "cta": {
-      "label": "See everyone who made it happen →",
+      "label": "→ happen it made who everyone See",
       "href": "/oddfest-2026/"
     }
   },
   "proofIntro": {
-    "eyebrow": "Proof so far",
-    "headline": "Two years in, this is what has happened.",
-    "body": "ODD began with the first ODDfest in 2025. Since then, ODDference and ODDspace have joined it, alongside project work with organisations. The figures below are cumulative across that work.",
+    "eyebrow": "far so Proof",
+    "headline": "happened. has what is this in, years Two",
+    "body": "work. that across cumulative are below figures The organisations. with work project alongside it, joined have ODDspace and ODDference then, Since 2025. in ODDfest first the with began ODD",
     "cta": {
-      "label": "See how ODD got here →",
+      "label": "→ here got ODD how See",
       "href": "/about/"
     }
   },
@@ -100,87 +100,87 @@
     {
       "meta": "Across Helsinki · 19–25 April 2027",
       "title": "ODDfest",
-      "body": "Helsinki’s creative week, bringing independent events, ideas and creative communities across the city together into one shared week.",
-      "goLabel": "See ODDfest →",
+      "body": "week. shared one into together city the across communities creative and ideas events, independent bringing week, creative Helsinki’s",
+      "goLabel": "→ ODDfest See",
       "href": "/oddfest/",
       "image": "../../assets/programs/oddfest-card.jpg"
     },
     {
       "meta": "Tanssin talo · 22–23 April 2027",
       "title": "ODDference",
-      "body": "Where creative expertise meets business and society. Meet people across disciplines and explore what creative practice can teach us.",
-      "goLabel": "Explore ODDference →",
+      "body": "us. teach can practice creative what explore and disciplines across people Meet society. and business meets expertise creative Where",
+      "goLabel": "→ ODDference Explore",
       "href": "/oddference/",
       "image": "../../assets/programs/oddference-card.jpg"
     },
     {
       "meta": "Vallila · Year-round",
       "title": "ODDspace",
-      "body": "A year-round home for creative work — bringing workspace, studios, events and community under one roof.",
-      "goLabel": "Explore ODDspace →",
+      "body": "roof. one under community and events studios, workspace, bringing — work creative for home year-round A",
+      "goLabel": "→ ODDspace Explore",
       "href": "/oddspace/",
       "image": "../../assets/programs/oddspace-card.jpg"
     }
   ],
   "workWithOdd": {
-    "eyebrow": "For organisations",
-    "title": "Work with ODD",
-    "body": "Bring us a question, brief, event or partnership idea. We build the right team, format and creative expertise around it.",
-    "linkLabel": "Explore Work with ODD →",
+    "eyebrow": "organisations For",
+    "title": "ODD with Work",
+    "body": "it. around expertise creative and format team, right the build We idea. partnership or event brief, question, a us Bring",
+    "linkLabel": "→ ODD with Work Explore",
     "href": "/work-with-odd/"
   },
-  "participateTitle": "Ways to take part.",
+  "participateTitle": "part. take to Ways",
   "participate": [
     {
       "eyebrow": "",
-      "title": "Host an event at ODDfest",
-      "linkLabel": "Explore →",
+      "title": "ODDfest at event an Host",
+      "linkLabel": "→ Explore",
       "href": "/oddfest/#creative-week-form",
-      "audience": "For creatives"
+      "audience": "creatives For"
     },
     {
       "eyebrow": "",
-      "title": "Join ODDspace",
-      "linkLabel": "Explore →",
+      "title": "ODDspace Join",
+      "linkLabel": "→ Explore",
       "href": "/oddspace/",
-      "audience": "For creatives"
+      "audience": "creatives For"
     },
     {
       "eyebrow": "",
-      "title": "Come to ODDference",
-      "linkLabel": "Explore →",
+      "title": "ODDference to Come",
+      "linkLabel": "→ Explore",
       "href": "/oddference/",
-      "audience": "For business"
+      "audience": "business For"
     },
     {
       "eyebrow": "",
-      "title": "Build something with ODD",
-      "linkLabel": "Explore →",
+      "title": "ODD with something Build",
+      "linkLabel": "→ Explore",
       "href": "/work-with-odd/",
-      "audience": "For business"
+      "audience": "business For"
     }
   ],
   "videoAndPictures": {
-    "title": "ODDfest 2026 in video and pictures",
+    "title": "pictures and video in 2026 ODDfest",
     "films": [
       {
-        "label": "Watch ODDfest 2026 aftermovie",
+        "label": "aftermovie 2026 ODDfest Watch",
         "poster": "../../assets/video/oddfest-2026-poster.jpg",
         "preview": "/video/oddfest-2026-preview.mp4",
         "film": "/video/oddfest-2026-aftermovie.mp4"
       },
       {
-        "label": "Watch ODDference 2026 aftermovie",
+        "label": "aftermovie 2026 ODDference Watch",
         "poster": "../../assets/video/oddference-2026-poster.jpg",
         "preview": "/video/oddference-2026-preview.mp4",
         "film": "/video/oddference-2026-aftermovie.mp4"
       }
     ],
     "photoBank": {
-      "label": "Explore the photo bank",
+      "label": "bank photo the Explore",
       "href": "https://www.flickr.com/photos/204686183@N06/",
       "image": "../../assets/oddfest-2026/2026/street-dancers-vanha.jpg",
-      "alt": "Dancers in tulle skirts performing on the steps outside Vanha Ylioppilastalo"
+      "alt": "Ylioppilastalo Vanha outside steps the on performing skirts tulle in Dancers"
     }
   }
 }

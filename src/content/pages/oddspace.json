@@ -2,22 +2,22 @@
   "_template": "oddspace",
   "_slug": "oddspace",
   "seo": {
-    "title": "ODDspace — Workspace & Event Space in Helsinki | All Things ODD",
-    "description": "ODDspace is a workspace, event space and recording/production studio in Vallila, Helsinki — for working, meeting, exhibitions, talks, events and creative projects.",
+    "title": "ODD Things All | Helsinki in Space Event & Workspace — ODDspace",
+    "description": "projects. creative and events talks, exhibitions, meeting, working, for — Helsinki Vallila, in studio recording/production and space event workspace, a is ODDspace",
     "ogImage": "/og/oddspace.jpg"
   },
-  "eyebrow": "ODDspace · Vallila",
-  "title": "A year-round home for creative work",
+  "eyebrow": "Vallila · ODDspace",
+  "title": "work creative for home year-round A",
   "meta": "Teollisuuskatu 9D · Vallila · Helsinki",
   "primaryCta": {
-    "label": "Become a member",
+    "label": "member a Become",
     "href": "/oddspace/membership/"
   },
   "secondaryCta": {
-    "label": "Organise an event",
+    "label": "event an Organise",
     "href": "/oddspace/venue/"
   },
-  "intro": "Come here to work. Meet people. Host events. Or simply have a place to return to between projects.",
+  "intro": "projects. between to return to place a have simply Or events. Host people. Meet work. to here Come",
   "visit": {
     "address": "Teollisuuskatu 9D, Vallila, Helsinki",
     "directionsUrl": "https://www.google.com/maps/search/?api=1&query=Teollisuuskatu%209D%2C%20Helsinki"
@@ -26,117 +26,117 @@
   "heroPhotos": [
     {
       "image": "../../assets/oddspace/opening-crowd-dj.jpg",
-      "alt": "A packed room at the ODDspace opening, with a DJ set-up by the windows"
+      "alt": "windows the by set-up DJ a with opening, ODDspace the at room packed A"
     },
     {
       "image": "../../assets/oddspace/opening-painting-floor.jpg",
-      "alt": "People painting together on paper spread across the floor"
+      "alt": "floor the across spread paper on together painting People"
     },
     {
       "image": "../../assets/oddspace/opening-mural-painting.jpg",
-      "alt": "An artist in a hooded top painting a black-ink mural on a white wall"
+      "alt": "wall white a on mural black-ink a painting top hooded a in artist An"
     },
     {
       "image": "../../assets/oddspace/opening-table-conversation.jpg",
-      "alt": "Guests talking around a table with drinks at the ODDspace opening"
+      "alt": "opening ODDspace the at drinks with table a around talking Guests"
     },
     {
       "image": "../../assets/oddstudio/studio-room-sofa.jpg",
-      "alt": "ODDstudio: a producer at the desk between blue curtains, with guitars, percussion and keys around a sofa"
+      "alt": "sofa a around keys and percussion guitars, with curtains, blue between desk the at producer a ODDstudio:"
     },
     {
       "image": "../../assets/oddspace/opening-audience.jpg",
-      "alt": "A smiling audience packed onto sofas and chairs at the ODDspace opening"
+      "alt": "opening ODDspace the at chairs and sofas onto packed audience smiling A"
     },
     {
       "image": "../../assets/oddspace/opening-mingling.jpg",
-      "alt": "People standing and talking in the ODDspace lounge"
+      "alt": "lounge ODDspace the in talking and standing People"
     },
     {
       "image": "../../assets/oddspace/opening-panel.jpg",
-      "alt": "A panel conversation on sofas and chairs, one speaker holding the microphone"
+      "alt": "microphone the holding speaker one chairs, and sofas on conversation panel A"
     }
   ],
   "whatItIs": {
-    "eyebrow": "What is ODDspace",
-    "headline": "Workspace, studios, events and community under one roof.",
-    "body": "ODDspace is a year-round workspace and event space in Vallila for people working across art, culture, design, media, technology, business and other creative fields. It includes coworking areas, meeting rooms, the Gallery, Aula, the Event & workshop space, the Auditorium and ODDstudio.\n\nPeople can work independently, host events and cross paths with others from very different fields. ODDspace is still evolving, and the people who use it help shape what it becomes."
+    "eyebrow": "ODDspace is What",
+    "headline": "roof. one under community and events studios, Workspace,",
+    "body": "ODDstudio. and Auditorium the space, workshop & Event the Aula, Gallery, the rooms, meeting areas, coworking includes It fields. creative other and business technology, media, design, culture, art, across working people for Vallila in space event and workspace year-round a is ODDspace\n\nbecomes. it what shape help it use who people the and evolving, still is ODDspace fields. different very from others with paths cross and events host independently, work can People"
   },
   "spaces": [
     {
       "name": "Co-working space",
-      "body": "For day-to-day work: shared working areas, WiFi, kitchen and meeting rooms.",
+      "body": "rooms. meeting and kitchen WiFi, areas, working shared work: day-to-day For",
       "bullets": [
-        "24/7 access",
-        "Shared working areas",
-        "WiFi and kitchen",
-        "Meeting rooms where needed"
+        "access 24/7",
+        "areas working Shared",
+        "kitchen and WiFi",
+        "needed where rooms Meeting"
       ],
       "image": "../../assets/oddspace/coworking-laptop-sofa.jpg",
-      "goLabel": "Become a member",
+      "goLabel": "member a Become",
       "href": "/oddspace/membership/"
     },
     {
       "name": "Gallery",
-      "body": "For exhibitions, launches, workshops, talks, shoots, gatherings, performances and company events.",
+      "body": "events. company and performances gatherings, shoots, talks, workshops, launches, exhibitions, For",
       "bullets": [
-        "Exhibitions and launches",
-        "Workshops and talks",
-        "Shoots and performances",
-        "Private and company events"
+        "launches and Exhibitions",
+        "talks and Workshops",
+        "performances and Shoots",
+        "events company and Private"
       ],
       "image": "../../assets/oddspace/opening-full-house.jpg",
-      "goLabel": "Enquire about the gallery",
+      "goLabel": "gallery the about Enquire",
       "href": "/oddspace/venue/#booking-form"
     },
     {
       "name": "Auditorium",
-      "body": "Tiered seating for talks, screenings, presentations, workshops and smaller events.",
+      "body": "events. smaller and workshops presentations, screenings, talks, for seating Tiered",
       "bullets": [
-        "Talks and screenings",
+        "screenings and Talks",
         "Presentations",
         "Workshops",
-        "Smaller events"
+        "events Smaller"
       ],
       "image": "../../assets/oddspace/auditorium-tiered.jpg",
-      "goLabel": "Enquire about the auditorium",
+      "goLabel": "auditorium the about Enquire",
       "href": "/oddspace/venue/#booking-form"
     },
     {
       "name": "ODDstudio",
-      "body": "A creative music studio — recording, co-writing, production. Run with TUNEMENT, and booked separately from membership.",
+      "body": "membership. from separately booked and TUNEMENT, with Run production. co-writing, recording, — studio music creative A",
       "bullets": [
-        "Genelec monitoring and a mic locker",
-        "Guitars, keys and percussion",
-        "Recording, co-writing and production",
-        "Not included in membership — from €20 / hour for members, €30 without"
+        "locker mic a and monitoring Genelec",
+        "percussion and keys Guitars,",
+        "production and co-writing Recording,",
+        "without €30 members, for hour / €20 from — membership in included Not"
       ],
       "image": "../../assets/oddstudio/studio-room-sofa.jpg",
       "href": "/oddstudio/",
-      "goLabel": "Learn more about ODDstudio"
+      "goLabel": "ODDstudio about more Learn"
     }
   ],
   "membership": {
     "name": "ODDspace membership",
-    "audience": "One membership. The whole space, except the studio.",
+    "audience": "studio. the except space, whole The membership. One",
     "price": "€150 / month",
     "status": "Rolling admission — pilot phase",
     "benefits": [
-      "24/7 workspace access",
-      "Shared facilities and meeting rooms",
-      "Member rates on bookable event spaces and ODDstudio",
-      "Member/community events and programming as available"
+      "access workspace 24/7",
+      "rooms meeting and facilities Shared",
+      "ODDstudio and spaces event bookable on rates Member",
+      "available as programming and events Member/community"
     ],
-    "ctaLabel": "See what membership includes",
+    "ctaLabel": "includes membership what See",
     "href": "/oddspace/membership/",
-    "note": "Accepted on a rolling basis as space becomes available. ODDstudio is not included — members add full studio access for €100 / month, or book it at €20 / hour."
+    "note": "hour. / €20 at it book or month, / €100 for access studio full add members — included not is ODDstudio available. becomes space as basis rolling a on Accepted"
   },
   "studioCallout": {
-    "eyebrow": "One exception",
-    "headline": "The studio is not included.",
-    "body": "ODDstudio — the creative music studio, run with TUNEMENT — is booked separately from the €150 / month membership. Members add full studio access for €100 / month (€250 / month in total), or book it at €20 / hour. Without a membership the studio rents from €30 / hour.",
+    "eyebrow": "exception One",
+    "headline": "included. not is studio The",
+    "body": "hour. / €30 from rents studio the membership a Without hour. / €20 at it book or total), in month / (€250 month / €100 for access studio full add Members membership. month / €150 the from separately booked is — TUNEMENT with run studio, music creative the — ODDstudio",
     "cta": {
-      "label": "Learn more about ODDstudio",
+      "label": "ODDstudio about more Learn",
       "href": "/oddstudio/"
     }
   },
@@ -153,37 +153,37 @@
   "howItWorks": [
     {
       "number": "01",
-      "title": "See it first",
-      "body": "Pick a time for a look round or ask for a free trial day, on the membership page."
+      "title": "first it See",
+      "body": "page. membership the on day, trial free a for ask or round look a for time a Pick"
     },
     {
       "number": "02",
-      "title": "Join when there’s space",
-      "body": "Memberships are accepted on a rolling basis while space is available."
+      "title": "space there’s when Join",
+      "body": "available. is space while basis rolling a on accepted are Memberships"
     },
     {
       "number": "03",
-      "title": "Start using the space",
-      "body": "Get your onboarding details and access."
+      "title": "space the using Start",
+      "body": "access. and details onboarding your Get"
     }
   ],
   "eventEnquiry": {
-    "headline": "Want to organise an event?",
-    "body": "Have an exhibition, workshop, talk, screening, launch, performance, gathering, shoot or another idea you want to make happen here? You do not need to be a member to ask.",
+    "headline": "event? an organise to Want",
+    "body": "ask. to member a be to need not do You here? happen make to want you idea another or shoot gathering, performance, launch, screening, talk, workshop, exhibition, an Have",
     "cta": {
-      "label": "Plan your event",
+      "label": "event your Plan",
       "href": "/oddspace/venue/#booking-form"
     }
   },
   "vision": {
-    "eyebrow": "Why ODDspace",
-    "headline": "Creative work needs more than moments.",
-    "body": "Great things happen in projects, events, commissions and productions. But when they end, people disperse, momentum fades and the next thing often starts from scratch.\n\nODDspace exists to give creative work a place to continue between those moments — somewhere to return to, keep working, meet people outside your own field and develop ideas before they have a brief, budget or stage.\n\nThe ambition is bigger than providing desks or rooms. We want to create a place where work, relationships and opportunities can grow over time. ODDspace is the first working version of that idea."
+    "eyebrow": "ODDspace Why",
+    "headline": "moments. than more needs work Creative",
+    "body": "scratch. from starts often thing next the and fades momentum disperse, people end, they when But productions. and commissions events, projects, in happen things Great\n\nstage. or budget brief, a have they before ideas develop and field own your outside people meet working, keep to, return to somewhere — moments those between continue to place a work creative give to exists ODDspace\n\nidea. that of version working first the is ODDspace time. over grow can opportunities and relationships work, where place a create to want We rooms. or desks providing than bigger is ambition The"
   },
   "events": {
-    "eyebrow": "What's on",
-    "title": "What's happening here.",
-    "note": "Public events and open sessions in the space. Private bookings are not listed.",
+    "eyebrow": "on What's",
+    "title": "here. happening What's",
+    "note": "listed. not are bookings Private space. the in sessions open and events Public",
     "upcomingTitle": "Upcoming",
     "pastTitle": "Past",
     "items": [
@@ -191,138 +191,138 @@
         "title": "ODDbachata",
         "date": "Fridays",
         "time": "From 17:00",
-        "note": "Class, then a social that runs late. Beginners welcome."
+        "note": "welcome. Beginners late. runs that social a then Class,"
       },
       {
-        "title": "Helsinki Perfume Club",
+        "title": "Club Perfume Helsinki",
         "date": "Thu 15 Oct",
         "time": "18:00–21:00",
         "endsOn": "2026-10-15",
-        "note": "An evening of smelling, comparing and talking fragrance."
+        "note": "fragrance. talking and comparing smelling, of evening An"
       },
       {
-        "title": "Elements: opening night",
+        "title": "night opening Elements:",
         "date": "Sat 17 Oct",
         "time": "From 17:00",
         "endsOn": "2026-10-17",
-        "note": "An immersive experience takes over the Gallery. Programme from 18:00."
+        "note": "18:00. from Programme Gallery. the over takes experience immersive An"
       },
       {
-        "title": "Helsinki Perfume Club",
+        "title": "Club Perfume Helsinki",
         "date": "Wed 21 Oct",
         "time": "14:00–18:00",
         "endsOn": "2026-10-21",
-        "note": "An afternoon of scent with other noses."
+        "note": "noses. other with scent of afternoon An"
       },
       {
-        "title": "Rolf Ekroth Sample Sale",
+        "title": "Sale Sample Ekroth Rolf",
         "date": "Sat 31 Oct",
         "time": "12:00–18:00",
         "endsOn": "2026-10-31",
-        "note": "Racks, mirrors, try things on. Open to all."
+        "note": "all. to Open on. things try mirrors, Racks,"
       },
       {
-        "title": "ODDgallery Halloween",
+        "title": "Halloween ODDgallery",
         "date": "Sat 31 Oct",
         "time": "20:00–02:00",
         "endsOn": "2026-10-31",
-        "note": "ODDgallery's first Halloween party, in the Gallery. Tickets €5 in advance, €10 at the door. BYOB."
+        "note": "BYOB. door. the at €10 advance, in €5 Tickets Gallery. the in party, Halloween first ODDgallery's"
       },
       {
-        "title": "Toivon ja tulevaisuuden illat: Katariina Souri",
+        "title": "Souri Katariina illat: tulevaisuuden ja Toivon",
         "date": "Tue 10 Nov",
         "time": "18:00–21:00",
         "endsOn": "2026-11-10",
-        "note": "Talk series on realistic utopias. In Finnish, on site and online.",
+        "note": "online. and site on Finnish, In utopias. realistic on series Talk",
         "href": "https://www.voimauttavavalokuva.net/arvostavan-katseen-yhteisot/#toivon-tiistait"
       },
       {
-        "title": "Circular Economy: a Slush side event",
+        "title": "event side Slush a Economy: Circular",
         "date": "Wed 18 Nov",
         "endsOn": "2026-11-18",
-        "note": "Organised by The North Mix Oy."
+        "note": "Oy. Mix North The by Organised"
       },
       {
-        "title": "Ambient Bird’s Nest, first edition",
+        "title": "edition first Nest, Bird’s Ambient",
         "date": "Sat 21 Nov",
         "time": "18:00–02:00",
         "endsOn": "2026-11-21",
-        "note": "One night of slow music in the dark, lying down, in the Gallery.",
+        "note": "Gallery. the in down, lying dark, the in music slow of night One",
         "href": "https://birdsnest.world/first-edition"
       },
       {
-        "title": "Friendship Fair",
+        "title": "Fair Friendship",
         "date": "Thu 26 Nov",
         "time": "17:30–21:30",
         "endsOn": "2026-11-26",
-        "note": "Making new friends on purpose: conversation, movement, hands-on activities and play. By UPWARD."
+        "note": "UPWARD. By play. and activities hands-on movement, conversation, purpose: on friends new Making"
       },
       {
-        "title": "Toivon ja tulevaisuuden illat: Oras Tynkkynen",
+        "title": "Tynkkynen Oras illat: tulevaisuuden ja Toivon",
         "date": "Tue 8 Dec",
         "time": "18:00–21:00",
         "endsOn": "2026-12-08",
-        "note": "Talk series on realistic utopias. In Finnish, on site and online.",
+        "note": "online. and site on Finnish, In utopias. realistic on series Talk",
         "href": "https://www.voimauttavavalokuva.net/arvostavan-katseen-yhteisot/#toivon-tiistait"
       },
       {
-        "title": "Toivon ja tulevaisuuden illat: Tarja Halonen",
+        "title": "Halonen Tarja illat: tulevaisuuden ja Toivon",
         "date": "Tue 16 Feb 2027",
         "time": "18:00–21:00",
         "endsOn": "2027-02-16",
-        "note": "Talk series on realistic utopias. In Finnish, on site and online.",
+        "note": "online. and site on Finnish, In utopias. realistic on series Talk",
         "href": "https://www.voimauttavavalokuva.net/arvostavan-katseen-yhteisot/#toivon-tiistait"
       },
       {
-        "title": "Toivon ja tulevaisuuden illat: Annuska Dal Maso",
+        "title": "Maso Dal Annuska illat: tulevaisuuden ja Toivon",
         "date": "Tue 9 Mar 2027",
         "time": "18:00–21:00",
         "endsOn": "2027-03-09",
-        "note": "Talk series on realistic utopias. In Finnish, on site and online.",
+        "note": "online. and site on Finnish, In utopias. realistic on series Talk",
         "href": "https://www.voimauttavavalokuva.net/arvostavan-katseen-yhteisot/#toivon-tiistait"
       },
       {
-        "title": "Toivon ja tulevaisuuden illat: Dawn Prescott & Lime Art",
+        "title": "Art Lime & Prescott Dawn illat: tulevaisuuden ja Toivon",
         "date": "Tue 11 May 2027",
         "time": "18:00–21:00",
         "endsOn": "2027-05-11",
-        "note": "Talk series on realistic utopias. In Finnish, on site and online.",
+        "note": "online. and site on Finnish, In utopias. realistic on series Talk",
         "href": "https://www.voimauttavavalokuva.net/arvostavan-katseen-yhteisot/#toivon-tiistait"
       },
       {
-        "title": "Toivon ja tulevaisuuden illat: Anni Marttinen",
+        "title": "Marttinen Anni illat: tulevaisuuden ja Toivon",
         "date": "Tue 13 Oct",
         "time": "18:00–21:00",
         "endsOn": "2026-10-13",
-        "note": "Talk series on realistic utopias. In Finnish, on site and online.",
+        "note": "online. and site on Finnish, In utopias. realistic on series Talk",
         "href": "https://www.voimauttavavalokuva.net/arvostavan-katseen-yhteisot/#toivon-tiistait"
       },
       {
-        "title": "Ceramics workshop",
+        "title": "workshop Ceramics",
         "date": "Mon 12–Tue 13 Oct",
         "time": "18:00–22:00",
         "endsOn": "2026-10-13",
-        "note": "Two hands-on evenings in English, all materials provided."
+        "note": "provided. materials all English, in evenings hands-on Two"
       },
       {
-        "title": "One Day Choir Helsinki",
+        "title": "Helsinki Choir Day One",
         "date": "Sat 26 Sep",
         "time": "12:00–15:00",
         "endsOn": "2026-09-26",
-        "note": "A choir in a day, by Creative Voice. No singing experience needed."
+        "note": "needed. experience singing No Voice. Creative by day, a in choir A"
       },
       {
-        "title": "Smell The Art",
+        "title": "Art The Smell",
         "date": "Thu 24 Sep",
         "time": "18:00–00:00",
         "endsOn": "2026-09-24"
       },
       {
-        "title": "Toivon ja tulevaisuuden illat: Salla Tuomivaara",
+        "title": "Tuomivaara Salla illat: tulevaisuuden ja Toivon",
         "date": "Tue 15 Sep",
         "time": "18:00–21:00",
         "endsOn": "2026-09-15",
-        "note": "Talk series on realistic utopias. In Finnish, on site and online.",
+        "note": "online. and site on Finnish, In utopias. realistic on series Talk",
         "href": "https://www.voimauttavavalokuva.net/arvostavan-katseen-yhteisot/#toivon-tiistait"
       },
       {
@@ -330,169 +330,169 @@
         "date": "Thursdays, Aug–Sep",
         "time": "08:00–09:00",
         "endsOn": "2026-09-24",
-        "note": "A weekly run from the door. All paces welcome."
+        "note": "welcome. paces All door. the from run weekly A"
       },
       {
-        "title": "Night of the Arts: Imagine",
+        "title": "Imagine Arts: the of Night",
         "date": "Thu 20 Aug",
         "endsOn": "2026-08-20",
-        "note": "An installation in the Gallery for Taiteiden yö."
+        "note": "yö. Taiteiden for Gallery the in installation An"
       },
       {
-        "title": "Design Pulse launch by Ornamo",
+        "title": "Ornamo by launch Pulse Design",
         "date": "Thu 20 Aug",
         "endsOn": "2026-08-20",
-        "note": "Talks, a panel and networking."
+        "note": "networking. and panel a Talks,"
       },
       {
-        "title": "ODD Comedy Roast",
+        "title": "Roast Comedy ODD",
         "date": "Sat 15 Aug",
         "time": "19:00–23:00",
         "endsOn": "2026-08-15"
       }
     ],
     "cta": {
-      "label": "Want to put something on here? Plan your event",
+      "label": "event your Plan here? on something put to Want",
       "href": "/oddspace/venue/#booking-form"
     }
   },
   "availability": {
     "eyebrow": "Availability",
-    "headline": "Which rooms are booked, and when.",
-    "note": "Straight from our booking calendar, so it is always current. Red means booked. A room that is not shown on a day is free. Times are Helsinki time.",
+    "headline": "when. and booked, are rooms Which",
+    "note": "time. Helsinki are Times free. is day a on shown not is that room A booked. means Red current. always is it so calendar, booking our from Straight",
     "cta": {
-      "label": "Ask about a date",
+      "label": "date a about Ask",
       "href": "/oddspace/venue/#booking-form"
     }
   },
   "gallery": {
-    "eyebrow": "Life at ODDspace",
-    "title": "Talks, sets, lunches, work.",
-    "note": "From the ODDspace opening and ordinary working days.",
+    "eyebrow": "ODDspace at Life",
+    "title": "work. lunches, sets, Talks,",
+    "note": "days. working ordinary and opening ODDspace the From",
     "photos": [
       {
         "image": "../../assets/oddspace/opening-audience-laughing.jpg",
-        "alt": "An audience laughing during a talk at the ODDspace opening"
+        "alt": "opening ODDspace the at talk a during laughing audience An"
       },
       {
         "image": "../../assets/oddspace/opening-performer-gold.jpg",
-        "alt": "A performer in a gold jacket speaking into a microphone"
+        "alt": "microphone a into speaking jacket gold a in performer A"
       },
       {
         "image": "../../assets/oddspace/opening-djs.jpg",
-        "alt": "Two DJs playing at a wooden booth by the windows"
+        "alt": "windows the by booth wooden a at playing DJs Two"
       },
       {
         "image": "../../assets/oddspace/opening-mic-duo.jpg",
-        "alt": "One host listening while another speaks into the microphone"
+        "alt": "microphone the into speaks another while listening host One"
       },
       {
         "image": "../../assets/oddspace/opening-talk-audience.jpg",
-        "alt": "A seated crowd facing a speaker in the ODDspace lounge"
+        "alt": "lounge ODDspace the in speaker a facing crowd seated A"
       },
       {
         "image": "../../assets/oddspace/opening-ambient-set.jpg",
-        "alt": "A musician performing in front of a projected forest, the audience in silhouette"
+        "alt": "silhouette in audience the forest, projected a of front in performing musician A"
       },
       {
         "image": "../../assets/oddspace/opening-mural-finished.jpg",
-        "alt": "A finished black-ink Valio Beats mural on a white wall"
+        "alt": "wall white a on mural Beats Valio black-ink finished A"
       },
       {
         "image": "../../assets/oddspace/opening-talk-stage.jpg",
-        "alt": "A talk in front of the DJ booth and speakers, seen from the back of the audience"
+        "alt": "audience the of back the from seen speakers, and booth DJ the of front in talk A"
       },
       {
         "image": "../../assets/oddspace/opening-speaker.jpg",
-        "alt": "A speaker mid-sentence with a microphone"
+        "alt": "microphone a with mid-sentence speaker A"
       },
       {
         "image": "../../assets/oddspace/opening-live-electronics.jpg",
-        "alt": "A musician playing live electronics under blue light"
+        "alt": "light blue under electronics live playing musician A"
       },
       {
         "image": "../../assets/oddspace/everyday-desk-work.jpg",
-        "alt": "Someone working on a laptop at a desk by the window"
+        "alt": "window the by desk a at laptop a on working Someone"
       },
       {
         "image": "../../assets/oddspace/everyday-lunch.jpg",
-        "alt": "People having lunch together around a table"
+        "alt": "table a around together lunch having People"
       },
       {
         "image": "../../assets/oddspace/opening-presenters.jpg",
-        "alt": "Two presenters with a microphone at the DJ booth"
+        "alt": "booth DJ the at microphone a with presenters Two"
       },
       {
         "image": "../../assets/oddspace/opening-bar.jpg",
-        "alt": "A guest sitting at a bar table with drinks"
+        "alt": "drinks with table bar a at sitting guest A"
       }
     ]
   },
   "instagram": {
-    "eyebrow": "From ODDspace",
-    "headline": "A look at what's been happening.",
-    "ctaLabel": "Follow @oddspace.co →"
+    "eyebrow": "ODDspace From",
+    "headline": "happening. been what's at look A",
+    "ctaLabel": "→ @oddspace.co Follow"
   },
   "faq": [
     {
-      "question": "Is the studio included in the membership?",
-      "answer": "No. ODDstudio is the one space that isn't covered by the €150 / month membership. Members can add full studio access for €100 / month — €250 / month in total, including the ODDspace membership — or book the studio at €20 / hour. Booking the studio by the hour does not require a membership. Full rates, equipment and booking terms are on the ODDstudio page."
+      "question": "membership? the in included studio the Is",
+      "answer": "page. ODDstudio the on are terms booking and equipment rates, Full membership. a require not does hour the by studio the Booking hour. / €20 at studio the book or — membership ODDspace the including total, in month / €250 — month / €100 for access studio full add can Members membership. month / €150 the by covered isn't that space one the is ODDstudio No."
     },
     {
-      "question": "What is ODDspace?",
-      "answer": "A workspace and event space in Vallila, Helsinki with coworking areas, meeting rooms, the Gallery, Aula, the Event & workshop space, the Auditorium and ODDstudio, a creative music studio. People can work independently while the space also makes it easier to share work, ask for input and collaborate when it makes sense."
+      "question": "ODDspace? is What",
+      "answer": "sense. makes it when collaborate and input for ask work, share to easier it makes also space the while independently work can People studio. music creative a ODDstudio, and Auditorium the space, workshop & Event the Aula, Gallery, the rooms, meeting areas, coworking with Helsinki Vallila, in space event and workspace A"
     },
     {
-      "question": "Do I need an ODDspace membership to take part?",
-      "answer": "Not necessarily. Day-to-day workspace access is a membership product, but ODDspace also hosts events, projects and collaborations involving people who are not members."
+      "question": "part? take to membership ODDspace an need I Do",
+      "answer": "members. not are who people involving collaborations and projects events, hosts also ODDspace but product, membership a is access workspace Day-to-day necessarily. Not"
     },
     {
-      "question": "Where is ODDspace?",
-      "answer": "Teollisuuskatu 9D, Vallila, Helsinki."
+      "question": "ODDspace? is Where",
+      "answer": "Helsinki. Vallila, 9D, Teollisuuskatu"
     },
     {
-      "question": "How do I become a member?",
-      "answer": "Pick a time to see the space on the membership page, or ask for a free trial day there. The same page has the price, what's included and how joining works. Memberships are accepted on a rolling basis while space is available."
+      "question": "member? a become I do How",
+      "answer": "available. is space while basis rolling a on accepted are Memberships works. joining how and included what's price, the has page same The there. day trial free a for ask or page, membership the on space the see to time a Pick"
     },
     {
-      "question": "What does membership cost?",
-      "answer": "€150 per month, one flat rate — no tiers."
+      "question": "cost? membership does What",
+      "answer": "tiers. no — rate flat one month, per €150"
     },
     {
-      "question": "What's included in membership?",
-      "answer": "Full, 24/7 access to the co-working space, shared facilities and meeting rooms, plus member rates on bookable event spaces."
+      "question": "membership? in included What's",
+      "answer": "spaces. event bookable on rates member plus rooms, meeting and facilities shared space, co-working the to access 24/7 Full,"
     },
     {
-      "question": "Is there a minimum commitment?",
-      "answer": "No — it's a flexible monthly membership with no long-term commitment during the pilot phase."
+      "question": "commitment? minimum a there Is",
+      "answer": "phase. pilot the during commitment long-term no with membership monthly flexible a it's — No"
     },
     {
-      "question": "Can I visit before joining?",
-      "answer": "Yes. Pick two or three times on the membership page and someone from the team will show you round."
+      "question": "joining? before visit I Can",
+      "answer": "round. you show will team the from someone and page membership the on times three or two Pick Yes."
     },
     {
-      "question": "Can non-members organise events?",
-      "answer": "Yes. Renting the gallery or auditorium doesn't require membership — plan your event on the venue page with what you have in mind."
+      "question": "events? organise non-members Can",
+      "answer": "mind. in have you what with page venue the on event your plan — membership require doesn't auditorium or gallery the Renting Yes."
     },
     {
-      "question": "What kinds of events can happen there?",
-      "answer": "Exhibitions, launches, workshops, talks, screenings, shoots, gatherings, performances and showcases have all happened in the space."
+      "question": "there? happen can events of kinds What",
+      "answer": "space. the in happened all have showcases and performances gatherings, shoots, screenings, talks, workshops, launches, Exhibitions,"
     },
     {
-      "question": "What spaces are available?",
-      "answer": "Coworking space and meeting rooms, the Gallery, the Aula, the Event & workshop space, the Auditorium and ODDstudio, a creative music studio."
+      "question": "available? are spaces What",
+      "answer": "studio. music creative a ODDstudio, and Auditorium the space, workshop & Event the Aula, the Gallery, the rooms, meeting and space Coworking"
     },
     {
-      "question": "How much does event use cost?",
-      "answer": "From €300 + VAT for creative organisations and cultural workers, and from €750 + VAT for companies. For your own event, plan your event on the venue page — tell us the date and what you're planning, and we'll reply with availability and a price."
+      "question": "cost? use event does much How",
+      "answer": "price. a and availability with reply we'll and planning, you're what and date the us tell — page venue the on event your plan event, own your For companies. for VAT + €750 from and workers, cultural and organisations creative for VAT + €300 From"
     },
     {
-      "question": "How do I enquire about an event?",
-      "answer": "Use “Plan your event” on the venue page. You don't need to be a member first."
+      "question": "event? an about enquire I do How",
+      "answer": "first. member a be to need don't You page. venue the on event” your “Plan Use"
     },
     {
-      "question": "Is ODDspace accessible?",
-      "answer": "We are still verifying the building's accessibility details. If accessibility affects your visit, email hello@oddfest.co before coming and we will confirm the current route, lifts and toilets."
+      "question": "accessible? ODDspace Is",
+      "answer": "toilets. and lifts route, current the confirm will we and coming before hello@oddfest.co email visit, your affects accessibility If details. accessibility building's the verifying still are We"
     }
   ],
   "railLeft": [

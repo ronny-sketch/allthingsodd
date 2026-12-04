@@ -1,204 +1,245 @@
 {
   "_template": "oddtheatre",
   "seo": {
-    "title": "ODDtheatre · ODDfest 2027 closing night",
-    "description": "The closing night of ODDfest 2027 at Tanssin talo, Helsinki. A club theatre upstairs, Bird's Nest downstairs, and a night of learning to read each other.",
+    "title": "night closing 2027 ODDfest · ODDtheatre",
+    "description": "other. each read to learning of night a and downstairs, Nest Bird's upstairs, theatre club A Helsinki. talo, Tanssin at 2027 ODDfest of night closing The",
     "ogImage": "/og/oddtheatre.jpg"
   },
   "railLeft": [
-    { "kind": "logo" },
-    { "kind": "word", "text": "ODDtheatre" },
-    { "kind": "meta", "text": "Closing night" }
+    {
+      "kind": "logo"
+    },
+    {
+      "kind": "word",
+      "text": "ODDtheatre"
+    },
+    {
+      "kind": "meta",
+      "text": "night Closing"
+    }
   ],
   "railRight": [
-    { "kind": "meta", "text": "Tanssin talo" },
-    { "kind": "word", "text": "Walk the house" },
-    { "kind": "meta", "text": "Helsinki" }
+    {
+      "kind": "meta",
+      "text": "talo Tanssin"
+    },
+    {
+      "kind": "word",
+      "text": "house the Walk"
+    },
+    {
+      "kind": "meta",
+      "text": "Helsinki"
+    }
   ],
   "hero": {
-    "eyebrow": "ODDfest 2027 · Closing night",
+    "eyebrow": "night Closing · 2027 ODDfest",
     "title": "ODDtheatre",
-    "lede": "One house, two floors, one night spent learning to read the person next to you.",
+    "lede": "you. to next person the read to learning spent night one floors, two house, One",
     "meta": "Fri 23 April 2027 · Tanssin talo, Kaapelitehdas, Helsinki",
     "metaFlag": "⚑ Date and hours not final",
     "image": "../../assets/oddtheatre/oddtheatre-red-hair-performer.jpg",
-    "alt": "A performer with bright red hair lifts one arm towards the stage light, a crowd's dark silhouettes in the foreground",
-    "primaryCta": { "label": "Blind Bird tickets", "href": "#tickets" },
-    "secondaryCta": { "label": "Walk the house", "href": "#house" }
+    "alt": "foreground the in silhouettes dark crowd's a light, stage the towards arm one lifts hair red bright with performer A",
+    "primaryCta": {
+      "label": "tickets Bird Blind",
+      "href": "#tickets"
+    },
+    "secondaryCta": {
+      "label": "house the Walk",
+      "href": "#house"
+    }
   },
   "marquee": [
-    "One house",
-    "Two floors",
-    "One night",
-    "A night of learning",
-    "Greeters, not scanners",
-    "Watching is allowed",
-    "Every set gets a partner",
-    "Tribe leaders, not headliners",
-    "One ticket, the whole house"
+    "house One",
+    "floors Two",
+    "night One",
+    "learning of night A",
+    "scanners not Greeters,",
+    "allowed is Watching",
+    "partner a gets set Every",
+    "headliners not leaders, Tribe",
+    "house whole the ticket, One"
   ],
   "intro": {
-    "heading": "A club that teaches without a lecture",
-    "body": "ODDtheatre is the closing night of ODDfest week and ODD's own main production. It's a club, a theatre and a school at the same time. Nobody hands out homework.\n\nMusic, dance, performance and light share one building. Every set brings something onto the floor with it. You choose how close you get: in the middle of it, at the edge, or in a seat watching the whole thing move."
+    "heading": "lecture a without teaches that club A",
+    "body": "homework. out hands Nobody time. same the at school a and theatre a club, a It's production. main own ODD's and week ODDfest of night closing the is ODDtheatre\n\nmove. thing whole the watching seat a in or edge, the at it, of middle the in get: you close how choose You it. with floor the onto something brings set Every building. one share light and performance dance, Music,"
   },
   "why": {
-    "heading": "Why empathy",
-    "body": "Empathy is running low, and you can feel it. We want to grow some.\n\nEmpathy is what makes a team work, whether the team is a couple, a group of friends, a family, a company or a city. It's how people understand each other. So this isn't an entertainment night with a theme stuck on top. It's a night of learning, and the teaching is done by entertainment and art, movement and music.",
+    "heading": "empathy Why",
+    "body": "some. grow to want We it. feel can you and low, running is Empathy\n\nmusic. and movement art, and entertainment by done is teaching the and learning, of night a It's top. on stuck theme a with night entertainment an isn't this So other. each understand people how It's city. a or company a family, a friends, of group a couple, a is team the whether work, team a makes what is Empathy",
     "flag": "⚑ How the theme is worded in marketing is still open. This is the reference version."
   },
   "breakPhoto": {
     "image": "../../assets/oddtheatre/oddtheatre-crowd-hands-up.jpg",
-    "alt": "A dancer in a dark dress, arms wide, lit from behind while hands in the crowd reach up around her"
+    "alt": "her around up reach crowd the in hands while behind from lit wide, arms dress, dark a in dancer A"
   },
   "house": {
-    "heading": "Walk the house",
-    "sub": "Four places, one building. Keep scrolling and you're walking it.",
-    "note": "The photographs are from ODDfest 2026 at Vanha Ylioppilastalo. ODDtheatre itself hasn't happened yet.",
+    "heading": "house the Walk",
+    "sub": "it. walking you're and scrolling Keep building. one places, Four",
+    "note": "yet. happened hasn't itself ODDtheatre Ylioppilastalo. Vanha at 2026 ODDfest from are photographs The",
     "stops": [
       {
         "id": "door",
-        "label": "The door",
+        "label": "door The",
         "place": "Entrance and cloakroom",
         "name": "Greeters, not scanners",
-        "body": "You're met at the door by a person, the way burns do it. Spend a minute with them and you know how the house works before you've hung up your coat.",
+        "body": "coat. your up hung you've before works house the how know you and them with minute a Spend it. do burns way the person, a by door the at met You're",
         "image": "../../assets/oddtheatre/oddtheatre-blindfold-conversation.jpg",
-        "alt": "Two people talk quietly in a wood-panelled hall in warm light, one of them wearing a blindfold"
+        "alt": "blindfold a wearing them of one light, warm in hall wood-panelled a in quietly talk people Two"
       },
       {
         "id": "up",
         "label": "Upstairs",
         "place": "Erkko Hall",
         "name": "The club theatre",
-        "body": "Erkko Hall turns into a new kind of dance floor. The stage and the floor where the seats used to be belong to the dancers. Some of them are part of the production, and most bought a ticket. By midnight you can't tell who's who, and that's the point.\n\nAbout 300 seats stay where they are. Watching is allowed, and it's a skill. Every seat has a card on its back telling you what to look for.",
+        "body": "point. the that's and who, who's tell can't you midnight By ticket. a bought most and production, the of part are them of Some dancers. the to belong be to used seats the where floor the and stage The floor. dance of kind new a into turns Hall Erkko\n\nfor. look to what you telling back its on card a has seat Every skill. a it's and allowed, is Watching are. they where stay seats 300 About",
         "image": "../../assets/oddtheatre/oddtheatre-runway-purple-stage.jpg",
-        "alt": "A performer walks a lit runway in purple stage light while the audience's silhouettes fill the foreground"
+        "alt": "foreground the fill silhouettes audience's the while light stage purple in runway lit a walks performer A"
       },
       {
         "id": "between",
         "label": "Between",
         "place": "Stairs, corridors, the lobby, the loos",
         "name": "The way between",
-        "body": "Installations, performers and a few surprises sit between the floors. Their job is to move you along to wherever you should be tonight, whether that's the front of the stage or the quietest corner of the toilets.\n\nIn the quieter spots, someone may ask you a question you weren't expecting.",
+        "body": "toilets. the of corner quietest the or stage the of front the that's whether tonight, be should you wherever to along you move to is job Their floors. the between sit surprises few a and performers Installations,\n\nexpecting. weren't you question a you ask may someone spots, quieter the In",
         "image": "../../assets/oddtheatre/oddtheatre-staircase-fabric.jpg",
-        "alt": "A figure in draped golden fabric rests a hand on the rail of a stone staircase"
+        "alt": "staircase stone a of rail the on hand a rests fabric golden draped in figure A"
       },
       {
         "id": "down",
         "label": "Downstairs",
         "place": "The basement",
         "name": "Bird's Nest, next level",
-        "body": "The quiet floor. Bird's Nest started at ODDspace as an ambient night made by the community. After its first nights in Vallila it moves to Tanssin talo, upgraded.\n\nA sound system built for listening, and a warm visual world with a slightly psychedelic depth. Lie down, let the week drain out of you, and think about where you're heading once it's over.",
+        "body": "upgraded. talo, Tanssin to moves it Vallila in nights first its After community. the by made night ambient an as ODDspace at started Nest Bird's floor. quiet The\n\nover. it's once heading you're where about think and you, of out drain week the let down, Lie depth. psychedelic slightly a with world visual warm a and listening, for built system sound A",
         "credit": "Curated by Ronny Eriksson",
         "image": "../../assets/oddtheatre/oddtheatre-pianist-in-beam.jpg",
-        "alt": "A pianist plays in a single beam of light, the rest of the room dark"
+        "alt": "dark room the of rest the light, of beam single a in plays pianist A"
       }
     ]
   },
   "night": {
-    "heading": "How the night runs",
+    "heading": "runs night the How",
     "flag": "⚑ Running order and times are a sketch",
     "items": [
-      { "when": "20:00", "title": "Doors and a shared opening meditation", "body": "" },
+      {
+        "when": "20:00",
+        "title": "meditation opening shared a and Doors",
+        "body": ""
+      },
       {
         "when": "Early evening",
         "title": "Mini-workshops",
-        "body": "They're short and tightly made, each with a beginning, a middle and an end. How to meet people on this floor, how to ask first, what's welcome and what isn't. Nobody else in town teaches this."
+        "body": "this. teaches town in else Nobody isn't. what and welcome what's first, ask to how floor, this on people meet to How end. an and middle a beginning, a with each made, tightly and short They're"
       },
-      { "when": "All night", "title": "Sets, each paired with something on the floor", "body": "" },
       {
         "when": "All night",
-        "title": "Interventions: moments timed to make the whole floor stop and look",
+        "title": "floor the on something with paired each Sets,",
+        "body": ""
+      },
+      {
+        "when": "All night",
+        "title": "look and stop floor whole the make to timed moments Interventions:",
         "body": ""
       },
       {
         "when": "Between sets",
-        "title": "Bridges that hold the floor still for a moment and change the mood",
+        "title": "mood the change and moment a for still floor the hold that Bridges",
         "body": ""
       },
-      { "when": "Late", "title": "Quiet one-to-one moments in the spaces between", "body": "" },
+      {
+        "when": "Late",
+        "title": "between spaces the in moments one-to-one Quiet",
+        "body": ""
+      },
       {
         "when": "On the way out",
-        "title": "The empathy alley",
-        "body": "Speakers along the corridor say kind things as you pass. You leave with a small gift: a QR code that opens something to watch or listen to on the way home, and an idea of what your own superpower is."
+        "title": "alley empathy The",
+        "body": "is. superpower own your what of idea an and home, way the on to listen or watch to something opens that code QR a gift: small a with leave You pass. you as things kind say corridor the along Speakers"
       }
     ]
   },
   "pairs": {
-    "heading": "Every set gets a partner",
-    "body": "The music tells one story across the night instead of sticking to one genre. Every set comes with something that happens on the floor: dancers, a school, a crew, a ritual.",
+    "heading": "partner a gets set Every",
+    "body": "ritual. a crew, a school, a dancers, floor: the on happens that something with comes set Every genre. one to sticking of instead night the across story one tells music The",
     "flag": "⚑ Working references from the 2.12 brief. Nothing here is confirmed or announced.",
     "items": [
-      "Lil Tony, latin set × bachata dancers from our own school ⚑ which school",
-      "DJ Upi, the ODD Club signature set × ⚑ partner TBC",
-      "⚑ \"Sally Doing\" × Korg dancers ⚑ name unclear in the transcript",
-      "Bridges and interventions: Lori Baldwin, in conversation ⚑ name to check",
-      "Downstairs references: Vladislav Delay, Malibu ⚑ references only, not asked"
+      "school which ⚑ school own our from dancers bachata × set latin Tony, Lil",
+      "TBC partner ⚑ × set signature Club ODD the Upi, DJ",
+      "transcript the in unclear name ⚑ dancers Korg × Doing\" \"Sally ⚑",
+      "check to name ⚑ conversation in Baldwin, Lori interventions: and Bridges",
+      "asked not only, references ⚑ Malibu Delay, Vladislav references: Downstairs"
     ]
   },
   "photos": {
-    "caption": "ODDfest 2026, Vanha Ylioppilastalo. ODDtheatre itself hasn't happened yet.",
+    "caption": "yet. happened hasn't itself ODDtheatre Ylioppilastalo. Vanha 2026, ODDfest",
     "items": [
       {
         "image": "../../assets/oddtheatre/oddtheatre-cotton-cloud-floor.jpg",
-        "alt": "People lounge on a bank of white cotton clouds in front of the stage while an audience gathers around them"
+        "alt": "them around gathers audience an while stage the of front in clouds cotton white of bank a on lounge People"
       },
       {
         "image": "../../assets/oddtheatre/oddtheatre-green-light-stage.jpg",
-        "alt": "A lone figure stands on a stage lit by a row of green lamps, the crowd watching from below"
+        "alt": "below from watching crowd the lamps, green of row a by lit stage a on stands figure lone A"
       },
       {
         "image": "../../assets/oddtheatre/oddtheatre-runway-crowd-arches.jpg",
-        "alt": "A performer on the runway in front of tall stone arches, the audience packed close on both sides"
+        "alt": "sides both on close packed audience the arches, stone tall of front in runway the on performer A"
       },
       {
         "image": "../../assets/oddtheatre/oddtheatre-dj-in-panelled-room.jpg",
-        "alt": "A DJ in a cap works the decks and speaks into a microphone in a wood-panelled room"
+        "alt": "room wood-panelled a in microphone a into speaks and decks the works cap a in DJ A"
       },
       {
         "image": "../../assets/oddtheatre/oddtheatre-blue-light-guitarist.jpg",
-        "alt": "A guitarist covered in flowers sits in deep blue light, head bowed over the instrument"
+        "alt": "instrument the over bowed head light, blue deep in sits flowers in covered guitarist A"
       },
       {
         "image": "../../assets/oddtheatre/oddtheatre-masked-dj-painting.jpg",
-        "alt": "A masked DJ with raised arms plays at a table beside a hand-painted board"
+        "alt": "board hand-painted a beside table a at plays arms raised with DJ masked A"
       },
       {
         "image": "../../assets/oddtheatre/oddtheatre-night-school-circle.jpg",
-        "alt": "A group of people sit in a loose circle of chairs in conversation, a projector screen behind them"
+        "alt": "them behind screen projector a conversation, in chairs of circle loose a in sit people of group A"
       },
       {
         "image": "../../assets/oddtheatre/oddtheatre-spotlight-silhouette.jpg",
-        "alt": "A performer in profile is lit by a soft spotlight, their silhouette glowing against the haze"
+        "alt": "haze the against glowing silhouette their spotlight, soft a by lit is profile in performer A"
       }
     ]
   },
   "policy": {
-    "heading": "Tribe leaders, not headliners",
-    "body": "We don't chase the biggest names. We invite people who are always looking ahead, the kind whose crowd turns up to see what they've made next. ODDtheatre gives them a house to try out the club of the future in: performance art, rooms built as experiences, contemporary circus, dance in all its forms, depending on which floor you're on."
+    "heading": "headliners not leaders, Tribe",
+    "body": "on. you're floor which on depending forms, its all in dance circus, contemporary experiences, as built rooms art, performance in: future the of club the out try to house a them gives ODDtheatre next. made they've what see to up turns crowd whose kind the ahead, looking always are who people invite We names. biggest the chase don't We"
   },
   "light": {
-    "heading": "Light by Teo Lanerva",
-    "body": "Teo Lanerva is a Helsinki lighting designer from the dance and performance world. His work with Cie Nuua includes Vaarna, which won the Valosäde award in 2022.",
+    "heading": "Lanerva Teo by Light",
+    "body": "2022. in award Valosäde the won which Vaarna, includes Nuua Cie with work His world. performance and dance the from designer lighting Helsinki a is Lanerva Teo",
     "flag": "⚑ Ask Teo before any of his photos go into a final version. ⚑ Tero Saarinen Company credit to be checked from his CV."
   },
   "finale": {
-    "heading": "The week's last word",
-    "body": "ODDfest is a week of independently made events. ODDtheatre is where it ends: ODD's own production, our working proof of how events should be made, and the party at the close of it all.\n\nIf you made something during the week, this is your invitation. Come and celebrate what the week got done."
+    "heading": "word last week's The",
+    "body": "all. it of close the at party the and made, be should events how of proof working our production, own ODD's ends: it where is ODDtheatre events. made independently of week a is ODDfest\n\ndone. got week the what celebrate and Come invitation. your is this week, the during something made you If"
   },
   "tickets": {
     "heading": "Tickets",
-    "sub": "One ticket, the whole house.",
-    "note": "Draft. The Blind Bird above is a dummy. Prices aren't set, and checkout connects once ODDtheatre is in the ticket system.",
+    "sub": "house. whole the ticket, One",
+    "note": "system. ticket the in is ODDtheatre once connects checkout and set, aren't Prices dummy. a is above Bird Blind The Draft.",
     "tiers": [
       {
         "name": "Blind Bird",
         "status": "Available",
         "price": "TBC",
-        "cta": "Get Blind Bird",
+        "cta": "Bird Blind Get",
         "badge": "Draft note"
       },
-      { "name": "Early Bird", "status": "Available after Blind Bird" },
-      { "name": "Regular", "status": "Available later" }
+      {
+        "name": "Early Bird",
+        "status": "Available after Blind Bird"
+      },
+      {
+        "name": "Regular",
+        "status": "Available later"
+      }
     ]
   }
 }

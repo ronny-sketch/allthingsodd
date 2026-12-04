@@ -2,136 +2,136 @@
   "_template": "oddfest",
   "_slug": "oddfest",
   "seo": {
-    "title": "ODDfest 2027 — Helsinki's Creative Week | All Things ODD",
-    "description": "ODDfest 2027 is Helsinki's creative week, 19–25 April: independently made events across the city brought together through one shared programme.",
+    "title": "ODD Things All | Week Creative Helsinki's — 2027 ODDfest",
+    "description": "programme. shared one through together brought city the across events made independently April: 19–25 week, creative Helsinki's is 2027 ODDfest",
     "ogImage": "/og/oddfest.jpg"
   },
-  "eyebrow": "ODDfest · Helsinki 2027",
-  "title": "ODDfest 2027",
+  "eyebrow": "2027 Helsinki · ODDfest",
+  "title": "2027 ODDfest",
   "meta": "Helsinki · 19–25 April 2027",
   "primaryCta": {
-    "label": "Submit an event idea",
+    "label": "idea event an Submit",
     "href": "/oddfest/#creative-week-form"
   },
   "secondaryCta": {
-    "label": "Look back at 2026",
+    "label": "2026 at back Look",
     "href": "/oddfest-2026/"
   },
   "heroMedia": {
     "video": "/video/oddfest-2026-aftermovie-preview.mp4",
     "poster": "../../assets/video/oddfest-2026-poster.jpg",
-    "sub": "Helsinki's creative week"
+    "sub": "week creative Helsinki's"
   },
   "whatItIs": {
-    "eyebrow": "What ODDfest is",
-    "headline": "One shared week, made across Helsinki.",
-    "body": "ODDfest is a week of independently made events happening across Helsinki.\n\nArtists, collectives, venues, organisations and companies make their own events — from exhibitions and performances to workshops, dinners, club nights and formats nobody has tried yet."
+    "eyebrow": "is ODDfest What",
+    "headline": "Helsinki. across made week, shared One",
+    "body": "Helsinki. across happening events made independently of week a is ODDfest\n\nyet. tried has nobody formats and nights club dinners, workshops, to performances and exhibitions from — events own their make companies and organisations venues, collectives, Artists,"
   },
   "lookBack": {
-    "label": "Look back at 2026",
+    "label": "2026 at back Look",
     "thankYou": {
-      "label": "ODDfest 2026 — Thank You",
+      "label": "You Thank — 2026 ODDfest",
       "href": "/oddfest-2026/"
     }
   },
   "ownership": {
-    "headline": "How ODDfest works.",
+    "headline": "works. ODDfest How",
     "host": {
-      "title": "You make the event.",
-      "body": "You shape and produce it in your own way."
+      "title": "event. the make You",
+      "body": "way. own your in it produce and shape You"
     },
     "odd": {
-      "title": "ODD builds the week.",
-      "body": "We connect the events through one programme and shared identity, so they are easier to discover together."
+      "title": "week. the builds ODD",
+      "body": "together. discover to easier are they so identity, shared and programme one through events the connect We"
     },
     "closing": "",
-    "stepsLabel": "From an idea to the programme"
+    "stepsLabel": "programme the to idea an From"
   },
   "howItWorks": [
     {
       "number": "01",
-      "title": "Start with what you do best",
-      "body": "An exhibition, a performance, a workshop, a screening, a dinner, an open studio, a club night, a conversation — or a format nobody has tried yet. If it adds something to Helsinki's creative life, we want to hear about it."
+      "title": "best do you what with Start",
+      "body": "it. about hear to want we life, creative Helsinki's to something adds it If yet. tried has nobody format a or — conversation a night, club a studio, open an dinner, a screening, a workshop, a performance, a exhibition, An"
     },
     {
       "number": "02",
-      "title": "Tell us about it",
-      "body": "It does not have to be finished, funded or scheduled. Tell us what you are making, roughly where and when it could happen, how far along it is and what you still need to make it happen."
+      "title": "it about us Tell",
+      "body": "happen. it make to need still you what and is it along far how happen, could it when and where roughly making, are you what us Tell scheduled. or funded finished, be to have not does It"
     },
     {
       "number": "03",
-      "title": "Build it your way",
-      "body": "You shape and produce your event. Where useful, we can help connect you with other hosts, venues, partners or resources. Tell us what would make the biggest difference and we'll be clear about what we can help with."
+      "title": "way your it Build",
+      "body": "with. help can we what about clear be we'll and difference biggest the make would what us Tell resources. or partners venues, hosts, other with you connect help can we useful, Where event. your produce and shape You"
     },
     {
       "number": "04",
-      "title": "Join the shared week",
-      "body": "Your event becomes part of the ODDfest programme and communications, making independently produced events across Helsinki easier to discover together."
+      "title": "week shared the Join",
+      "body": "together. discover to easier Helsinki across events produced independently making communications, and programme ODDfest the of part becomes event Your"
     }
   ],
   "join": {
-    "eyebrow": "How to join",
-    "headline": "Bring something to ODDfest 2027.",
-    "body": "ODDfest 2027 runs 19–25 April. We are collecting event ideas now. Tell us what you want to make happen, where you are with it, and what kind of connections or support would actually be useful.",
-    "reassurance": "An idea at the notes-on-your-phone stage is enough. Sending it commits you to nothing, and we'd rather hear it early than after the programme has closed.",
+    "eyebrow": "join to How",
+    "headline": "2027. ODDfest to something Bring",
+    "body": "useful. be actually would support or connections of kind what and it, with are you where happen, make to want you what us Tell now. ideas event collecting are We April. 19–25 runs 2027 ODDfest",
+    "reassurance": "closed. has programme the after than early it hear rather we'd and nothing, to you commits it Sending enough. is stage notes-on-your-phone the at idea An",
     "cta": {
-      "label": "Submit an event idea",
+      "label": "idea event an Submit",
       "href": "/oddfest/#creative-week-form"
     },
     "altCta": {
-      "label": "Ask us a question first",
+      "label": "first question a us Ask",
       "href": "/contact/?topic=oddfest_2027_question"
     }
   },
   "programme": [],
   "examplesIntro": {
     "eyebrow": "Highlights",
-    "headline": "One week. Many hosts.",
-    "body": "In 2026, the citywide programme was still called Creative Week. It brought more than 1,000 people to partner events across Helsinki, while ODDfest brought more than 150 acts to five venues. A few highlights from both — each built by a different host or collaboration.",
-    "closing": "The point is not that these events look alike. It is that, for one week, they become easier to discover together."
+    "headline": "hosts. Many week. One",
+    "body": "collaboration. or host different a by built each — both from highlights few A venues. five to acts 150 than more brought ODDfest while Helsinki, across events partner to people 1,000 than more brought It Week. Creative called still was programme citywide the 2026, In",
+    "closing": "together. discover to easier become they week, one for that, is It alike. look events these that not is point The"
   },
   "examples": [
     {
       "category": "ODDfest 2026 · Vanha Ylioppilastalo",
       "title": "ODDtheatre",
-      "host": "With more than ten collectives",
-      "body": "Club Theatre took over the main hall with dancers, DJs, actors, models and visual artists building one night together in real time, directed by Tyre.",
+      "host": "collectives ten than more With",
+      "body": "Tyre. by directed time, real in together night one building artists visual and models actors, DJs, dancers, with hall main the over took Theatre Club",
       "image": "../../assets/examples/oddtheatre-vanha-ylioppilastalo.jpg",
       "href": "https://www.flickr.com/photos/204686183@N06/albums/72177720334181557",
       "external": true
     },
     {
       "category": "Creative Week 2026 · Maria 01",
-      "title": "Creative x Tech: Ecosystem Convergence",
-      "host": "With Junction and Maria 01",
-      "body": "Founders, artists, hackers, designers, musicians and cultural operators in one room — people who usually build in separate circles. Talks, fireside chats and participatory programming opened the week.",
+      "title": "Convergence Ecosystem Tech: x Creative",
+      "host": "01 Maria and Junction With",
+      "body": "week. the opened programming participatory and chats fireside Talks, circles. separate in build usually who people — room one in operators cultural and musicians designers, hackers, artists, Founders,",
       "image": "../../assets/examples/creative-x-tech-maria01.jpg",
       "href": "https://maria.io/events/creative-x-tech-ecosystem-convergence/",
       "external": true
     },
     {
       "category": "ODDfest 2026 · Bio Rex",
-      "title": "Smell the Art",
-      "host": "With Helsinki Perfume Club and Artishok.me",
-      "body": "An exhibition for two senses: artworks paired with chosen fragrances, so scent could deepen, disrupt or extend what the eye saw. Created by Katia Los and Adriana Knispel.",
+      "title": "Art the Smell",
+      "host": "Artishok.me and Club Perfume Helsinki With",
+      "body": "Knispel. Adriana and Los Katia by Created saw. eye the what extend or disrupt deepen, could scent so fragrances, chosen with paired artworks senses: two for exhibition An",
       "image": "../../assets/examples/smell-the-art-bio-rex.jpg",
       "href": "https://www.flickr.com/photos/204686183@N06/albums/72177720334101885",
       "external": true
     },
     {
       "category": "Creative Week 2026 · Taidehalli",
-      "title": "Soirée of Serendipity",
-      "host": "Concept and curation by Vivian White",
-      "body": "An invitation-only evening exploring what a good life in the future could look like, bringing together around 300 leaders, entrepreneurs, artists and thinkers from business, culture and society.",
+      "title": "Serendipity of Soirée",
+      "host": "White Vivian by curation and Concept",
+      "body": "society. and culture business, from thinkers and artists entrepreneurs, leaders, 300 around together bringing like, look could future the in life good a what exploring evening invitation-only An",
       "image": "../../assets/examples/soiree-of-serendipity.jpg",
       "href": "https://www.vivianwhite.com/soiree",
       "external": true
     },
     {
       "category": "ODDfest 2026 · Oodi",
-      "title": "Decoration, product or societal structure?",
-      "host": "With Hanaholmen and Nordic Culture Point",
-      "body": "A public panel, in Swedish, on where culture's value lies as funding tightens — with voices from the Kordelin Foundation, Kulturanalys Norden, Way Out West and Espoo Theatre.",
+      "title": "structure? societal or product Decoration,",
+      "host": "Point Culture Nordic and Hanaholmen With",
+      "body": "Theatre. Espoo and West Out Way Norden, Kulturanalys Foundation, Kordelin the from voices with — tightens funding as lies value culture's where on Swedish, in panel, public A",
       "image": "../../assets/examples/hanaholmen-oodi-panel.jpg",
       "href": "https://hanaholmen.fi/en/events/decoration-product-or-societal-structure",
       "external": true
@@ -139,113 +139,113 @@
     {
       "category": "ODDfest 2026 · Tavastia",
       "title": "ODDgames",
-      "host": "With Espoo Game LAB, Odd Latent and Super Bario",
-      "body": "ODDgames turned Tavastia into a playground for games, creativity and new technology. Across two days, visitors explored indie games, experimented with AI-assisted game-making and played together across different formats.",
+      "host": "Bario Super and Latent Odd LAB, Game Espoo With",
+      "body": "formats. different across together played and game-making AI-assisted with experimented games, indie explored visitors days, two Across technology. new and creativity games, for playground a into Tavastia turned ODDgames",
       "image": "../../assets/examples/oddgames-tavastia.jpg",
       "href": "https://www.espoo.fi/en/working-life/espoo-game-lab-game-development-programme",
       "external": true
     },
     {
       "category": "Creative Week 2026 · Amos Rex",
-      "title": "Creative Capital Gathering",
-      "host": "With FiBAN and Joy for Innovation",
-      "body": "Investors, foundations, funds and angels came together around one question: what does it really mean to invest in the creative industries? The focus was conversation rather than pitching.",
+      "title": "Gathering Capital Creative",
+      "host": "Innovation for Joy and FiBAN With",
+      "body": "pitching. than rather conversation was focus The industries? creative the in invest to mean really it does what question: one around together came angels and funds foundations, Investors,",
       "image": "../../assets/examples/creative-capital-gathering.jpg",
       "href": "https://luma.com/CCG2026",
       "external": true
     },
     {
       "category": "ODDfest 2026 · Kamppi Chapel",
-      "title": "ODD Deep Space",
-      "host": "With Simo Vassinen and 13 facilitators",
-      "body": "ODD Deep Space transformed Kamppi Chapel into a space for movement, sound and reflection on urgent questions about the future. Across two days, visitors explored themes ranging from work and wellbeing to AI and planetary limits.",
+      "title": "Space Deep ODD",
+      "host": "facilitators 13 and Vassinen Simo With",
+      "body": "limits. planetary and AI to wellbeing and work from ranging themes explored visitors days, two Across future. the about questions urgent on reflection and sound movement, for space a into Chapel Kamppi transformed Space Deep ODD",
       "image": "../../assets/examples/odd-deep-space-kamppi-chapel.jpg",
       "href": "https://www.flickr.com/photos/204686183@N06/albums/72177720334101885",
       "external": true
     }
   ],
   "programmeHighlights": {
-    "eyebrow": "On the programme",
-    "headline": "Some of the people and organisations behind ODDfest.",
-    "body": "ODDfest 2025 and 2026 were made with artists, speakers, collectives and organisations like these.",
+    "eyebrow": "programme the On",
+    "headline": "ODDfest. behind organisations and people the of Some",
+    "body": "these. like organisations and collectives speakers, artists, with made were 2026 and 2025 ODDfest",
     "groups": [
       {
         "label": "Music",
-        "description": "Valerie June (US) · Föllakzoid (CL) · Paleface & Avanti! · Stacy Epps (US) · Dominga (CL) · Kaukolampi · A. Blomqvist · Gone Future (SE) · Clavert · Electric Elisa · Heith (IT) · Lauer & DENA (DE)"
+        "description": "(DE) DENA & Lauer · (IT) Heith · Elisa Electric · Clavert · (SE) Future Gone · Blomqvist A. · Kaukolampi · (CL) Dominga · (US) Epps Stacy · Avanti! & Paleface · (CL) Föllakzoid · (US) June Valerie"
       },
       {
-        "label": "Performance & live art",
-        "description": "Nuua Company · Ballroom Extravaganza · DanceWorks Helsinki · Q-teatteri · Espoo Theatre · Tyre"
+        "label": "art live & Performance",
+        "description": "Tyre · Theatre Espoo · Q-teatteri · Helsinki DanceWorks · Extravaganza Ballroom · Company Nuua"
       },
       {
-        "label": "Talks & ideas",
-        "description": "Arthur C. Brooks (US) · Otto “YOTTO” Yliperttula · Salomé Daoudi (DK) · Juska “DJ Orion” Wendland · Pascal Fischer (DE) · Lotta Savolainen · Oki Tåg · Filip Hiltmann (SE) · Heidi Backman · Lottaliina Pokkinen"
+        "label": "ideas & Talks",
+        "description": "Pokkinen Lottaliina · Backman Heidi · (SE) Hiltmann Filip · Tåg Oki · Savolainen Lotta · (DE) Fischer Pascal · Wendland Orion” “DJ Juska · (DK) Daoudi Salomé · Yliperttula “YOTTO” Otto · (US) Brooks C. Arthur"
       },
       {
-        "label": "Collectives & culture makers",
-        "description": "DocPoint · Bar25 — Days Out of Time (DE) · Indie Showcase · Aavistus · Uneton48 · Tanssin talo · Espoo Game LAB · Helsinki Film Lab"
+        "label": "makers culture & Collectives",
+        "description": "Lab Film Helsinki · LAB Game Espoo · talo Tanssin · Uneton48 · Aavistus · Showcase Indie · (DE) Time of Out Days — Bar25 · DocPoint"
       },
       {
         "label": "Partners",
-        "description": "Genelec · Marimekko · Holvi · Junction · Maria 01 · FiBAN · Amos Rex · Hanaholmen · Nordic Culture Point · Humak · Lassila & Tikanoja · Helsinki Film Lab · Innovestor · Radio Helsinki · Bonnier News · EIT Culture & Creativity"
+        "description": "Creativity & Culture EIT · News Bonnier · Helsinki Radio · Innovestor · Lab Film Helsinki · Tikanoja & Lassila · Humak · Point Culture Nordic · Hanaholmen · Rex Amos · FiBAN · 01 Maria · Junction · Holvi · Marimekko · Genelec"
       },
       {
-        "label": "Supported by",
-        "description": "City of Helsinki · Finnish Cultural Foundation · Alfred Kordelin Foundation · Yksityisyrittäjäin Säätiö · Amos Anderson Foundation · Bo and Allan Hjelt Art Foundation"
+        "label": "by Supported",
+        "description": "Foundation Art Hjelt Allan and Bo · Foundation Anderson Amos · Säätiö Yksityisyrittäjäin · Foundation Kordelin Alfred · Foundation Cultural Finnish · Helsinki of City"
       }
     ]
   },
   "aftermovie": {
-    "title": "Watch the ODDfest 2026 aftermovie",
-    "label": "Play the aftermovie · 1:31",
+    "title": "aftermovie 2026 ODDfest the Watch",
+    "label": "1:31 · aftermovie the Play",
     "poster": "../../assets/video/oddfest-2026-aftermovie-poster.jpg",
     "film": "/video/oddfest-2026-aftermovie.mp4"
   },
   "hostCta": {
-    "eyebrow": "ODDfest 2027",
-    "headline": "Want your event in ODDfest 2027?",
-    "body": "An exhibition, a club night, a talk, a dinner, an open studio — or a format nobody has tried yet. We are collecting ideas for 2027 now, and yours does not need to be finished.",
+    "eyebrow": "2027 ODDfest",
+    "headline": "2027? ODDfest in event your Want",
+    "body": "finished. be to need not does yours and now, 2027 for ideas collecting are We yet. tried has nobody format a or — studio open an dinner, a talk, a night, club a exhibition, An",
     "cta": {
-      "label": "Submit your event",
+      "label": "event your Submit",
       "href": "/oddfest/#creative-week-form"
     }
   },
   "faq": [
     {
-      "question": "Who can host an event at ODDfest?",
-      "answer": "Artists, collectives, venues, cultural organisations, communities and companies can all take part. You do not need to be an established organisation or have worked with ODD before."
+      "question": "ODDfest? at event an host can Who",
+      "answer": "before. ODD with worked have or organisation established an be to need not do You part. take all can companies and communities organisations, cultural venues, collectives, Artists,"
     },
     {
-      "question": "What kind of event can be part of ODDfest?",
-      "answer": "Almost any format can work: exhibitions, performances, screenings, workshops, talks, dinners, club nights, open studios or something we have not seen before. What matters is that it adds something to Helsinki’s creative life."
+      "question": "ODDfest? of part be can event of kind What",
+      "answer": "life. creative Helsinki’s to something adds it that is matters What before. seen not have we something or studios open nights, club dinners, talks, workshops, screenings, performances, exhibitions, work: can format any Almost"
     },
     {
-      "question": "Who produces the event?",
-      "answer": "You do. ODDfest is built from independently produced events across Helsinki. Hosts are responsible for their own concept, production, venue and finances. ODD connects the events through the shared week, programme, identity and communications."
+      "question": "event? the produces Who",
+      "answer": "communications. and identity programme, week, shared the through events the connects ODD finances. and venue production, concept, own their for responsible are Hosts Helsinki. across events produced independently from built is ODDfest do. You"
     },
     {
-      "question": "Do I need to have everything figured out before I submit?",
-      "answer": "No. You can send us an idea before the venue, funding or programme is fully confirmed. The more concrete the idea is, the easier it is for us to understand where ODD might be useful."
+      "question": "submit? I before out figured everything have to need I Do",
+      "answer": "useful. be might ODD where understand to us for is it easier the is, idea the concrete more The confirmed. fully is programme or funding venue, the before idea an us send can You No."
     },
     {
-      "question": "Does it cost something to take part?",
-      "answer": "Artists, collectives and cultural organisations can submit and take part without a programme fee. Commercial collaborations with companies may work differently depending on what is being built together."
+      "question": "part? take to something cost it Does",
+      "answer": "together. built being is what on depending differently work may companies with collaborations Commercial fee. programme a without part take and submit can organisations cultural and collectives Artists,"
     },
     {
-      "question": "What if I don’t have a venue?",
-      "answer": "Send the idea anyway. We cannot promise to find a space for every event, but we can make introductions where there is a useful match with venues, partners or other hosts."
+      "question": "venue? a have don’t I if What",
+      "answer": "hosts. other or partners venues, with match useful a is there where introductions make can we but event, every for space a find to promise cannot We anyway. idea the Send"
     },
     {
-      "question": "Can my event be free or ticketed?",
-      "answer": "Yes. Hosts decide how their own event works, including ticketing, unless we agree something different together."
+      "question": "ticketed? or free be event my Can",
+      "answer": "together. different something agree we unless ticketing, including works, event own their how decide Hosts Yes."
     },
     {
-      "question": "How is ODDfest 2027 different from ODDfest 2026?",
-      "answer": "In 2025 and 2026, ODDfest was a festival at a handful of Helsinki venues, running alongside a citywide Creative Week. From 2027 they are one thing: ODDfest is Helsinki’s creative week, 19–25 April, made of independently produced events across the city and brought together in one shared programme. Each host decides how its own event works, including whether it is free or ticketed."
+      "question": "2026? ODDfest from different 2027 ODDfest is How",
+      "answer": "ticketed. or free is it whether including works, event own its how decides host Each programme. shared one in together brought and city the across events produced independently of made April, 19–25 week, creative Helsinki’s is ODDfest thing: one are they 2027 From Week. Creative citywide a alongside running venues, Helsinki of handful a at festival a was ODDfest 2026, and 2025 In"
     },
     {
-      "question": "Is ODDference part of ODDfest?",
-      "answer": "ODDfest and ODDference are separate parts of ODD that take place during the same week. ODDfest is Helsinki’s creative week, made by hosts across the city. ODDference is ODD’s own conference at Tanssin talo on 22–23 April 2027."
+      "question": "ODDfest? of part ODDference Is",
+      "answer": "2027. April 22–23 on talo Tanssin at conference own ODD’s is ODDference city. the across hosts by made week, creative Helsinki’s is ODDfest week. same the during place take that ODD of parts separate are ODDference and ODDfest"
     }
   ],
   "railLeft": [
@@ -272,7 +272,7 @@
     },
     {
       "kind": "meta",
-      "text": "Creative week"
+      "text": "week Creative"
     },
     {
       "kind": "logo"
@@ -283,10 +283,10 @@
     }
   ],
   "partnerCta": {
-    "eyebrow": "For partners",
-    "title": "Partner with ODDfest",
-    "body": "A week made by hundreds of people needs partners behind it — organisations that want to support the week or build something meaningful as part of it. Tell us what you have in mind and we’ll work out whether there is a good fit.",
-    "linkLabel": "Talk to us about partnering →",
+    "eyebrow": "partners For",
+    "title": "ODDfest with Partner",
+    "body": "fit. good a is there whether out work we’ll and mind in have you what us Tell it. of part as meaningful something build or week the support to want that organisations — it behind partners needs people of hundreds by made week A",
+    "linkLabel": "→ partnering about us to Talk",
     "href": "/work-with-odd/?interest=strategic_partnership#enquiry-form"
   }
 }

@@ -1,250 +1,250 @@
 {
   "_template": "oddference-speakers",
   "seo": {
-    "title": "ODDference 2027 for speakers | All Things ODD",
-    "description": "Your home as an ODDference 2027 speaker: the brief, the speaker form, the venue, the team and, soon, every guide and material you need."
+    "title": "ODD Things All | speakers for 2027 ODDference",
+    "description": "need. you material and guide every soon, and, team the venue, the form, speaker the brief, the speaker: 2027 ODDference an as home Your"
   },
   "hero": {
-    "sub": "Thank you for saying yes.",
+    "sub": "yes. saying for you Thank",
     "meta": "For our speakers · Tanssin talo · 22–23 April 2027",
     "primaryCta": {
-      "label": "Fill in the speaker form",
+      "label": "form speaker the in Fill",
       "href": "#speaker-form"
     },
     "secondaryCta": {
-      "label": "Meet the team",
+      "label": "team the Meet",
       "href": "#team"
     }
   },
   "welcome": {
     "eyebrow": "Welcome",
-    "headline": "This is your home for ODDference.",
-    "body": "You said yes to two days in a room full of people who believe creative expertise belongs where the decisions get made. We don’t take that lightly. Thank you.\n\nEverything you need as a speaker will live on this page: the brief, guides, your session, travel, tech and materials. Keep the link. When something new lands here, we’ll email you, so you never have to come back just to check."
+    "headline": "ODDference. for home your is This",
+    "body": "you. Thank lightly. that take don’t We made. get decisions the where belongs expertise creative believe who people of full room a in days two to yes said You\n\ncheck. to just back come to have never you so you, email we’ll here, lands new something When link. the Keep materials. and tech travel, session, your guides, brief, the page: this on live will speaker a as need you Everything"
   },
   "form": {
-    "eyebrow": "Start here",
-    "headline": "One form, then we take it from there.",
-    "body": "The speaker form tells us who you are, what you’d like to bring into the room and what you need from us. Your answers are where we start building your part of the programme. If a question doesn’t fit you, tell us that. It helps too.",
+    "eyebrow": "here Start",
+    "headline": "there. from it take we then form, One",
+    "body": "too. helps It that. us tell you, fit doesn’t question a If programme. the of part your building start we where are answers Your us. from need you what and room the into bring to like you’d what are, you who us tells form speaker The",
     "cta": {
-      "label": "Open the speaker form",
+      "label": "form speaker the Open",
       "href": "https://docs.google.com/forms/d/1fr31L9igYtj3VE9VV9gMneq9npPwP2jWMK2rDL2w9_Q/viewform",
       "external": true
     }
   },
   "brief": {
-    "eyebrow": "The brief",
-    "questionsHeadline": "Three questions shape the programme.",
-    "questionsNote": "Your session doesn’t have to answer all three. Bring the one that’s yours."
+    "eyebrow": "brief The",
+    "questionsHeadline": "programme. the shape questions Three",
+    "questionsNote": "yours. that’s one the Bring three. all answer to have doesn’t session Your"
   },
   "lineup": {
-    "eyebrow": "ODDference 2027",
-    "headline": "You’re in good company.",
-    "note": "Here’s who you’ll share the house with so far. More are on their way.",
+    "eyebrow": "2027 ODDference",
+    "headline": "company. good in You’re",
+    "note": "way. their on are More far. so with house the share you’ll who Here’s",
     "speakers": [
       {
         "number": "01",
-        "title": "Henry De Sio",
-        "body": "Chief operating officer of Barack Obama’s 2008 presidential campaign, then Deputy Assistant to the President in the White House. Author of Changemaker Playbook and Campaign Inc., and known as the global ambassador for changemakers.",
+        "title": "Sio De Henry",
+        "body": "changemakers. for ambassador global the as known and Inc., Campaign and Playbook Changemaker of Author House. White the in President the to Assistant Deputy then campaign, presidential 2008 Obama’s Barack of officer operating Chief",
         "tag": "COO, Obama 2008 campaign",
         "image": "../../assets/speakers/henry-de-sio.jpg",
         "link": {
           "label": "henrydesio.com",
           "href": "https://www.henrydesio.com/"
         },
-        "publicHook": "How do you help people become changemakers?",
-        "publicBio": "Henry was chief operating officer of Barack Obama's 2008 presidential campaign and later served as Deputy Assistant to the President in the White House. He is the author of Changemaker Playbook and Campaign Inc. and is known for his work with changemakers."
+        "publicHook": "changemakers? become people help you do How",
+        "publicBio": "changemakers. with work his for known is and Inc. Campaign and Playbook Changemaker of author the is He House. White the in President the to Assistant Deputy as served later and campaign presidential 2008 Obama's Barack of officer operating chief was Henry"
       },
       {
         "number": "02",
-        "title": "Tim Leberecht",
-        "body": "Tim Leberecht is a German-American entrepreneur, writer and curator, and co-founder and co-CEO of the House of Beautiful Business, a network for the life-centred economy. He was previously chief marketing officer of Frog Design and NBBJ. His books include The Business Romantic and The End of Winning, and he is writing a new book about curation. He also co-founded the 15 Toasts dinner series with Priya Parker to make space for difficult conversations.",
+        "title": "Leberecht Tim",
+        "body": "conversations. difficult for space make to Parker Priya with series dinner Toasts 15 the co-founded also He curation. about book new a writing is he and Winning, of End The and Romantic Business The include books His NBBJ. and Design Frog of officer marketing chief previously was He economy. life-centred the for network a Business, Beautiful of House the of co-CEO and co-founder and curator, and writer entrepreneur, German-American a is Leberecht Tim",
         "tag": "Writer and curator at House of Beautiful Business",
         "image": "../../assets/speakers/tim-leberecht.jpg",
         "link": {
           "label": "timleberecht.com",
           "href": "https://www.timleberecht.com/"
         },
-        "publicHook": "Can beauty change how we do business?",
-        "publicBio": "Tim co-founded the House of Beautiful Business, a network for the life-centred economy. A former chief marketing officer at Frog Design and NBBJ, he wrote The Business Romantic and The End of Winning. His work spans writing, curation and gatherings that make space for conversations people might otherwise avoid."
+        "publicHook": "business? do we how change beauty Can",
+        "publicBio": "avoid. otherwise might people conversations for space make that gatherings and curation writing, spans work His Winning. of End The and Romantic Business The wrote he NBBJ, and Design Frog at officer marketing chief former A economy. life-centred the for network a Business, Beautiful of House the co-founded Tim"
       },
       {
         "number": "03",
-        "title": "Ada Parris",
-        "body": "Ada Parris is a futurist, artist and author of Leadership Legacy (Wiley, 2026). Her starting point is that we are not in a technology crisis, but a listening crisis. She asks: What type of ancestor do you want to be? She works across art, ecology, technology and leadership, lectures in AI ethics at the London Interdisciplinary School, and chairs Mental Health First Aid England. She is an Honorary Fellow of Arts University Plymouth and advises EarthPercent on music.",
+        "title": "Parris Ada",
+        "body": "music. on EarthPercent advises and Plymouth University Arts of Fellow Honorary an is She England. Aid First Health Mental chairs and School, Interdisciplinary London the at ethics AI in lectures leadership, and technology ecology, art, across works She be? to want you do ancestor of type What asks: She crisis. listening a but crisis, technology a in not are we that is point starting Her 2026). (Wiley, Legacy Leadership of author and artist futurist, a is Parris Ada",
         "tag": "Futurist, artist and AI ethicist",
         "image": "../../assets/speakers/ada-parris.jpg",
         "link": {
           "label": "adahparris.com",
           "href": "https://adahparris.com/"
         },
-        "publicHook": "What type of ancestor do you want to be?",
-        "publicBio": "Ada's work in AI ethics begins with listening rather than technology alone. A futurist, artist and author of Leadership Legacy, she works across art, ecology, technology and leadership. She lectures in AI ethics at the London Interdisciplinary School and asks what kind of future our decisions leave to those who come after us."
+        "publicHook": "be? to want you do ancestor of type What",
+        "publicBio": "us. after come who those to leave decisions our future of kind what asks and School Interdisciplinary London the at ethics AI in lectures She leadership. and technology ecology, art, across works she Legacy, Leadership of author and artist futurist, A alone. technology than rather listening with begins ethics AI in work Ada's"
       },
       {
         "number": "04",
-        "title": "Elsa Saisio",
-        "body": "Elsa Saisio is a Helsinki-based freelance actor who graduated from the Theatre Academy in 2003. She has performed leading roles at the Finnish National Theatre, Helsinki City Theatre and other Finnish theatres, and had the female lead in the Disney+ series Whiskey on the Rocks (2025). She also works as a singer, speaker and moderator. Her interests include listening, teamwork, interaction, performance, self-direction and sustaining an artistic career amid uncertainty.",
+        "title": "Saisio Elsa",
+        "body": "uncertainty. amid career artistic an sustaining and self-direction performance, interaction, teamwork, listening, include interests Her moderator. and speaker singer, a as works also She (2025). Rocks the on Whiskey series Disney+ the in lead female the had and theatres, Finnish other and Theatre City Helsinki Theatre, National Finnish the at roles leading performed has She 2003. in Academy Theatre the from graduated who actor freelance Helsinki-based a is Saisio Elsa",
         "tag": "Actor and freelance artist",
         "image": "../../assets/speakers/elsa-saisio.jpg",
         "link": {
           "label": "elsasaisio.com",
           "href": "https://elsasaisio.com/"
         },
-        "publicHook": "How do you listen and collaborate when nothing is certain?",
-        "publicBio": "Elsa is a Helsinki-based freelance actor with leading roles at the Finnish National Theatre and in the Disney+ series Whiskey on the Rocks. Alongside acting and singing, she speaks about listening, teamwork, performance and staying self-directed while working in the uncertainty of freelance artistic life."
+        "publicHook": "certain? is nothing when collaborate and listen you do How",
+        "publicBio": "life. artistic freelance of uncertainty the in working while self-directed staying and performance teamwork, listening, about speaks she singing, and acting Alongside Rocks. the on Whiskey series Disney+ the in and Theatre National Finnish the at roles leading with actor freelance Helsinki-based a is Elsa"
       },
       {
         "number": "05",
-        "title": "Ferdinando Buscema",
-        "body": "Magic experience designer and sleight-of-hand artist who builds experiences of wonder for personal and organisational change. Trained in mechanical engineering and humanistic psychology; co-author of L’arte di stupire, the first manual on designing magical experiences.",
+        "title": "Buscema Ferdinando",
+        "body": "experiences. magical designing on manual first the stupire, di L’arte of co-author psychology; humanistic and engineering mechanical in Trained change. organisational and personal for wonder of experiences builds who artist sleight-of-hand and designer experience Magic",
         "tag": "Magic experience designer",
         "image": "../../assets/speakers/ferdinando-buscema.jpg",
         "link": {
           "label": "ferdinando.biz",
           "href": "https://www.ferdinando.biz/"
         },
-        "publicHook": "How can wonder change the way people see what's possible?",
-        "publicBio": "Ferdinando is a magic experience designer and sleight-of-hand artist whose work draws on engineering and psychology. He creates experiences of wonder for people and organisations, and co-wrote L'arte di stupire, a manual on designing magical experiences."
+        "publicHook": "possible? what's see people way the change wonder can How",
+        "publicBio": "experiences. magical designing on manual a stupire, di L'arte co-wrote and organisations, and people for wonder of experiences creates He psychology. and engineering on draws work whose artist sleight-of-hand and designer experience magic a is Ferdinando"
       },
       {
         "number": "06",
-        "title": "Ida Faldbakken",
-        "body": "Ida Faldbakken is founder and CEO of Lineage Foresight, a research and design practice at the intersection of culture, technology and organisational change. Over 25 years, she has built grassroots initiatives, nonprofits and international platforms connecting people and ideas across disciplines. She co-founded Katapult Future Fest and has an MPhil in Media and Cultural Studies from the University of Oslo. Her current work explores human agency in the age of AI, including Human Before the Loop.",
+        "title": "Faldbakken Ida",
+        "body": "Loop. the Before Human including AI, of age the in agency human explores work current Her Oslo. of University the from Studies Cultural and Media in MPhil an has and Fest Future Katapult co-founded She disciplines. across ideas and people connecting platforms international and nonprofits initiatives, grassroots built has she years, 25 Over change. organisational and technology culture, of intersection the at practice design and research a Foresight, Lineage of CEO and founder is Faldbakken Ida",
         "tag": "Founder and CEO at Lineage Foresight",
         "image": "../../assets/speakers/ida-faldbakken.jpg",
         "link": {
           "label": "lineageforesight.xyz",
           "href": "https://www.lineageforesight.xyz/"
         },
-        "publicHook": "What does human agency mean in the age of AI?",
-        "publicBio": "Ida founded Lineage Foresight to study how culture, technology and organisations change. She co-founded Katapult Future Fest and has spent 25 years building initiatives that bring people and disciplines together. Her current research and writing explore human agency in the age of AI."
+        "publicHook": "AI? of age the in mean agency human does What",
+        "publicBio": "AI. of age the in agency human explore writing and research current Her together. disciplines and people bring that initiatives building years 25 spent has and Fest Future Katapult co-founded She change. organisations and technology culture, how study to Foresight Lineage founded Ida"
       }
     ]
   },
   "pastStage": {
-    "eyebrow": "ODDference 2026",
-    "headline": "Who spoke last time."
+    "eyebrow": "2026 ODDference",
+    "headline": "time. last spoke Who"
   },
   "photos": {
-    "eyebrow": "ODDference 2026",
-    "headline": "What the room feels like.",
+    "eyebrow": "2026 ODDference",
+    "headline": "like. feels room the What",
     "items": [
       {
         "image": "../../assets/oddfest-2026/oddference-elisabet-lahti-stage.jpg",
-        "alt": "Elisabet Lahti in a white karate gi, fist raised, on stage at ODDference 2026."
+        "alt": "2026. ODDference at stage on raised, fist gi, karate white a in Lahti Elisabet"
       },
       {
         "image": "../../assets/programs/oddference-card.jpg",
-        "alt": "A speaker in a black hat talks from the front of a cinema hall, the audience seated at small tables."
+        "alt": "tables. small at seated audience the hall, cinema a of front the from talks hat black a in speaker A"
       },
       {
         "image": "../../assets/oddfest-2026/oddference-alf-rehn.jpg",
-        "alt": "Alf Rehn’s opening slide, “Hello, my name is Alf Rehn”, on the screen of a red-curtained hall."
+        "alt": "hall. red-curtained a of screen the on Rehn”, Alf is name my “Hello, slide, opening Rehn’s Alf"
       },
       {
         "image": "../../assets/programs/oddference-pathway.jpg",
-        "alt": "A speaker stands among the audience’s tables, with play boxes lined up under the screen."
+        "alt": "screen. the under up lined boxes play with tables, audience’s the among stands speaker A"
       }
     ]
   },
   "venue": {
-    "eyebrow": "The venue",
-    "headline": "Tanssin talo, Helsinki’s house for dance.",
-    "body": "ODDference 2027 happens at Tanssin talo, the Dance House inside the Cable Factory in Ruoholahti. Its main hall, Erkko, seats 700. A building made for stages, bodies and nerve felt like the right place for two days about what creative expertise can do.",
+    "eyebrow": "venue The",
+    "headline": "dance. for house Helsinki’s talo, Tanssin",
+    "body": "do. can expertise creative what about days two for place right the like felt nerve and bodies stages, for made building A 700. seats Erkko, hall, main Its Ruoholahti. in Factory Cable the inside House Dance the talo, Tanssin at happens 2027 ODDference",
     "cards": [
       {
         "number": "When",
-        "title": "22–23 April 2027",
-        "body": "Thursday and Friday. Your exact session time comes with the programme."
+        "title": "2027 April 22–23",
+        "body": "programme. the with comes time session exact Your Friday. and Thursday"
       },
       {
         "number": "Where",
-        "title": "Kaapeliaukio 3",
-        "body": "00180 Helsinki, inside the Cable Factory (Kaapelitehdas)."
+        "title": "3 Kaapeliaukio",
+        "body": "(Kaapelitehdas). Factory Cable the inside Helsinki, 00180"
       }
     ],
     "cta": {
-      "label": "Visit tanssintalo.fi",
+      "label": "tanssintalo.fi Visit",
       "href": "https://www.tanssintalo.fi/en",
       "external": true
     }
   },
   "venuePhotos": {
-    "eyebrow": "Tanssin talo",
-    "headline": "Feel the venue.",
+    "eyebrow": "talo Tanssin",
+    "headline": "venue. the Feel",
     "credit": "Photos: Peter Vuorenrinne, Hannu Rytky, Annukka Pakarinen and Tuomas Uusiheimo / Tanssin talo.",
     "items": [
       {
         "image": "../../assets/tanssin-talo/tanssin-talo-erkko.jpg",
-        "alt": "Erkko, the main hall: rows of red seats rising towards a black stage under an open lighting grid."
+        "alt": "grid. lighting open an under stage black a towards rising seats red of rows hall: main the Erkko,"
       },
       {
         "image": "../../assets/tanssin-talo/tanssin-talo-lobby-window.jpg",
-        "alt": "Board-marked concrete and a round window in the Lobby."
+        "alt": "Lobby. the in window round a and concrete Board-marked"
       },
       {
         "image": "../../assets/tanssin-talo/tanssin-talo-facade-snow.jpg",
-        "alt": "Snow on a bare tree against the building’s copper-coloured panels."
+        "alt": "panels. copper-coloured building’s the against tree bare a on Snow"
       },
       {
         "image": "../../assets/tanssin-talo/tanssin-talo-exterior.jpg",
-        "alt": "Tanssin talo from outside in winter: a black cube patterned with white circles."
+        "alt": "circles. white with patterned cube black a winter: in outside from talo Tanssin"
       },
       {
         "image": "../../assets/tanssin-talo/tanssin-talo-glass-courtyard.jpg",
-        "alt": "The Glass Courtyard entrance from Kaapeliaukio, under the dotted facade."
+        "alt": "facade. dotted the under Kaapeliaukio, from entrance Courtyard Glass The"
       },
       {
         "image": "../../assets/tanssin-talo/tanssin-talo-lobby-seminar.jpg",
-        "alt": "The Lobby set up for a seminar, the audience facing a screen and a small stage."
+        "alt": "stage. small a and screen a facing audience the seminar, a for up set Lobby The"
       },
       {
         "image": "../../assets/tanssin-talo/tanssin-talo-cellar.jpg",
-        "alt": "The Cellar: bare concrete columns, a polished concrete floor and two performers in white."
+        "alt": "white. in performers two and floor concrete polished a columns, concrete bare Cellar: The"
       }
     ]
   },
   "coming": {
-    "eyebrow": "Coming to this page",
-    "headline": "Everything else will land here.",
-    "body": "We’ll add these as they’re ready and email you each time. For now, the form is the only thing to do.",
+    "eyebrow": "page this to Coming",
+    "headline": "here. land will else Everything",
+    "body": "do. to thing only the is form the now, For time. each you email and ready they’re as these add We’ll",
     "cards": [
       {
         "number": "01",
-        "title": "Speaker guide",
-        "body": "How ODDference works, who will be in the room and how to make your session land."
+        "title": "guide Speaker",
+        "body": "land. session your make to how and room the in be will who works, ODDference How"
       },
       {
         "number": "02",
-        "title": "Your session",
-        "body": "Your slot, the format, the stage and the people you share it with."
+        "title": "session Your",
+        "body": "with. it share you people the and stage the format, the slot, Your"
       },
       {
         "number": "03",
-        "title": "Travel and stay",
-        "body": "Getting to Helsinki, where you’ll sleep and how to find us."
+        "title": "stay and Travel",
+        "body": "us. find to how and sleep you’ll where Helsinki, to Getting"
       },
       {
         "number": "04",
-        "title": "Tech and slides",
-        "body": "Screens, sound, microphones and when to send your slides."
+        "title": "slides and Tech",
+        "body": "slides. your send to when and microphones sound, Screens,"
       },
       {
         "number": "05",
-        "title": "On the day",
-        "body": "Arrival, the green room, the running order and what else is on during ODDfest week."
+        "title": "day the On",
+        "body": "week. ODDfest during on is else what and order running the room, green the Arrival,"
       },
       {
         "number": "06",
-        "title": "Materials to share",
-        "body": "Images, texts and links for telling your people you’re speaking."
+        "title": "share to Materials",
+        "body": "speaking. you’re people your telling for links and texts Images,"
       }
     ]
   },
   "team": {
-    "eyebrow": "The team",
-    "headline": "The people looking after you.",
-    "body": "Write to any of us, about anything. No question is too small.",
+    "eyebrow": "team The",
+    "headline": "you. after looking people The",
+    "body": "small. too is question No anything. about us, of any to Write",
     "people": [
       {
         "name": "Ronny Eriksson",
@@ -266,7 +266,7 @@
       }
     ],
     "general": {
-      "label": "Or write to the whole team",
+      "label": "team whole the to write Or",
       "email": "hello@oddfest.co"
     }
   }
