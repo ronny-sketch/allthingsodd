@@ -647,7 +647,10 @@ from push to live). That run is what catches a line too long for a phone,
 a dead link, a schema error (3.12, run 47080343394) and a price that
 disagrees with the ticket backend (26.11, run 45807547382).
 
-**Confirmed**: CONFIRMED_PLACEHOLDER
+**Confirmed**: the change passed the full three-browser suite as a pull
+request (#255). The same reworded copy was then run again on top of it
+(PR #256). The tests that still went red each carry a rule, a fact or a
+dated decision; PR #255 lists them.
 
 **Reading a queued run**: only one run at a time on `main`. A second push
 waits as "pending" with no jobs until the first finishes, and a third

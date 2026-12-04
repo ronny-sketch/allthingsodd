@@ -209,6 +209,7 @@ test("the homepage renders ODD's cumulative two-year proof", async ({ page }) =>
   // "In less than two years…" became "Two years in…" when the prose stopped
   // restating the figures below it), so this asserts the timeframe survives,
   // not one wording of it.
+  // copy-pin: the figures are cumulative over two years; without the timeframe they claim something else
   await expect(section).toContainText(/two years/i);
 
   // All four figures, and no silent reversion to the three 2025-only ones.
