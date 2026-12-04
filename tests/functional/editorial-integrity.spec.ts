@@ -289,7 +289,7 @@ test('ODDference archive photos are monochrome and outdated ticket copy is remov
   expect(await past.evaluate((img) => getComputedStyle(img).filter)).toContain('grayscale(1)');
   const current = page.locator('.spk-front.has-photo img').first();
   expect(await current.evaluate((img) => getComputedStyle(img).filter)).not.toContain('grayscale(1)');
-  await expect(page.getByRole('heading', { name: 'Business problems don\'t always need business answers.' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'What can business and wider society learn from creative expertise?' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Join ODDference 2027.' })).toBeVisible();
   await expect(page.locator('#faq summary')).toContainText([
     'Who is ODDference for?',
