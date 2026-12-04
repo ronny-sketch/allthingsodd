@@ -2,19 +2,19 @@
   "_template": "oddference",
   "_slug": "oddference",
   "seo": {
-    "title": "ODDference 2027 — Creativity, Business & Society | All Things ODD",
-    "description": "Where creative expertise meets business and society. ODDference brings creative practitioners, business leaders and decision-makers together at Tanssin talo, Helsinki, on 22–23 April 2027.",
+    "title": "ODD Things All | Society & Business Creativity, — 2027 ODDference",
+    "description": "2027. April 22–23 on Helsinki, talo, Tanssin at together decision-makers and leaders business practitioners, creative brings ODDference society. and business meets expertise creative Where",
     "ogImage": "/og/oddference.jpg"
   },
-  "eyebrow": "ODDference · 2027",
-  "title": "The Creative Advantage",
+  "eyebrow": "2027 · ODDference",
+  "title": "Advantage Creative The",
   "meta": "Tanssin talo · 22–23 April 2027",
   "primaryCta": {
-    "label": "Get your ticket",
+    "label": "ticket your Get",
     "href": "/tickets/"
   },
   "secondaryCta": {
-    "label": "Partner with ODDference",
+    "label": "ODDference with Partner",
     "href": "/work-with-odd/?interest=oddference_corporate#enquiry-form"
   },
   "heroMedia": {
@@ -22,34 +22,34 @@
     "poster": "../../assets/video/oddference-2026-poster.jpg"
   },
   "concept": {
-    "eyebrow": "The premise",
-    "headline": "What can business and wider society learn from creative expertise?",
-    "body": "Creativity shapes what people notice, desire, remember and care about. Yet creative expertise is still too often treated as decoration, entertainment or inspiration — brought in after the important decisions have already been made.\n\nODDference starts from a different premise. For two days at Tanssin talo, creative practitioners bring that expertise into the same room as leaders from business and wider society — exploring what imagination, taste, cultural relevance and experimentation can teach us."
+    "eyebrow": "premise The",
+    "headline": "expertise? creative from learn society wider and business can What",
+    "body": "made. been already have decisions important the after in brought — inspiration or entertainment decoration, as treated often too still is expertise creative Yet about. care and remember desire, notice, people what shapes Creativity\n\nus. teach can experimentation and relevance cultural taste, imagination, what exploring — society wider and business from leaders as room same the into expertise that bring practitioners creative talo, Tanssin at days two For premise. different a from starts ODDference"
   },
   "reasonsIntro": {
-    "eyebrow": "Why come",
-    "headline": "The questions shaping ODDference."
+    "eyebrow": "come Why",
+    "headline": "ODDference. shaping questions The"
   },
   "reasons": [
     {
       "number": "01",
       "eyebrow": "Relevance",
-      "title": "Why should anyone care?",
-      "body": "From brands and products to cultural movements, attention alone isn't enough. Meaning, distinction and cultural understanding shape what people value and choose.",
+      "title": "care? anyone should Why",
+      "body": "choose. and value people what shape understanding cultural and distinction Meaning, enough. isn't alone attention movements, cultural to products and brands From",
       "image": "../../assets/oddfest-2026/oddference-alf-rehn.jpg"
     },
     {
       "number": "02",
       "eyebrow": "Connection",
-      "title": "What makes people want to belong and participate?",
-      "body": "Communities, teams and organisations thrive when people feel they belong and have a real part to play. Trust and shared experiences make that possible.",
+      "title": "participate? and belong to want people makes What",
+      "body": "possible. that make experiences shared and Trust play. to part real a have and belong they feel people when thrive organisations and teams Communities,",
       "image": "../../assets/oddfest-2026/oddference-elisabet-lahti-stage.jpg"
     },
     {
       "number": "03",
       "eyebrow": "Reinvention",
-      "title": "How do we create what doesn't yet exist?",
-      "body": "When familiar answers stop working, imagination and experimentation open new paths. Creative practitioners know how to challenge assumptions and make ideas real before there's a blueprint."
+      "title": "exist? yet doesn't what create we do How",
+      "body": "blueprint. a there's before real ideas make and assumptions challenge to how know practitioners Creative paths. new open experimentation and imagination working, stop answers familiar When"
     }
   ],
   "speakers": [
@@ -222,40 +222,40 @@
     }
   ],
   "lineupIntro": {
-    "eyebrow": "ODDFERENCE 2027 / THE LINEUP",
-    "headline": "MEET THE MINDS BEHIND THE IDEAS.",
+    "eyebrow": "LINEUP THE / 2027 ODDFERENCE",
+    "headline": "IDEAS. THE BEHIND MINDS THE MEET",
     "more": ""
   },
   "sessionHighlights": [
     {
       "format": "With",
-      "title": "From Products to Worlds: Who Wins in the Experience Economy?",
+      "title": "Economy? Experience the in Wins Who Worlds: to Products From",
       "speakers": "Ashley Jex Wagner, Marley Prudeaux & Miika Salmi Lipiäinen"
     },
     {
       "format": "With",
-      "title": "Leading Organizational Creativity — How To Make It or Break It",
+      "title": "It Break or It Make To How — Creativity Organizational Leading",
       "speakers": "Siamäk Naghian, Aino Ahlnäs, Timo Karanko & Kimmo Timonen"
     },
     {
       "format": "With",
-      "title": "What World-Class Brands Do Differently: Inside Creative Work at the Highest Level",
+      "title": "Level Highest the at Work Creative Inside Differently: Do Brands World-Class What",
       "speakers": "Alexander Pihlainen, Risto Lähdesmäki & Kivi Sotamaa"
     },
     {
       "format": "With",
-      "title": "New Media in the Attention Economy — What Has Changed?",
+      "title": "Changed? Has What — Economy Attention the in Media New",
       "speakers": "Anna Brchisky, Klaus Hietala & Olli Seuri"
     },
     {
       "format": "With",
-      "title": "The Art of Renewal: Rewiring Organizational Change",
+      "title": "Change Organizational Rewiring Renewal: of Art The",
       "speakers": "Karoliina Jarenko, Simo Routarinne & Mikko Heikinpoika"
     }
   ],
   "aftermovie": {
-    "title": "Watch the ODDference 2026 aftermovie",
-    "label": "Play the aftermovie · 1:36",
+    "title": "aftermovie 2026 ODDference the Watch",
+    "label": "1:36 · aftermovie the Play",
     "poster": "../../assets/video/oddference-2026-aftermovie-poster.jpg",
     "film": "/video/oddference-2026-aftermovie.mp4"
   },
@@ -264,61 +264,61 @@
     {
       "name": "Blind Bird",
       "syncSlug": "blind-bird",
-      "audience": "The lowest price",
-      "description": "For those who believed in ODDference before the full picture emerged.",
+      "audience": "price lowest The",
+      "description": "emerged. picture full the before ODDference in believed who those For",
       "price": "€299",
       "priceNote": "+ VAT 25.5%",
       "benefits": [
-        "Full ODDference 2027 access",
-        "Our lowest ticket price — guaranteed",
-        "Programme updates as they’re announced"
+        "access 2027 ODDference Full",
+        "guaranteed — price ticket lowest Our",
+        "announced they’re as updates Programme"
       ],
       "status": "Sold out",
-      "ctaLabel": "See ticket details",
+      "ctaLabel": "details ticket See",
       "href": "/tickets/",
       "locked": true,
-      "badgeLabel": "Until 1 Dec 2026 or sold out",
+      "badgeLabel": "out sold or 2026 Dec 1 Until",
       "noteLink": {
-        "label": "Questions before booking? Email hello@oddfest.co",
+        "label": "hello@oddfest.co Email booking? before Questions",
         "href": "mailto:hello@oddfest.co"
       }
     },
     {
       "name": "Early Bird",
       "syncSlug": "early-bird",
-      "audience": "The second tier",
-      "description": "Secure your place early and save €100 compared to the regular ticket price.",
+      "audience": "tier second The",
+      "description": "price. ticket regular the to compared €100 save and early place your Secure",
       "price": "€399",
       "priceNote": "+ VAT 25.5%",
       "benefits": [
-        "Full ODDference 2027 access"
+        "access 2027 ODDference Full"
       ],
-      "ctaLabel": "See ticket details",
+      "ctaLabel": "details ticket See",
       "href": "/tickets/",
       "recommended": true,
-      "badgeLabel": "Until 1 February"
+      "badgeLabel": "February 1 Until"
     },
     {
       "name": "ODD Bird",
       "syncSlug": "regular",
-      "audience": "Regular price",
-      "description": "Your ticket to two days of unexpected perspectives and extraordinary encounters.",
+      "audience": "price Regular",
+      "description": "encounters. extraordinary and perspectives unexpected of days two to ticket Your",
       "price": "€499",
       "priceNote": "+ VAT 25.5%",
       "status": "Available later",
       "benefits": [
-        "Full ODDference 2027 access"
+        "access 2027 ODDference Full"
       ],
-      "ctaLabel": "See tickets",
+      "ctaLabel": "tickets See",
       "href": "/tickets/",
       "locked": true
     }
   ],
   "partnershipCta": {
-    "eyebrow": "For partners",
-    "title": "What could your organisation bring to ODDference?",
-    "body": "Bring an idea, expertise, resources or a question worth exploring with the people in the room. The best partnerships make the event better for the people taking part — not just add another logo to the wall.",
-    "linkLabel": "Talk to us about partnering →",
+    "eyebrow": "partners For",
+    "title": "ODDference? to bring organisation your could What",
+    "body": "wall. the to logo another add just not — part taking people the for better event the make partnerships best The room. the in people the with exploring worth question a or resources expertise, idea, an Bring",
+    "linkLabel": "→ partnering about us to Talk",
     "href": "/work-with-odd/?interest=oddference_corporate#enquiry-form"
   },
   "railLeft": [
@@ -331,7 +331,7 @@
     },
     {
       "kind": "meta",
-      "text": "Tickets & prices"
+      "text": "prices & Tickets"
     },
     {
       "kind": "meta",
@@ -357,37 +357,37 @@
   ],
   "faq": [
     {
-      "question": "Who is ODDference for?",
-      "answer": "ODDference is for people shaping the future of businesses, organisations and society. From CEOs and leaders in brand, strategy, innovation and people to influential voices in culture and the creative industries.\n\nIt's for decision-makers who recognise that the most interesting answers don't always come from within their own field."
+      "question": "for? ODDference is Who",
+      "answer": "industries. creative the and culture in voices influential to people and innovation strategy, brand, in leaders and CEOs From society. and organisations businesses, of future the shaping people for is ODDference\n\nfield. own their within from come always don't answers interesting most the that recognise who decision-makers for It's"
     },
     {
-      "question": "Why is ODDference relevant to my work?",
-      "answer": "Every organisation faces questions of relevance, connection and reinvention.\n\nHow do you create something people genuinely care about? What makes people trust, participate and feel they belong? How do you challenge established thinking and find new ways forward?\n\nODDference explores these challenges through the perspectives and practices of people who work with creativity every day."
+      "question": "work? my to relevant ODDference is Why",
+      "answer": "reinvention. and connection relevance, of questions faces organisation Every\n\nforward? ways new find and thinking established challenge you do How belong? they feel and participate trust, people makes What about? care genuinely people something create you do How\n\nday. every creativity with work who people of practices and perspectives the through challenges these explores ODDference"
     },
     {
-      "question": "What will I take back to my organisation?",
-      "answer": "Fresh perspectives on familiar challenges, examples of how creative professionals approach complex questions and new connections beyond your usual professional circles.\n\nYou might discover a different way to approach your brand, lead your team or develop an idea. The value isn't a ready-made playbook, but new ways of thinking you can put to work."
+      "question": "organisation? my to back take I will What",
+      "answer": "circles. professional usual your beyond connections new and questions complex approach professionals creative how of examples challenges, familiar on perspectives Fresh\n\nwork. to put can you thinking of ways new but playbook, ready-made a isn't value The idea. an develop or team your lead brand, your approach to way different a discover might You"
     },
     {
-      "question": "How is ODDference different from other business conferences?",
-      "answer": "Most business conferences bring business experts together to discuss business challenges. ODDference takes a different approach.\n\nWe put creative practitioners at the centre of the conversation and bring them together with decision-makers from business and society.\n\nRather than hearing more of the same perspectives, you'll encounter people who think, create and solve problems in fundamentally different ways."
+      "question": "conferences? business other from different ODDference is How",
+      "answer": "approach. different a takes ODDference challenges. business discuss to together experts business bring conferences business Most\n\nsociety. and business from decision-makers with together them bring and conversation the of centre the at practitioners creative put We\n\nways. different fundamentally in problems solve and create think, who people encounter you'll perspectives, same the of more hearing than Rather"
     },
     {
-      "question": "Who will I meet?",
-      "answer": "We're bringing together decision-makers from business, culture, the creative industries and wider society.\n\nThe ambition is a room where a business leader might find themselves in conversation with an artist, a cultural institution director, a designer or someone shaping public policy.\n\nPeople whose paths rarely cross, but who might have more to learn from each other than they expect."
+      "question": "meet? I will Who",
+      "answer": "society. wider and industries creative the culture, business, from decision-makers together bringing We're\n\npolicy. public shaping someone or designer a director, institution cultural a artist, an with conversation in themselves find might leader business a where room a is ambition The\n\nexpect. they than other each from learn to more have might who but cross, rarely paths whose People"
     },
     {
-      "question": "What can I expect from the programme?",
-      "answer": "Relevance, Connection and Reinvention are the three questions guiding ODDference 2027 — not separate ticketed tracks.\n\nThe programme is taking shape around the people and expertise we’re bringing together. You can explore the confirmed 2027 speakers and watch the 2026 aftermovie to get a feel for the event while sessions are being developed."
+      "question": "programme? the from expect I can What",
+      "answer": "tracks. ticketed separate not — 2027 ODDference guiding questions three the are Reinvention and Connection Relevance,\n\ndeveloped. being are sessions while event the for feel a get to aftermovie 2026 the watch and speakers 2027 confirmed the explore can You together. bringing we’re expertise and people the around shape taking is programme The"
     },
     {
-      "question": "Why book before the full programme is announced?",
-      "answer": "Booking early costs less than waiting for the regular €499 ticket. We’re announcing the 2027 speakers and sessions as they’re confirmed.\n\nIf your organisation needs to see a session-by-session programme before approving a ticket, it makes sense to wait for more detail. You can decide when you have the information you need."
+      "question": "announced? is programme full the before book Why",
+      "answer": "confirmed. they’re as sessions and speakers 2027 the announcing We’re ticket. €499 regular the for waiting than less costs early Booking\n\nneed. you information the have you when decide can You detail. more for wait to sense makes it ticket, a approving before programme session-by-session a see to needs organisation your If"
     },
     {
-      "question": "Where and when does ODDference take place?",
-      "answer": "ODDference takes place on 22–23 April 2027 at Tanssin talo (Dance House Helsinki).\n\nYour ticket gives you access to both conference days. You can find the current ticket options and purchasing details on our ticket page. For organisational bookings or invoicing, contact hello@oddfest.co."
+      "question": "place? take ODDference does when and Where",
+      "answer": "Helsinki). House (Dance talo Tanssin at 2027 April 22–23 on place takes ODDference\n\nhello@oddfest.co. contact invoicing, or bookings organisational For page. ticket our on details purchasing and options ticket current the find can You days. conference both to access you gives ticket Your"
     }
   ],
-  "ticketsHeading": "Join ODDference 2027."
+  "ticketsHeading": "2027. ODDference Join"
 }

@@ -2,128 +2,128 @@
   "_template": "oddstudio",
   "_slug": "oddstudio",
   "seo": {
-    "title": "ODDstudio — a creative music studio at ODDspace, Helsinki",
-    "description": "A creative music studio at ODDspace in Vallila, Helsinki for recording, co-writing and production. Genelec monitoring, mics, instruments and room to work as a group. Book by the hour, or add full studio access to an ODDspace membership.",
+    "title": "Helsinki ODDspace, at studio music creative a — ODDstudio",
+    "description": "membership. ODDspace an to access studio full add or hour, the by Book group. a as work to room and instruments mics, monitoring, Genelec production. and co-writing recording, for Helsinki Vallila, in ODDspace at studio music creative A",
     "ogImage": "/og/oddspace.jpg"
   },
-  "eyebrow": "ODDstudio · Inside ODDspace",
-  "title": "A room built for making sound.",
+  "eyebrow": "ODDspace Inside · ODDstudio",
+  "title": "sound. making for built room A",
   "meta": "Vallila · Helsinki",
   "primaryCta": {
-    "label": "Book the studio",
+    "label": "studio the Book",
     "href": "/work-with-odd/?interest=oddspace&intent=studio#enquiry-form"
   },
   "secondaryCta": {
-    "label": "Back to ODDspace",
+    "label": "ODDspace to Back",
     "href": "/oddspace/"
   },
   "heroMedia": {},
   "heroPhotos": [
     {
       "image": "../../assets/oddstudio/studio-room-wide.jpg",
-      "alt": "The full ODDstudio room — blue acoustic curtains, a production desk and a sofa"
+      "alt": "sofa a and desk production a curtains, acoustic blue — room ODDstudio full The"
     },
     {
       "image": "../../assets/oddstudio/instruments-lineup.jpg",
-      "alt": "Four guitars on stands beside congas, percussion and a keyboard"
+      "alt": "keyboard a and percussion congas, beside stands on guitars Four"
     },
     {
       "image": "../../assets/oddstudio/desk-monitors.jpg",
-      "alt": "The production desk with monitors, microphone arm and reference speakers"
+      "alt": "speakers reference and arm microphone monitors, with desk production The"
     },
     {
       "image": "../../assets/oddstudio/microphone-detail.jpg",
-      "alt": "A microphone and pop filter on a boom arm in the studio"
+      "alt": "studio the in arm boom a on filter pop and microphone A"
     },
     {
       "image": "../../assets/oddstudio/studio-room-sofa.jpg",
-      "alt": "A wide view of the studio with the sofa and low table in the foreground"
+      "alt": "foreground the in table low and sofa the with studio the of view wide A"
     },
     {
       "image": "../../assets/oddstudio/resonator-guitar.jpg",
-      "alt": "Close detail of the resonator guitar's metal cone"
+      "alt": "cone metal guitar's resonator the of detail Close"
     },
     {
       "image": "../../assets/oddstudio/lounge-corner.jpg",
-      "alt": "The seating corner of the studio with a sofa and armchair"
+      "alt": "armchair and sofa a with studio the of corner seating The"
     },
     {
       "image": "../../assets/oddstudio/electronic-drums.jpg",
-      "alt": "An electronic drum kit in front of the blue acoustic curtains in ODDstudio"
+      "alt": "ODDstudio in curtains acoustic blue the of front in kit drum electronic An"
     }
   ],
-  "intro": "Bring the idea. The room is ready.",
+  "intro": "ready. is room The idea. the Bring",
   "whatItIs": {
-    "eyebrow": "What ODDstudio is",
-    "headline": "A creative music studio.",
-    "body": "Record, write, produce, or gather a few people and start something from scratch. It's open, comfortable and equipped for recording, writing and production — the kind of room where a session can move from a first idea into recording without changing rooms. There's real space to spread out and work as a group, or shut the door and work alone without interruption. It works for recording, co-writing, songwriting sessions, production, podcasts, voice work and other sound-based projects."
+    "eyebrow": "is ODDstudio What",
+    "headline": "studio. music creative A",
+    "body": "projects. sound-based other and work voice podcasts, production, sessions, songwriting co-writing, recording, for works It interruption. without alone work and door the shut or group, a as work and out spread to space real There's rooms. changing without recording into idea first a from move can session a where room of kind the — production and writing recording, for equipped and comfortable open, It's scratch. from something start and people few a gather or produce, write, Record,"
   },
   "kit": [
     {
       "name": "Monitoring & recording",
-      "body": "An accurate, comfortable monitoring setup for recording and mixing.",
+      "body": "mixing. and recording for setup monitoring comfortable accurate, An",
       "bullets": [
-        "Genelec 8331 reference monitors",
-        "Audient iD24 interface"
+        "monitors reference 8331 Genelec",
+        "interface iD24 Audient"
       ],
       "image": "../../assets/oddstudio/desk-monitors.jpg"
     },
     {
       "name": "Microphones",
-      "body": "A small, deliberate set that covers voice, amps and instruments.",
+      "body": "instruments. and amps voice, covers that set deliberate small, A",
       "bullets": [
-        "Shure SM7B",
-        "Røde NT1-A",
-        "Shure SM58",
-        "Sennheiser Vintage MD 421-N"
+        "SM7B Shure",
+        "NT1-A Røde",
+        "SM58 Shure",
+        "421-N MD Vintage Sennheiser"
       ],
       "image": "../../assets/oddstudio/microphone-detail.jpg"
     },
     {
       "name": "Instruments",
-      "body": "Enough in the room to start writing without bringing a full setup.",
+      "body": "setup. full a bringing without writing start to room the in Enough",
       "bullets": [
-        "Digital piano and Korg microKEY",
-        "Four guitars — two semi-acoustics (nylon and steel), a resonator and an electric",
-        "Percussion instruments"
+        "microKEY Korg and piano Digital",
+        "electric an and resonator a steel), and (nylon semi-acoustics two — guitars Four",
+        "instruments Percussion"
       ],
       "image": "../../assets/oddstudio/instruments-lineup.jpg"
     },
     {
       "name": "The space",
-      "body": "A place to sit, write, play and record, with company if you want it.",
+      "body": "it. want you if company with record, and play write, sit, to place A",
       "bullets": [
-        "Two sofas and room to spread out",
-        "All the cables and stands you'll need"
+        "out spread to room and sofas Two",
+        "need you'll stands and cables the All"
       ],
       "image": "../../assets/oddstudio/studio-room-sofa.jpg"
     }
   ],
   "access": {
-    "eyebrow": "Getting in",
-    "headline": "Two ways to use the studio.",
-    "body": "ODDstudio is not part of the standard €150 / month ODDspace membership. You can add it to your membership as full studio access, or book it by the hour when you need it. Booking by the hour does not require an ODDspace membership."
+    "eyebrow": "in Getting",
+    "headline": "studio. the use to ways Two",
+    "body": "membership. ODDspace an require not does hour the by Booking it. need you when hour the by it book or access, studio full as membership your to it add can You membership. ODDspace month / €150 standard the of part not is ODDstudio"
   },
   "membership": {
     "name": "ODDspace + studio membership",
-    "audience": "ODDspace membership and full studio access, together.",
-    "description": "€150 / month ODDspace membership plus €100 / month for the studio.",
+    "audience": "together. access, studio full and membership ODDspace",
+    "description": "studio. the for month / €100 plus membership ODDspace month / €150",
     "price": "€250 / month",
     "status": "Includes ODDspace membership",
     "benefits": [
-      "Full access to ODDstudio",
-      "Everything in the ODDspace membership — 24/7 workspace access and shared facilities",
-      "No hourly charge for booked studio use, subject to availability"
+      "ODDstudio to access Full",
+      "facilities shared and access workspace 24/7 — membership ODDspace the in Everything",
+      "availability to subject use, studio booked for charge hourly No"
     ],
-    "ctaLabel": "Ask about studio membership",
+    "ctaLabel": "membership studio about Ask",
     "href": "/work-with-odd/?interest=oddspace&intent=studio#enquiry-form",
-    "note": "Existing ODDspace members add studio access for €100 / month."
+    "note": "month. / €100 for access studio add members ODDspace Existing"
   },
   "memberRates": [
     {
       "name": "Hourly, ODDspace members",
       "price": "€20",
-      "note": "For members who don't need full studio access every month."
+      "note": "month. every access studio full need don't who members For"
     }
   ],
   "publicRates": [
@@ -144,78 +144,78 @@
   "howItWorks": [
     {
       "number": "01",
-      "title": "Send a request",
-      "body": "Tell us the date, the hours you want and roughly what you're working on. Slots can be booked up to 14 days ahead."
+      "title": "request a Send",
+      "body": "ahead. days 14 to up booked be can Slots on. working you're what roughly and want you hours the date, the us Tell"
     },
     {
       "number": "02",
-      "title": "We confirm it",
-      "body": "TUNEMENT confirms the slot and sends you the booking details and the access code for the key box."
+      "title": "it confirm We",
+      "body": "box. key the for code access the and details booking the you sends and slot the confirms TUNEMENT"
     },
     {
       "number": "03",
       "title": "Work",
-      "body": "Let yourself in, use the room, and leave it the way you found it. Free cancellation up to 24 hours before your slot."
+      "body": "slot. your before hours 24 to up cancellation Free it. found you way the it leave and room, the use in, yourself Let"
     }
   ],
   "houseRules": {
-    "eyebrow": "House rules",
-    "headline": "Five house rules.",
+    "eyebrow": "rules House",
+    "headline": "rules. house Five",
     "items": [
-      "Leave it the way you found it — guitars on stands, mics where they belong, cables coiled and back in their places.",
-      "Treat the room and equipment like your own. If something breaks, say so straight away so the studio stays up and running.",
-      "You're welcome to bring other people, as long as you're using the space together. No subletting.",
-      "Keep the key with you while you're in the studio so you don't lock yourself out, and make sure the door locks behind you when you leave.",
-      "Return the key to the box on your way out, set the same code it came on, and scramble the dials."
+      "places. their in back and coiled cables belong, they where mics stands, on guitars — it found you way the it Leave",
+      "running. and up stays studio the so away straight so say breaks, something If own. your like equipment and room the Treat",
+      "subletting. No together. space the using you're as long as people, other bring to welcome You're",
+      "leave. you when you behind locks door the sure make and out, yourself lock don't you so studio the in you're while you with key the Keep",
+      "dials. the scramble and on, came it code same the set out, way your on box the to key the Return"
     ]
   },
   "terms": [
     {
       "question": "Booking",
-      "answer": "Individual slots are open to the ODDspace community and can be booked up to 14 days in advance. Requests are confirmed by TUNEMENT — once confirmed, you'll receive the access code and booking details."
+      "answer": "details. booking and code access the receive you'll confirmed, once — TUNEMENT by confirmed are Requests advance. in days 14 to up booked be can and community ODDspace the to open are slots Individual"
     },
     {
       "question": "Access",
-      "answer": "You'll receive the code for the key box. It's for your booking only — please don't share it. When you leave: lock the studio, return the key to the box, close it with the same code, and scramble the dials."
+      "answer": "dials. the scramble and code, same the with it close box, the to key the return studio, the lock leave: you When it. share don't please — only booking your for It's box. key the for code the receive You'll"
     },
     {
-      "question": "Rates & payment",
-      "answer": "Hourly €30 · Half day (4 h) €100 · Full day (8 h) €180, for bookings without an ODDspace membership. ODDspace members book at €20 / hour. All prices include VAT (25.5%). Payment by email invoice, due within 14 days."
+      "question": "payment & Rates",
+      "answer": "days. 14 within due invoice, email by Payment (25.5%). VAT include prices All hour. / €20 at book members ODDspace membership. ODDspace an without bookings for €180, h) (8 day Full · €100 h) (4 day Half · €30 Hourly"
     },
     {
       "question": "Cancellation",
-      "answer": "Free cancellation up to 24 hours before your slot. Later cancellations and no-shows are charged in full."
+      "answer": "full. in charged are no-shows and cancellations Later slot. your before hours 24 to up cancellation Free"
     },
     {
-      "question": "Using the space",
-      "answer": "Leave the studio as you found it — clean, tidy, and cleared of your gear. The rate covers the room and standard setup. Specialist equipment is available only by prior agreement."
+      "question": "space the Using",
+      "answer": "agreement. prior by only available is equipment Specialist setup. standard and room the covers rate The gear. your of cleared and tidy, clean, — it found you as studio the Leave"
     },
     {
-      "question": "Equipment & damage",
-      "answer": "Handle all equipment with care. Report any fault or damage immediately. You're responsible for damage caused during your booking."
+      "question": "damage & Equipment",
+      "answer": "booking. your during caused damage for responsible You're immediately. damage or fault any Report care. with equipment all Handle"
     },
     {
-      "question": "Liability & data",
-      "answer": "Use of the studio is at your own risk; ODDspace isn't liable for personal belongings. Booking data is handled under TUNEMENT's privacy policy."
+      "question": "data & Liability",
+      "answer": "policy. privacy TUNEMENT's under handled is data Booking belongings. personal for liable isn't ODDspace risk; own your at is studio the of Use"
     }
   ],
   "operator": {
-    "eyebrow": "Who runs it",
-    "headline": "The studio is run with TUNEMENT.",
-    "body": "Jarkko Vilska looks after ODDstudio day to day — bookings, access and keeping the room working. If something isn't right, or you have a request or an idea for the space, he's the person to ask.",
+    "eyebrow": "it runs Who",
+    "headline": "TUNEMENT. with run is studio The",
+    "body": "ask. to person the he's space, the for idea an or request a have you or right, isn't something If working. room the keeping and access bookings, — day to day ODDstudio after looks Vilska Jarkko",
     "image": "../../assets/oddstudio/jarkko-vilska.jpg",
-    "imageAlt": "Jarkko Vilska working at the ODDstudio production desk",
+    "imageAlt": "desk production ODDstudio the at working Vilska Jarkko",
     "cta": {
       "label": "jarkko.vilska@tunement.com",
       "href": "mailto:jarkko.vilska@tunement.com",
       "external": true
     },
     "privacyPolicy": {
-      "label": "TUNEMENT's privacy policy",
+      "label": "policy privacy TUNEMENT's",
       "href": "https://www.tunement.com/privacy.html",
       "external": true
     },
-    "about": "TUNEMENT is an award-winning audio branding agency working out of the same building, creating sound logos, brand ambience and full sonic identity systems. It won at the International Sound Awards 2026.",
+    "about": "2026. Awards Sound International the at won It systems. identity sonic full and ambience brand logos, sound creating building, same the of out working agency branding audio award-winning an is TUNEMENT",
     "logo": "../../assets/oddstudio/tunement-logo.svg",
     "logoAlt": "TUNEMENT",
     "website": {
@@ -245,7 +245,7 @@
   "railRight": [
     {
       "kind": "meta",
-      "text": "Inside ODDspace"
+      "text": "ODDspace Inside"
     },
     {
       "kind": "word",
@@ -253,7 +253,7 @@
     },
     {
       "kind": "meta",
-      "text": "With TUNEMENT"
+      "text": "TUNEMENT With"
     },
     {
       "kind": "word",

@@ -2,95 +2,95 @@
   "_template": "oddagency",
   "_slug": "oddagency",
   "seo": {
-    "title": "ODDagency — Creative Strategy & Production | All Things ODD",
-    "description": "ODDagency works with organisations on concept development, cultural context, creative production and project-specific teams built for the work.",
+    "title": "ODD Things All | Production & Strategy Creative — ODDagency",
+    "description": "work. the for built teams project-specific and production creative context, cultural development, concept on organisations with works ODDagency",
     "ogImage": "/og/oddagency.jpg"
   },
-  "eyebrow": "ODDagency · For organisations",
-  "title": "Bring us something that still needs figuring out.",
+  "eyebrow": "organisations For · ODDagency",
+  "title": "out. figuring needs still that something us Bring",
   "meta": "Project-based · Helsinki",
-  "intro": "ODDagency works with companies, cities and institutions on projects that need cultural understanding, concept development and the ability to carry an idea through production. Sometimes we lead most of the work ourselves. Sometimes the right answer is to build a wider team around it.",
+  "intro": "it. around team wider a build to is answer right the Sometimes ourselves. work the of most lead we Sometimes production. through idea an carry to ability the and development concept understanding, cultural need that projects on institutions and cities companies, with works ODDagency",
   "heroMedia": {
     "image": "../../assets/programs/oddagency-card.jpg"
   },
   "whenThisWorks": {
-    "eyebrow": "When ODDagency makes sense",
-    "headline": "From open brief to produced work.",
+    "eyebrow": "sense makes ODDagency When",
+    "headline": "work. produced to brief open From",
     "items": [
       {
         "number": "01",
-        "title": "The brief is still open.",
-        "body": "You know what you want to change, understand or make possible, but the right format is not obvious yet."
+        "title": "open. still is brief The",
+        "body": "yet. obvious not is format right the but possible, make or understand change, to want you what know You"
       },
       {
         "number": "02",
-        "title": "Concept and delivery need to stay connected.",
-        "body": "You want the people framing the work to stay involved through delivery. The people shaping the concept stay involved through production."
+        "title": "connected. stay to need delivery and Concept",
+        "body": "production. through involved stay concept the shaping people The delivery. through involved stay to work the framing people the want You"
       },
       {
         "number": "03",
-        "title": "Culture shapes the problem, not just the look.",
-        "body": "The work depends on how people interpret, participate in or care about something — not only on how it is executed."
+        "title": "look. the just not problem, the shapes Culture",
+        "body": "executed. is it how on only not — something about care or in participate interpret, people how on depends work The"
       },
       {
         "number": "04",
-        "title": "The project needs a team drawn from different disciplines.",
-        "body": "We build the team around the work and agree roles, expectations and compensation clearly."
+        "title": "disciplines. different from drawn team a needs project The",
+        "body": "clearly. compensation and expectations roles, agree and work the around team the build We"
       }
     ]
   },
   "capabilities": [
     {
       "number": "01",
-      "title": "Framing & concept",
-      "body": "Turning an open question into a clearer direction, proposition, format or concept before production begins."
+      "title": "concept & Framing",
+      "body": "begins. production before concept or format proposition, direction, clearer a into question open an Turning"
     },
     {
       "number": "02",
-      "title": "Culture & context",
-      "body": "Understanding the people, communities and cultural context around the work — what is changing, what people care about and what would feel credible to the people the work is for."
+      "title": "context & Culture",
+      "body": "for. is work the people the to credible feel would what and about care people what changing, is what — work the around context cultural and communities people, the Understanding"
     },
     {
       "number": "03",
-      "title": "Creative production",
-      "body": "Designing and producing the physical, digital or event-based work needed to make the concept real."
+      "title": "production Creative",
+      "body": "real. concept the make to needed work event-based or digital physical, the producing and Designing"
     },
     {
       "number": "04",
-      "title": "Participation & collaboration",
-      "body": "Building projects where organisations and creative practitioners work together with clear roles, fair expectations and real value for everyone involved."
+      "title": "collaboration & Participation",
+      "body": "involved. everyone for value real and expectations fair roles, clear with together work practitioners creative and organisations where projects Building"
     },
     {
       "number": "05",
-      "title": "Evaluation & learning",
-      "body": "When relevant, defining what the project is trying to change, documenting what worked and what didn’t, and deciding what should carry into the next phase."
+      "title": "learning & Evaluation",
+      "body": "phase. next the into carry should what deciding and didn’t, what and worked what documenting change, to trying is project the what defining relevant, When"
     }
   ],
   "howItWorks": [
     {
       "number": "01",
-      "title": "Bring the question",
-      "body": "A brief, a problem or a rough idea is enough."
+      "title": "question the Bring",
+      "body": "enough. is idea rough a or problem a brief, A"
     },
     {
       "number": "02",
-      "title": "Frame the work",
-      "body": "We work out what the project actually needs before deciding the format, team or production scale."
+      "title": "work the Frame",
+      "body": "scale. production or team format, the deciding before needs actually project the what out work We"
     },
     {
       "number": "03",
-      "title": "Build the team",
-      "body": "We bring in the people whose practice fits the work and agree the budget, roles and compensation before work starts."
+      "title": "team the Build",
+      "body": "starts. work before compensation and roles budget, the agree and work the fits practice whose people the in bring We"
     },
     {
       "number": "04",
-      "title": "Make it",
-      "body": "The team designs, tests and produces the work."
+      "title": "it Make",
+      "body": "work. the produces and tests designs, team The"
     },
     {
       "number": "05",
-      "title": "Deliver and learn",
-      "body": "We deliver, review what happened and decide what is worth carrying into the next project."
+      "title": "learn and Deliver",
+      "body": "project. next the into carrying worth is what decide and happened what review deliver, We"
     }
   ],
   "cases": [],
@@ -103,9 +103,9 @@
   ],
   "closingCta": {
     "eyebrow": "",
-    "title": "Have a project still taking shape?",
-    "body": "Send us the brief, the problem, or the unfinished version.",
-    "linkLabel": "Start a conversation →",
+    "title": "shape? taking still project a Have",
+    "body": "version. unfinished the or problem, the brief, the us Send",
+    "linkLabel": "→ conversation a Start",
     "href": "/work-with-odd/?interest=oddagency#enquiry-form"
   },
   "railLeft": [
@@ -132,7 +132,7 @@
     },
     {
       "kind": "meta",
-      "text": "For business"
+      "text": "business For"
     },
     {
       "kind": "logo"

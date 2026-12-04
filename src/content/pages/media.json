@@ -1,19 +1,19 @@
 {
   "_template": "media",
   "seo": {
-    "title": "ODD Media & Press | All Things ODD",
-    "description": "Official information about ODD for press and media use — boilerplate description, key facts, press photos, video, logos, past press releases and press contact details."
+    "title": "ODD Things All | Press & Media ODD",
+    "description": "details. contact press and releases press past logos, video, photos, press facts, key description, boilerplate — use media and press for ODD about information Official"
   },
   "eyebrow": "Media",
-  "title": "Press & media resources.",
-  "intro": "Official facts, boilerplate, photos, video, logos and press contacts for anyone covering ODD.",
+  "title": "resources. media & Press",
+  "intro": "ODD. covering anyone for contacts press and logos video, photos, boilerplate, facts, Official",
   "jumpLinks": [
     {
-      "label": "About ODD",
+      "label": "ODD About",
       "href": "#about-odd"
     },
     {
-      "label": "Media bank",
+      "label": "bank Media",
       "href": "#media-bank"
     },
     {
@@ -21,41 +21,41 @@
       "href": "#archive"
     },
     {
-      "label": "Press contact",
+      "label": "contact Press",
       "href": "#press-contact"
     }
   ],
   "boilerplate": {
     "eyebrow": "Boilerplate",
-    "headline": "ODD in one paragraph.",
-    "body": "ODD is a Helsinki-born initiative working to strengthen creative and cultural work and bring creative and cultural expertise closer to business and wider society. Its current work includes ODDfest, Helsinki's creative week of independently made events across the city; ODDference, a conference where creative expertise meets business and society; ODDspace, a year-round workspace, studio and event venue in Vallila; and projects and partnerships with organisations. ODD is operated by New Nordic Way rf, a Finnish non-profit association based in Helsinki.",
+    "headline": "paragraph. one in ODD",
+    "body": "Helsinki. in based association non-profit Finnish a rf, Way Nordic New by operated is ODD organisations. with partnerships and projects and Vallila; in venue event and studio workspace, year-round a ODDspace, society; and business meets expertise creative where conference a ODDference, city; the across events made independently of week creative Helsinki's ODDfest, includes work current Its society. wider and business to closer expertise cultural and creative bring and work cultural and creative strengthen to working initiative Helsinki-born a is ODD",
     "keyFacts": [
       {
-        "label": "Based in",
+        "label": "in Based",
         "value": "Helsinki, Finland"
       },
       {
-        "label": "Operated by",
+        "label": "by Operated",
         "value": "New Nordic Way rf"
       },
       {
-        "label": "Main activities",
+        "label": "activities Main",
         "value": "ODDfest · ODDference · ODDspace · Work with ODD"
       }
     ]
   },
   "background": [
     {
-      "title": "ODDfest 2026 — Thank you",
-      "description": "The thank-you page and credits for everyone who co-created ODDfest 2026.",
+      "title": "you Thank — 2026 ODDfest",
+      "description": "2026. ODDfest co-created who everyone for credits and page thank-you The",
       "href": "/oddfest-2026/"
     }
   ],
   "mediaBank": {
-    "eyebrow": "Media bank",
-    "title": "Photos, video and logos.",
+    "eyebrow": "bank Media",
+    "title": "logos. and video Photos,",
     "logos": {
-      "note": "Wordmarks only. For the complete approved kit — including dark and light variants — see the full logo folder below.",
+      "note": "below. folder logo full the see — variants light and dark including — kit approved complete the For only. Wordmarks",
       "items": [
         {
           "name": "ODD mark",
@@ -79,14 +79,14 @@
         }
       ],
       "driveLink": {
-        "title": "Full logo kit",
-        "description": "Google Drive",
+        "title": "kit logo Full",
+        "description": "Drive Google",
         "href": "https://drive.google.com/drive/folders/12zlmz0BqDUkOE5cLeM8moLx3EcLaW67I?usp=sharing"
       }
     },
     "photos": [
       {
-        "title": "ODDfest 2026 Photobank",
+        "title": "Photobank 2026 ODDfest",
         "type": "Photos",
         "year": "2026",
         "description": "Flickr",
@@ -94,7 +94,7 @@
         "usageNote": "Editorial use — credit \"ODDfest / photographer's name\"."
       },
       {
-        "title": "ODDfest 2025 Photobank",
+        "title": "Photobank 2025 ODDfest",
         "type": "Photos",
         "year": "2025",
         "description": "Flickr",
@@ -104,28 +104,28 @@
     ],
     "video": [
       {
-        "title": "ODDfest 2026 thank-you film — 9:16",
+        "title": "9:16 — film thank-you 2026 ODDfest",
         "type": "Video",
         "year": "2026",
-        "description": "87 s · MP4 · vertical, for Reels, TikTok and Stories",
+        "description": "Stories and TikTok Reels, for vertical, · MP4 · s 87",
         "href": "/video/oddfest-2026-thank-you-9x16.mp4"
       },
       {
-        "title": "ODDfest 2026 thank-you film — 4:5",
+        "title": "4:5 — film thank-you 2026 ODDfest",
         "type": "Video",
         "year": "2026",
-        "description": "87 s · MP4 · for the Instagram and LinkedIn feed",
+        "description": "feed LinkedIn and Instagram the for · MP4 · s 87",
         "href": "/video/oddfest-2026-thank-you-4x5.mp4"
       },
       {
-        "title": "ODDfest 2026 thank-you film — 16:9",
+        "title": "16:9 — film thank-you 2026 ODDfest",
         "type": "Video",
         "year": "2026",
-        "description": "87 s · MP4 · widescreen, for YouTube and embeds",
+        "description": "embeds and YouTube for widescreen, · MP4 · s 87",
         "href": "/video/oddfest-2026-thank-you-16x9.mp4"
       },
       {
-        "title": "ODDfest 2025 Aftermovie",
+        "title": "Aftermovie 2025 ODDfest",
         "type": "Video",
         "year": "2025",
         "description": "YouTube",
@@ -138,15 +138,15 @@
       "year": "2026",
       "items": [
         {
-          "title": "ODDfest 2026 press release (FI)",
+          "title": "(FI) release press 2026 ODDfest",
           "type": "Press release",
           "date": "June 9, 2026",
           "href": "https://docs.google.com/document/d/101UDyCFxqV8pvFsVIs3PP_hsK-vY-bXV/edit?usp=sharing&ouid=105453556049928542928&rtpof=true&sd=true"
         },
         {
-          "title": "ODDfest 2026 — dates, theme and venues",
+          "title": "venues and theme dates, — 2026 ODDfest",
           "type": "Event record",
-          "description": "ODDfest Fri–Sat, June 12–13, 2026 · ODDference Thu–Fri, June 11–12, 2026 · Creative Week Mon–Sun, June 8–14, 2026. Theme: \"Bravery\". Venues: Lasipalatsi, Kulttuurikasarmi, Tavastia Club, Semifinal, Kamppi Chapel, Vanha Ylioppilastalo. Programme curators: Minna Tervamäki, Suvi Honkanen, Otto Kylmälä, Pihla Viitala, Johanna Oras, Jonas Verwijnen, Ukko-Pekka Itäpelto, Emmi Kärnä, Karoliina Jarenko, Elisabet Lahti.",
+          "description": "Lahti. Elisabet Jarenko, Karoliina Kärnä, Emmi Itäpelto, Ukko-Pekka Verwijnen, Jonas Oras, Johanna Viitala, Pihla Kylmälä, Otto Honkanen, Suvi Tervamäki, Minna curators: Programme Ylioppilastalo. Vanha Chapel, Kamppi Semifinal, Club, Tavastia Kulttuurikasarmi, Lasipalatsi, Venues: \"Bravery\". Theme: 2026. 8–14, June Mon–Sun, Week Creative · 2026 11–12, June Thu–Fri, ODDference · 2026 12–13, June Fri–Sat, ODDfest",
           "href": "https://docs.google.com/document/d/101UDyCFxqV8pvFsVIs3PP_hsK-vY-bXV/edit?usp=sharing&ouid=105453556049928542928&rtpof=true&sd=true"
         }
       ]
@@ -155,9 +155,9 @@
       "year": "2025",
       "items": [
         {
-          "title": "ODDfest 2025 Impact Report",
+          "title": "Report Impact 2025 ODDfest",
           "type": "Impact report",
-          "description": "The first ODDfest, in numbers: 2,600 attendees (1,900+ signups), 83 sessions across 8 stages, 150+ speakers and artists (20+ nationalities), 350+ contributors, €400K direct economic impact (€320K invested into the creative economy), 20+ collaborative projects sparked within two months, 1M total audience reach across 20+ countries.",
+          "description": "countries. 20+ across reach audience total 1M months, two within sparked projects collaborative 20+ economy), creative the into invested (€320K impact economic direct €400K contributors, 350+ nationalities), (20+ artists and speakers 150+ stages, 8 across sessions 83 signups), (1,900+ attendees 2,600 numbers: in ODDfest, first The",
           "href": "https://issuu.com/oddfest/docs/oddfest_2025_impact_report?fr=xKAE9_zU1NQ"
         }
       ]
@@ -167,15 +167,15 @@
     "active": false
   },
   "pressContact": {
-    "eyebrow": "Press contact",
-    "title": "Need something for a story?",
-    "body": "For interviews, comments, additional material or help finding the right person, get in touch.",
+    "eyebrow": "contact Press",
+    "title": "story? a for something Need",
+    "body": "touch. in get person, right the finding help or material additional comments, interviews, For",
     "name": "Ronny Eriksson",
     "role": "Partnerships & Press, ODD",
     "email": "ronny@oddfest.co"
   },
   "followSocial": {
-    "title": "Follow ODD",
-    "body": "News, programme announcements and new projects across ODD."
+    "title": "ODD Follow",
+    "body": "ODD. across projects new and announcements programme News,"
   }
 }

@@ -1,111 +1,111 @@
 {
   "_template": "legal",
   "seo": {
-    "title": "Invoicing — New Nordic Way rf",
-    "description": "E-invoice address, operator and Business ID for New Nordic Way rf, the non-profit behind ODD, plus where to send PDF and paper invoices."
+    "title": "rf Way Nordic New — Invoicing",
+    "description": "invoices. paper and PDF send to where plus ODD, behind non-profit the rf, Way Nordic New for ID Business and operator address, E-invoice"
   },
-  "eyebrow": "New Nordic Way rf · Verkkolaskutus",
-  "title": "How to invoice us",
+  "eyebrow": "Verkkolaskutus · rf Way Nordic New",
+  "title": "us invoice to How",
   "lastUpdated": "24 October 2026",
-  "intro": "E-invoice first, PDF by email if you cannot, and paper only as a last resort. The details most invoicing systems ask for are on this page, with the Finnish term beside each one so you can copy it straight in.",
+  "intro": "in. straight it copy can you so one each beside term Finnish the with page, this on are for ask systems invoicing most details The resort. last a as only paper and cannot, you if email by PDF first, E-invoice",
   "sections": [
     {
       "title": "E-invoice",
       "body": [
-        "The quickest way to get paid. Send it here."
+        "here. it Send paid. get to way quickest The"
       ],
       "faq": [
         {
-          "q": "Recipient · Vastaanottaja",
+          "q": "Vastaanottaja · Recipient",
           "a": [
-            "New Nordic Way rf"
+            "rf Way Nordic New"
           ]
         },
         {
-          "q": "Business ID · Y-tunnus",
+          "q": "Y-tunnus · ID Business",
           "a": [
             "3406363-2"
           ]
         },
         {
-          "q": "E-invoice address · Verkkolaskuosoite",
+          "q": "Verkkolaskuosoite · address E-invoice",
           "a": [
             "003734063632"
           ]
         },
         {
-          "q": "Operator · Operaattori",
+          "q": "Operaattori · Operator",
           "a": [
-            "Maventa, 003721291126"
+            "003721291126 Maventa,"
           ]
         },
         {
-          "q": "Sending through a bank · Pankkiverkosta lähetettäessä",
+          "q": "lähetettäessä Pankkiverkosta · bank a through Sending",
           "a": [
-            "Operator ID DABAFIHH. Use it only if your software can't send to Maventa directly."
+            "directly. Maventa to send can't software your if only it Use DABAFIHH. ID Operator"
           ]
         }
       ]
     },
     {
-      "title": "PDF by email",
+      "title": "email by PDF",
       "body": [
-        "Can't send e-invoices? Email the invoice as a PDF to our scanning service. A machine reads this inbox, not a person, so send invoices and nothing else."
+        "else. nothing and invoices send so person, a not inbox, this reads machine A service. scanning our to PDF a as invoice the Email e-invoices? send Can't"
       ],
       "faq": [
         {
-          "q": "Email address · Sähköpostilaskun osoite",
+          "q": "osoite Sähköpostilaskun · address Email",
           "a": [
             "34063632@scan.netvisor.fi"
           ]
         },
         {
-          "q": "Before you hit send",
+          "q": "send hit you Before",
           "a": [
-            "One invoice per PDF, with any attachment pages inside the same file. Several invoices in one email is fine, as long as each file has its own name.",
-            "Use a standard PDF (version 1.3 or newer), not password-protected, with pages no larger than A4.",
-            "Name files with plain letters and numbers, a–z, A–Z and 0–9. No spaces, no special characters.",
-            "Keep the whole email under 5 MB."
+            "name. own its has file each as long as fine, is email one in invoices Several file. same the inside pages attachment any with PDF, per invoice One",
+            "A4. than larger no pages with password-protected, not newer), or 1.3 (version PDF standard a Use",
+            "characters. special no spaces, No 0–9. and A–Z a–z, numbers, and letters plain with files Name",
+            "MB. 5 under email whole the Keep"
           ]
         }
       ]
     },
     {
-      "title": "Paper invoice",
+      "title": "invoice Paper",
       "body": [
-        "If paper is the only way, post it to our scanning service, with the full address on both the invoice and the envelope. Invoices sent to any other address, our visiting address included, won't reach our accounts."
+        "accounts. our reach won't included, address visiting our address, other any to sent Invoices envelope. the and invoice the both on address full the with service, scanning our to it post way, only the is paper If"
       ],
       "faq": [
         {
-          "q": "Postal address · Postiosoite",
+          "q": "Postiosoite · address Postal",
           "a": [
-            "New Nordic Way rf",
+            "rf Way Nordic New",
             "34063632",
-            "PL 100",
-            "80020 Kollektor Scan"
+            "100 PL",
+            "Scan Kollektor 80020"
           ]
         },
         {
-          "q": "Good to know",
+          "q": "know to Good",
           "a": [
-            "Send invoices only. Everything posted here is read straight into our accounts, so receipts, gifts, cards and tickets never reach a person.",
-            "Black text on white scans best. No staples."
+            "person. a reach never tickets and cards gifts, receipts, so accounts, our into straight read is here posted Everything only. invoices Send",
+            "staples. No best. scans white on text Black"
           ]
         }
       ]
     },
     {
-      "title": "What every invoice needs",
+      "title": "needs invoice every What",
       "body": [
-        "Your company name and Business ID or VAT number, the invoice date and number, what the invoice is for, the amount and the VAT, your bank account and the payment terms.",
-        "Missing information may delay payment or require us to ask for a corrected invoice."
+        "terms. payment the and account bank your VAT, the and amount the for, is invoice the what number, and date invoice the number, VAT or ID Business and name company Your",
+        "invoice. corrected a for ask to us require or payment delay may information Missing"
       ]
     }
   ],
   "contact": {
-    "title": "Questions about an invoice",
+    "title": "invoice an about Questions",
     "body": [
-      "For payment questions or corrections, email hello@oddfest.co."
+      "hello@oddfest.co. email corrections, or questions payment For"
     ],
     "name": "New Nordic Way rf",
     "email": "hello@oddfest.co",

@@ -1,64 +1,64 @@
 {
   "_template": "legal",
   "seo": {
-    "title": "Ticket terms — ODDference 2027",
-    "description": "What you agree to when you buy an ODDference 2027 ticket: what the ticket includes, transfers, programme changes, photography and who you are buying from.",
+    "title": "2027 ODDference — terms Ticket",
+    "description": "from. buying are you who and photography changes, programme transfers, includes, ticket the what ticket: 2027 ODDference an buy you when to agree you What",
     "ogImage": "/og/oddference.jpg"
   },
-  "eyebrow": "ODDference 2027 · Tickets",
-  "title": "Ticket terms",
+  "eyebrow": "Tickets · 2027 ODDference",
+  "title": "terms Ticket",
   "lastUpdated": "2 December 2026",
-  "intro": "These terms explain what your ODDference 2027 ticket includes, how transfers work, what happens if the programme changes, and the basic rules for attending.",
+  "intro": "attending. for rules basic the and changes, programme the if happens what work, transfers how includes, ticket 2027 ODDference your what explain terms These",
   "sections": [
     {
-      "title": "Who you're buying from",
+      "title": "from buying you're Who",
       "body": [
-        "New Nordic Way rf, a Finnish non-profit association based in Helsinki, Business ID 3406363-2. New Nordic Way rf operates ODD and produces ODDference.",
-        "Questions about anything here go to hello@oddfest.co."
+        "ODDference. produces and ODD operates rf Way Nordic New 3406363-2. ID Business Helsinki, in based association non-profit Finnish a rf, Way Nordic New",
+        "hello@oddfest.co. to go here anything about Questions"
       ]
     },
     {
-      "title": "What you get",
+      "title": "get you What",
       "body": [
-        "One ticket gets one person into ODDference 2027, on Thursday 22 and Friday 23 April 2027 at Tanssin talo, Helsinki. What each tier includes is listed on the ticket page when you buy.",
-        "Prices are shown without VAT. VAT at 25.5% is added and shown before you pay. You pay by card through Stripe when you order, up to 10 tickets per order. If you need an invoice instead, choose Request an invoice at checkout and we email you one.",
-        "Right after you pay you get a confirmation email with your confirmation code and your receipt. Paying as a company? Add your company details at checkout and they go on the receipt. Your official ticket and event info follow by email no later than one month before the event."
+        "buy. you when page ticket the on listed is includes tier each What Helsinki. talo, Tanssin at 2027 April 23 Friday and 22 Thursday on 2027, ODDference into person one gets ticket One",
+        "one. you email we and checkout at invoice an Request choose instead, invoice an need you If order. per tickets 10 to up order, you when Stripe through card by pay You pay. you before shown and added is 25.5% at VAT VAT. without shown are Prices",
+        "event. the before month one than later no email by follow info event and ticket official Your receipt. the on go they and checkout at details company your Add company? a as Paying receipt. your and code confirmation your with email confirmation a get you pay you after Right"
       ]
     },
     {
-      "title": "The programme",
+      "title": "programme The",
       "body": [
-        "Blind Bird is sold before the programme is confirmed, which is why it is the lowest price. Ticket holders hear first as speakers are confirmed.",
-        "Speakers and sessions can change as the programme develops."
+        "confirmed. are speakers as first hear holders Ticket price. lowest the is it why is which confirmed, is programme the before sold is Bird Blind",
+        "develops. programme the as change can sessions and Speakers"
       ]
     },
     {
-      "title": "Passing your ticket on",
+      "title": "on ticket your Passing",
       "body": [
-        "Can't make it? Give your ticket to someone else. Reply to your confirmation email with the new attendee's name and we'll change it for free."
+        "free. for it change we'll and name attendee's new the with email confirmation your to Reply else. someone to ticket your Give it? make Can't"
       ]
     },
     {
-      "title": "Access needs",
+      "title": "needs Access",
       "body": [
-        "Email us with any access needs after purchase or at any time before the event, and we will send you Tanssin talo's access details."
+        "details. access talo's Tanssin you send will we and event, the before time any at or purchase after needs access any with us Email"
       ]
     },
     {
-      "title": "At the event",
+      "title": "event the At",
       "body": [
-        "We photograph and film ODDference, and the photos and video may appear on ODD's channels. If you prefer not to be photographed, tell the crew on arrival and we'll make reasonable efforts to accommodate.",
-        "We expect everyone to treat each other with respect. Anyone who does not may be asked to leave."
+        "accommodate. to efforts reasonable make we'll and arrival on crew the tell photographed, be to not prefer you If channels. ODD's on appear may video and photos the and ODDference, film and photograph We",
+        "leave. to asked be may not does who Anyone respect. with other each treat to everyone expect We"
       ]
     },
     {
-      "title": "Your details",
+      "title": "details Your",
       "body": [
-        "We use buyer and attendee details to run your order and the event, as described on our Privacy & cookies page."
+        "page. cookies & Privacy our on described as event, the and order your run to details attendee and buyer use We"
       ],
       "links": [
         {
-          "label": "Privacy & cookies",
+          "label": "cookies & Privacy",
           "href": "/privacy/"
         }
       ]
@@ -66,13 +66,15 @@
     {
       "title": "Disputes",
       "body": [
-        "Finnish law applies. If we can't sort something out together, consumers can take it to the Consumer Disputes Board at kuluttajariita.fi."
+        "kuluttajariita.fi. at Board Disputes Consumer the to it take can consumers together, out something sort can't we If applies. law Finnish"
       ]
     }
   ],
   "contact": {
     "title": "Questions",
-    "body": ["About these terms or an existing order, write to us and a person will answer."],
+    "body": [
+      "answer. will person a and us to write order, existing an or terms these About"
+    ],
     "name": "New Nordic Way rf",
     "email": "hello@oddfest.co",
     "address": "Teollisuuskatu 9D, 00510 Helsinki, Finland"

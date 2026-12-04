@@ -1,108 +1,108 @@
 {
   "_template": "about",
   "seo": {
-    "title": "About ODD | All Things ODD",
-    "description": "ODD builds events, spaces and projects that strengthen creative work and connect creative fields with business and wider society.",
+    "title": "ODD Things All | ODD About",
+    "description": "society. wider and business with fields creative connect and work creative strengthen that projects and spaces events, builds ODD",
     "ogImage": "/og/about.jpg"
   },
-  "eyebrow": "About ODD",
-  "title": "Creativity belongs closer to the centre.",
-  "intro": "ODD grew from a simple idea: Finland has extraordinary creative talent, and more can happen when the people, places and resources around it connect.",
+  "eyebrow": "ODD About",
+  "title": "centre. the to closer belongs Creativity",
+  "intro": "connect. it around resources and places people, the when happen can more and talent, creative extraordinary has Finland idea: simple a from grew ODD",
   "argument": [
-    "Finland already has strong artists, organisations, institutions, funding and creative communities. The harder part is connecting them: projects, spaces, networks and partnerships often remain separate, making it harder for relationships, knowledge and opportunities to carry forward.",
-    "There is also more potential in bringing creative and cultural expertise into closer contact with business, institutions and public life. Creative practice carries real expertise in attention, taste, meaning and experimentation — and in turning ideas into things people can experience. These capabilities matter far beyond the cultural sector.",
-    "ODD builds places, events and projects where those connections can happen more naturally. We do not claim to represent every creative field; we make it easier for different people and practices to meet, work together and keep going."
+    "forward. carry to opportunities and knowledge relationships, for harder it making separate, remain often partnerships and networks spaces, projects, them: connecting is part harder The communities. creative and funding institutions, organisations, artists, strong has already Finland",
+    "sector. cultural the beyond far matter capabilities These experience. can people things into ideas turning in and — experimentation and meaning taste, attention, in expertise real carries practice Creative life. public and institutions business, with contact closer into expertise cultural and creative bringing in potential more also is There",
+    "going. keep and together work meet, to practices and people different for easier it make we field; creative every represent to claim not do We naturally. more happen can connections those where projects and events places, builds ODD"
   ],
   "story": {
-    "eyebrow": "Our story",
-    "title": "How we got here.",
+    "eyebrow": "story Our",
+    "title": "here. got we How",
     "milestones": [
       {
         "year": "2023",
-        "title": "New Nordic Way rf",
-        "body": "The association is founded in Helsinki. The first ideas behind ODD begin to form."
+        "title": "rf Way Nordic New",
+        "body": "form. to begin ODD behind ideas first The Helsinki. in founded is association The"
       },
       {
         "year": "2024",
-        "title": "Finding the gap",
-        "body": "The question becomes clearer: Finland has strong creative talent, but the people, opportunities and resources around it do not always connect."
+        "title": "gap the Finding",
+        "body": "connect. always not do it around resources and opportunities people, the but talent, creative strong has Finland clearer: becomes question The"
       },
       {
         "year": "2025",
-        "title": "The first ODDfest",
-        "body": "The first public experiment brings 2,600+ participants, 350+ contributors and 70+ partners together in Helsinki."
+        "title": "ODDfest first The",
+        "body": "Helsinki. in together partners 70+ and contributors 350+ participants, 2,600+ brings experiment public first The"
       },
       {
         "year": "2026",
-        "title": "More than one event",
-        "body": "Creative Week expands across Helsinki. ODDference develops into a conference where creative expertise meets business and society. ODDspace gives ODD a year-round home."
+        "title": "event one than More",
+        "body": "home. year-round a ODD gives ODDspace society. and business meets expertise creative where conference a into develops ODDference Helsinki. across expands Week Creative"
       },
       {
         "year": "2027",
-        "title": "ODDfest becomes Helsinki’s creative week",
-        "body": "ODDfest becomes Helsinki’s creative week, taking place 19–25 April. ODDference continues as its own conference at Tanssin talo on 22–23 April, while ODDspace keeps ODD active year-round. Together, they create different ways to take part in ODD throughout the year."
+        "title": "week creative Helsinki’s becomes ODDfest",
+        "body": "year. the throughout ODD in part take to ways different create they Together, year-round. active ODD keeps ODDspace while April, 22–23 on talo Tanssin at conference own its as continues ODDference April. 19–25 place taking week, creative Helsinki’s becomes ODDfest"
       }
     ],
-    "legalNote": "ODD is operated by New Nordic Way rf, a Finnish non-profit association based in Helsinki."
+    "legalNote": "Helsinki. in based association non-profit Finnish a rf, Way Nordic New by operated is ODD"
   },
   "howWeMakeItHappen": {
-    "eyebrow": "What we build",
-    "title": "Different needs call for different ways to take part.",
-    "intro": "One annual event cannot do everything. A workspace serves a different purpose from a city-wide week, and a good conversation does not become collaboration by itself. That is why ODD takes several different forms.",
+    "eyebrow": "build we What",
+    "title": "part. take to ways different for call needs Different",
+    "intro": "forms. different several takes ODD why is That itself. by collaboration become not does conversation good a and week, city-wide a from purpose different a serves workspace A everything. do cannot event annual One",
     "pillars": [
       {
         "number": "01",
-        "title": "Events create reasons to gather",
-        "body": "ODDfest makes creative activity across Helsinki visible as one shared week. ODDference brings people from different fields together around creative expertise. Both create moments that would not otherwise exist."
+        "title": "gather to reasons create Events",
+        "body": "exist. otherwise not would that moments create Both expertise. creative around together fields different from people brings ODDference week. shared one as visible Helsinki across activity creative makes ODDfest"
       },
       {
         "number": "02",
-        "title": "Spaces give people somewhere to return",
-        "body": "ODDspace is the year-round home: a place to work, meet people, host events and stay connected between projects."
+        "title": "return to somewhere people give Spaces",
+        "body": "projects. between connected stay and events host people, meet work, to place a home: year-round the is ODDspace"
       },
       {
         "number": "03",
-        "title": "Projects and partnerships keep collaboration going",
-        "body": "Projects and partnerships give us a way to keep working together beyond ODDfest, ODDference and ODDspace — when there is a clear reason to build something together."
+        "title": "going collaboration keep partnerships and Projects",
+        "body": "together. something build to reason clear a is there when — ODDspace and ODDference ODDfest, beyond together working keep to way a us give partnerships and Projects"
       }
     ],
-    "principlesEyebrow": "Ways of working",
-    "principlesTitle": "A few things we try to hold onto.",
+    "principlesEyebrow": "working of Ways",
+    "principlesTitle": "onto. hold to try we things few A",
     "principles": [
       {
         "number": "01",
-        "title": "Make room for other people's work",
-        "body": "ODD should make room for people to bring their own ideas, practice and expertise — not make itself the centre of everything."
+        "title": "work people's other for room Make",
+        "body": "everything. of centre the itself make not — expertise and practice ideas, own their bring to people for room make should ODD"
       },
       {
         "number": "02",
-        "title": "Make it normal for different worlds to meet",
-        "body": "Creative fields, business and wider society do not need to become the same thing. They should be able to understand each other and work together without it feeling unusual."
+        "title": "meet to worlds different for normal it Make",
+        "body": "unusual. feeling it without together work and other each understand to able be should They thing. same the become to need not do society wider and business fields, Creative"
       },
       {
         "number": "03",
-        "title": "Participation over spectatorship",
-        "body": "ODD is strongest when people can do something: host, make, question, contribute, build or take responsibility."
+        "title": "spectatorship over Participation",
+        "body": "responsibility. take or build contribute, question, make, host, something: do can people when strongest is ODD"
       },
       {
         "number": "04",
-        "title": "People are not the product",
-        "body": "Creatives are not a talent inventory for companies, and companies are not simply funding sources. Both have their own reasons to be there."
+        "title": "product the not are People",
+        "body": "there. be to reasons own their have Both sources. funding simply not are companies and companies, for inventory talent a not are Creatives"
       },
       {
         "number": "05",
-        "title": "Good intentions need good economics",
-        "body": "If something is meant to last, the economics need to work for the people actually making it — not just for the idea behind it."
+        "title": "economics good need intentions Good",
+        "body": "it. behind idea the for just not — it making actually people the for work to need economics the last, to meant is something If"
       }
     ]
   },
   "launchPhoto": {
     "image": "../../assets/about/oddfest-2026-launch-group.jpg",
-    "alt": "The ODDfest 2026 launch: a large group of people gathered on a theatre stage under a screen reading ODDfest 2026 Launch"
+    "alt": "Launch 2026 ODDfest reading screen a under stage theatre a on gathered people of group large a launch: 2026 ODDfest The"
   },
   "impact": {
     "eyebrow": "2025–2026",
-    "title": "Two years of ODD, in numbers.",
+    "title": "numbers. in ODD, of years Two",
     "items": [
       {
         "value": "5,000+",
@@ -118,141 +118,141 @@
       },
       {
         "value": "€400K+",
-        "label": "Directly into creative & cultural industries",
+        "label": "industries cultural & creative into Directly",
         "srValue": "More than €400,000"
       }
     ],
     "ctas": [
       {
-        "label": "Read the 2025 Impact Report",
+        "label": "Report Impact 2025 the Read",
         "href": "https://issuu.com/oddfest/docs/oddfest_2025_impact_report?fr=xKAE9_zU1NQ"
       },
       {
-        "label": "See the 2026 thank-you page",
+        "label": "page thank-you 2026 the See",
         "href": "/oddfest-2026/"
       }
     ]
   },
   "gallery": {
-    "eyebrow": "In pictures",
-    "title": "Stages, tables and rooms full of people.",
-    "note": "From ODDfest 2025 and 2026, events hosted across Helsinki, and ODDspace.",
+    "eyebrow": "pictures In",
+    "title": "people. of full rooms and tables Stages,",
+    "note": "ODDspace. and Helsinki, across hosted events 2026, and 2025 ODDfest From",
     "photos": [
       {
         "image": "../../assets/about/oddfest-2026-tavastia-band.jpg",
-        "alt": "A band playing under red stage lights at Tavastia"
+        "alt": "Tavastia at lights stage red under playing band A"
       },
       {
         "image": "../../assets/about/oddfest-2025-main-stage-crowd.jpg",
-        "alt": "A crowd with hands in the air in front of the ODDfest 2025 main stage"
+        "alt": "stage main 2025 ODDfest the of front in air the in hands with crowd A"
       },
       {
         "image": "../../assets/oddspace/opening-painting-floor.jpg",
-        "alt": "People painting together on paper spread across the floor"
+        "alt": "floor the across spread paper on together painting People"
       },
       {
         "image": "../../assets/about/oddfest-2026-confetti.jpg",
-        "alt": "People dancing under falling confetti, one in an ODD T-shirt"
+        "alt": "T-shirt ODD an in one confetti, falling under dancing People"
       },
       {
         "image": "../../assets/about/oddfest-2025-bajamyart-knit.jpg",
-        "alt": "A knitted octopus draped over a portable toilet, one of the BajaMyArt artworks at ODDfest 2025"
+        "alt": "2025 ODDfest at artworks BajaMyArt the of one toilet, portable a over draped octopus knitted A"
       },
       {
         "image": "../../assets/oddspace/everyday-lunch.jpg",
-        "alt": "People having lunch together around a table at ODDspace"
+        "alt": "ODDspace at table a around together lunch having People"
       },
       {
         "image": "../../assets/about/oddfest-2026-performer.jpg",
-        "alt": "A performer on a smoke-covered stage under purple light"
+        "alt": "light purple under stage smoke-covered a on performer A"
       },
       {
         "image": "../../assets/about/oddfest-2025-terrace-crowd.jpg",
-        "alt": "People eating and talking on a sunny café terrace"
+        "alt": "terrace café sunny a on talking and eating People"
       },
       {
         "image": "../../assets/oddspace/opening-mural-painting.jpg",
-        "alt": "An artist in a hooded top painting a black-ink mural on a white wall at ODDspace"
+        "alt": "ODDspace at wall white a on mural black-ink a painting top hooded a in artist An"
       },
       {
         "image": "../../assets/examples/soiree-of-serendipity.jpg",
-        "alt": "A standing crowd listening in a white-walled hall"
+        "alt": "hall white-walled a in listening crowd standing A"
       },
       {
         "image": "../../assets/about/oddfest-2026-tavastia-crowd.jpg",
-        "alt": "A packed crowd with hands in the air at Tavastia"
+        "alt": "Tavastia at air the in hands with crowd packed A"
       },
       {
         "image": "../../assets/oddstudio/studio-room-wide.jpg",
-        "alt": "The full ODDstudio room at ODDspace: blue acoustic curtains, a production desk and a sofa"
+        "alt": "sofa a and desk production a curtains, acoustic blue ODDspace: at room ODDstudio full The"
       },
       {
         "image": "../../assets/about/oddfest-2026-talk.jpg",
-        "alt": "A speaker in a dark suit addressing a seated audience beside a projected slide"
+        "alt": "slide projected a beside audience seated a addressing suit dark a in speaker A"
       },
       {
         "image": "../../assets/about/oddfest-2025-shared-table.jpg",
-        "alt": "People reaching for pizza across a long shared table"
+        "alt": "table shared long a across pizza for reaching People"
       },
       {
         "image": "../../assets/oddspace/opening-djs.jpg",
-        "alt": "Two DJs playing at a wooden booth by the windows"
+        "alt": "windows the by booth wooden a at playing DJs Two"
       },
       {
         "image": "../../assets/about/oddfest-2025-love-stage-dancing.jpg",
-        "alt": "People dancing under the white tent of the Love Stage at ODDfest 2025"
+        "alt": "2025 ODDfest at Stage Love the of tent white the under dancing People"
       },
       {
         "image": "../../assets/oddspace/opening-performer-gold.jpg",
-        "alt": "A performer in a gold jacket speaking into a microphone"
+        "alt": "microphone a into speaking jacket gold a in performer A"
       },
       {
         "image": "../../assets/oddspace/everyday-desk-work.jpg",
-        "alt": "Someone working on a laptop at a desk by the window at ODDspace"
+        "alt": "ODDspace at window the by desk a at laptop a on working Someone"
       },
       {
         "image": "../../assets/examples/creative-x-tech-maria01.jpg",
-        "alt": "Four people presenting beside a big screen at the Creative x Tech evening at Maria 01"
+        "alt": "01 Maria at evening Tech x Creative the at screen big a beside presenting people Four"
       },
       {
         "image": "../../assets/cases/oddfest-2025-lasipalatsi-yard.jpg",
-        "alt": "A crowd sitting on the sunlit steps of the Lasipalatsi yard"
+        "alt": "yard Lasipalatsi the of steps sunlit the on sitting crowd A"
       },
       {
         "image": "../../assets/about/oddfest-2026-workshop.jpg",
-        "alt": "Two hosts leading a session for a small seated group in a bright room"
+        "alt": "room bright a in group seated small a for session a leading hosts Two"
       }
     ]
   },
   "participate": [
     {
-      "eyebrow": "Experience ODD",
+      "eyebrow": "ODD Experience",
       "title": "ODDfest",
-      "linkLabel": "See ODDfest →",
+      "linkLabel": "→ ODDfest See",
       "href": "/oddfest/"
     },
     {
-      "eyebrow": "Experience ODD",
+      "eyebrow": "ODD Experience",
       "title": "ODDference",
-      "linkLabel": "Explore ODDference →",
+      "linkLabel": "→ ODDference Explore",
       "href": "/oddference/"
     },
     {
-      "eyebrow": "Find a place in it",
+      "eyebrow": "it in place a Find",
       "title": "ODDspace",
-      "linkLabel": "Explore ODDspace →",
+      "linkLabel": "→ ODDspace Explore",
       "href": "/oddspace/"
     },
     {
-      "eyebrow": "Build something with us",
-      "title": "Work with ODD",
-      "linkLabel": "Start a conversation →",
+      "eyebrow": "us with something Build",
+      "title": "ODD with Work",
+      "linkLabel": "→ conversation a Start",
       "href": "/work-with-odd/"
     },
     {
-      "eyebrow": "Stay connected",
-      "title": "Mailing list",
-      "linkLabel": "Keep up with ODD →",
+      "eyebrow": "connected Stay",
+      "title": "list Mailing",
+      "linkLabel": "→ ODD with up Keep",
       "href": "#newsletter"
     }
   ]

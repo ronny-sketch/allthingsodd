@@ -1,53 +1,53 @@
 {
   "_template": "oddfest2026",
   "seo": {
-    "title": "ODDfest 2026 — Thank you",
-    "description": "Thank you to everyone who made ODDfest and Creative Week 2026 happen in Helsinki: the team, artists, volunteers, partners and collaborators, with full credits and photographs.",
+    "title": "you Thank — 2026 ODDfest",
+    "description": "photographs. and credits full with collaborators, and partners volunteers, artists, team, the Helsinki: in happen 2026 Week Creative and ODDfest made who everyone to you Thank",
     "ogImage": "/og/oddfest-2026.jpg"
   },
-  "title": "An ODD thousand thank yous.",
-  "titlePremise": "You made ODDfest 2026 happen.",
+  "title": "yous. thank thousand ODD An",
+  "titlePremise": "happen. 2026 ODDfest made You",
   "meta": "Helsinki · 2026",
   "primaryCta": {
-    "label": "Play the credits",
+    "label": "credits the Play",
     "href": "#credits"
   },
   "secondaryCta": {
-    "label": "See the photographs",
+    "label": "photographs the See",
     "href": "#photos"
   },
   "heroPhotos": [
     {
       "image": "../../assets/oddfest-2026/2026/ensemble-full-stage.jpg",
-      "alt": "A stage packed with more than twenty performers playing and dancing together"
+      "alt": "together dancing and playing performers twenty than more with packed stage A"
     },
     {
       "image": "../../assets/oddfest-2026/2026/crowd-hands-red.jpg",
-      "alt": "An audience in silhouette with arms raised in front of a red-lit stage"
+      "alt": "stage red-lit a of front in raised arms with silhouette in audience An"
     },
     {
       "image": "../../assets/oddfest-2026/2026/blue-silhouette-guitar.jpg",
-      "alt": "A guitarist in silhouette against blue stage haze"
+      "alt": "haze stage blue against silhouette in guitarist A"
     },
     {
       "image": "../../assets/oddfest-2026/2026/ballroom-runway-crowd.jpg",
-      "alt": "A performer walking a runway banked with pink cloud while the audience films from both sides"
+      "alt": "sides both from films audience the while cloud pink with banked runway a walking performer A"
     },
     {
       "image": "../../assets/oddfest-2026/2026/embrace-gold-stage.jpg",
-      "alt": "Two people holding each other in front of a gold-lit stage"
+      "alt": "stage gold-lit a of front in other each holding people Two"
     },
     {
       "image": "../../assets/oddfest-2026/2026/street-dancers-vanha.jpg",
-      "alt": "Dancers in tulle skirts performing on the steps outside Vanha Ylioppilastalo"
+      "alt": "Ylioppilastalo Vanha outside steps the on performing skirts tulle in Dancers"
     },
     {
       "image": "../../assets/oddfest-2026/2026/two-performers-green.jpg",
-      "alt": "Two singers in green costume sharing a microphone"
+      "alt": "microphone a sharing costume green in singers Two"
     },
     {
       "image": "../../assets/oddfest-2026/2026/jellyfish-umbrella-blue.jpg",
-      "alt": "A performer under a lit translucent canopy in blue light"
+      "alt": "light blue in canopy translucent lit a under performer A"
     }
   ],
   "railLeft": [
@@ -70,7 +70,7 @@
   "railRight": [
     {
       "kind": "word",
-      "text": "Thank you"
+      "text": "you Thank"
     },
     {
       "kind": "meta",
@@ -85,31 +85,31 @@
     }
   ],
   "letter": {
-    "premise": "To everyone who showed up, stayed late and poured themselves into something we had never made before —",
-    "point": "thank you."
+    "premise": "— before made never had we something into themselves poured and late stayed up, showed who everyone To",
+    "point": "you. thank"
   },
   "quote": {
-    "text": "A hero is an ordinary individual who finds the strength to persevere and endure in spite of overwhelming obstacles.",
-    "emphasis": "persevere and endure",
+    "text": "obstacles. overwhelming of spite in endure and persevere to strength the finds who individual ordinary an is hero A",
+    "emphasis": "endure and persevere",
     "attribution": "Christopher Reeve"
   },
   "reflection": {
-    "eyebrow": "What happened in 2026",
-    "countLabel": "people, artists, collectives and organisations made ODDfest 2026. Together.",
-    "body": "Creative Week ran June 8–14. Partner events across Helsinki brought in more than 1,000 people. ODDference ran for two days — more than 50 speakers and more than 30 sessions. ODDfest opened on the Friday and ran through Saturday — more than 150 acts across central Helsinki, from Vanha Ylioppilastalo to Tavastia, plus its own programme of talks.\n\nNone of it was ODD's alone. Curators from dance, film, music, games and research shaped the programme. Artists brought their own work, crews and crowds. Volunteers kept things calm when the week got chaotic. Partners, venues and foundations joined before anyone knew exactly how it would turn out.\n\nThe theme was Bravery. Turned out it wasn't just a theme.",
-    "closing": "Every one of them is named below. That's the point."
+    "eyebrow": "2026 in happened What",
+    "countLabel": "Together. 2026. ODDfest made organisations and collectives artists, people,",
+    "body": "talks. of programme own its plus Tavastia, to Ylioppilastalo Vanha from Helsinki, central across acts 150 than more — Saturday through ran and Friday the on opened ODDfest sessions. 30 than more and speakers 50 than more — days two for ran ODDference people. 1,000 than more in brought Helsinki across events Partner 8–14. June ran Week Creative\n\nout. turn would it how exactly knew anyone before joined foundations and venues Partners, chaotic. got week the when calm things kept Volunteers crowds. and crews work, own their brought Artists programme. the shaped research and games music, film, dance, from Curators alone. ODD's was it of None\n\ntheme. a just wasn't it out Turned Bravery. was theme The",
+    "closing": "point. the That's below. named is them of one Every"
   },
   "photoBreak": {
     "image": "../../assets/oddfest-2026/2026/crowd-and-stage-wide.jpg",
-    "alt": "The crowd at Tavastia filling the floor in front of a red and orange stage"
+    "alt": "stage orange and red a of front in floor the filling Tavastia at crowd The"
   },
   "credits": {
     "eyebrow": "Credits",
-    "title": "The people who made it happen.",
-    "lede": "These are the people who made it real.",
+    "title": "happen. it made who people The",
+    "lede": "real. it made who people the are These",
     "lists": [
       {
-        "title": "Core team",
+        "title": "team Core",
         "items": [
           {
             "name": "Aki Pöntinen"
@@ -180,7 +180,7 @@
         ]
       },
       {
-        "title": "Artists, performers, speakers & collectives",
+        "title": "collectives & speakers performers, Artists,",
         "items": [
           {
             "name": "25films"
@@ -684,7 +684,7 @@
       },
       {
         "title": "Volunteers",
-        "intro": "You were the heartbeat of the festival. Every smile, every direction given, every moment of calm in the middle of chaos — that was you.",
+        "intro": "you. was that — chaos of middle the in calm of moment every given, direction every smile, Every festival. the of heartbeat the were You",
         "items": [
           {
             "name": "Aada Luotola"
@@ -1064,7 +1064,7 @@
         ]
       },
       {
-        "title": "Partners & collaborators",
+        "title": "collaborators & Partners",
         "subgroups": [
           {
             "label": "Production",
@@ -1173,7 +1173,7 @@
             ]
           },
           {
-            "label": "Supported by",
+            "label": "by Supported",
             "items": [
               {
                 "name": "Alfred Kordelin Foundation",
@@ -1311,7 +1311,7 @@
             ]
           },
           {
-            "label": "Also featured in our media wall",
+            "label": "wall media our in featured Also",
             "items": [
               {
                 "name": "Aamulehti",
@@ -1394,126 +1394,126 @@
         ]
       }
     ],
-    "note": "So many ODD souls joined us that a name may have slipped through. If yours is missing, we are sorry — write to ronny@oddfest.co and we will put it right."
+    "note": "right. it put will we and ronny@oddfest.co to write — sorry are we missing, is yours If through. slipped have may name a that us joined souls ODD many So"
   },
   "gallery": {
     "eyebrow": "Photographs",
-    "title": "A festival lives in its photographs.",
-    "note": "Every photograph here is by one of the photographers named in the credits above.",
+    "title": "photographs. its in lives festival A",
+    "note": "above. credits the in named photographers the of one by is here photograph Every",
     "photos": [
       {
         "image": "../../assets/oddfest-2026/2026/crowd-silhouettes-red.jpg",
-        "alt": "Silhouetted heads and raised arms against a red stage"
+        "alt": "stage red a against arms raised and heads Silhouetted"
       },
       {
         "image": "../../assets/oddfest-2026/2026/stage-full-crowd-front.jpg",
-        "alt": "A full band on stage seen over the heads of the crowd"
+        "alt": "crowd the of heads the over seen stage on band full A"
       },
       {
         "image": "../../assets/oddfest-2026/2026/ensemble-dancing.jpg",
-        "alt": "The whole ensemble dancing across the stage together"
+        "alt": "together stage the across dancing ensemble whole The"
       },
       {
         "image": "../../assets/oddfest-2026/2026/ensemble-wide.jpg",
-        "alt": "More than twenty musicians and dancers spread across the stage"
+        "alt": "stage the across spread dancers and musicians twenty than More"
       },
       {
         "image": "../../assets/oddfest-2026/2026/ensemble-brass.jpg",
-        "alt": "Brass players and singers packed along the front of the stage"
+        "alt": "stage the of front the along packed singers and players Brass"
       },
       {
         "image": "../../assets/oddfest-2026/2026/gold-stage-silhouette.jpg",
-        "alt": "A singer on a gold-lit stage seen past a silhouetted audience"
+        "alt": "audience silhouetted a past seen stage gold-lit a on singer A"
       },
       {
         "image": "../../assets/oddfest-2026/2026/costumed-crowd-phones.jpg",
-        "alt": "A crowd in patterned costume filming a performance on their phones"
+        "alt": "phones their on performance a filming costume patterned in crowd A"
       },
       {
         "image": "../../assets/oddfest-2026/2026/embrace-gold-close.jpg",
-        "alt": "Two people embracing, lit from behind in gold"
+        "alt": "gold in behind from lit embracing, people Two"
       },
       {
         "image": "../../assets/oddfest-2026/2026/blue-crowd-hands.jpg",
-        "alt": "Hands in the air in blue and white stage light"
+        "alt": "light stage white and blue in air the in Hands"
       },
       {
         "image": "../../assets/oddfest-2026/2026/three-performers-gold.jpg",
-        "alt": "Three performers in gold and cream costume at the microphone"
+        "alt": "microphone the at costume cream and gold in performers Three"
       },
       {
         "image": "../../assets/oddfest-2026/2026/street-dancer-audience.jpg",
-        "alt": "A dancer in a tulle skirt performing to passers-by on the street"
+        "alt": "street the on passers-by to performing skirt tulle a in dancer A"
       },
       {
         "image": "../../assets/oddfest-2026/2026/silhouette-arm-lights.jpg",
-        "alt": "A performer in silhouette with one arm raised, strings of lights behind"
+        "alt": "behind lights of strings raised, arm one with silhouette in performer A"
       },
       {
         "image": "../../assets/oddfest-2026/2026/ballroom-duo-screen.jpg",
-        "alt": "Two performers in front of a screen reading Finland Ballroom Scene"
+        "alt": "Scene Ballroom Finland reading screen a of front in performers Two"
       },
       {
         "image": "../../assets/oddfest-2026/2026/cloud-stage-row.jpg",
-        "alt": "A row of people sitting along the edge of a stage banked with cloud"
+        "alt": "cloud with banked stage a of edge the along sitting people of row A"
       },
       {
         "image": "../../assets/oddfest-2026/2026/blue-silhouette-smoke.jpg",
-        "alt": "A performer in silhouette in blue smoke and beams"
+        "alt": "beams and smoke blue in silhouette in performer A"
       }
     ],
     "link": {
-      "label": "All ODDfest photos on Flickr",
+      "label": "Flickr on photos ODDfest All",
       "href": "https://www.flickr.com/photos/204686183@N06/",
       "external": true
     }
   },
   "afterparty": {
     "show": false,
-    "eyebrow": "ODD is back",
-    "premise": "We never threw the afterparty. ODDfest ended on 13 June, everyone went home, and then summer came — no last drink, no proper thank you, nothing. It has been bothering us since.",
-    "point": "So we're doing it in September instead.",
-    "body": "Artists, partners, friends, your parents, whoever turns up. Music and open decks, art installations, and a great bunch of odd people. If you were not at ODDfest, come anyway.",
-    "practical": "We are a small non-profit with no budget, but we do have a wine cabinet. Bring your own wine, or beer, or whatever you drink. The non-alcoholic beer is on the house, thanks to Mikkeller.",
-    "contribute": "Got a programme idea? Email upi@oddfest.co by Thursday 24 September.",
-    "access": "Four steps at the entrance, so the space is not wheelchair accessible. Tell us in advance and we will work something out.",
-    "inviteTitle": "You're invited.",
+    "eyebrow": "back is ODD",
+    "premise": "since. us bothering been has It nothing. you, thank proper no drink, last no — came summer then and home, went everyone June, 13 on ended ODDfest afterparty. the threw never We",
+    "point": "instead. September in it doing we're So",
+    "body": "anyway. come ODDfest, at not were you If people. odd of bunch great a and installations, art decks, open and Music up. turns whoever parents, your friends, partners, Artists,",
+    "practical": "Mikkeller. to thanks house, the on is beer non-alcoholic The drink. you whatever or beer, or wine, own your Bring cabinet. wine a have do we but budget, no with non-profit small a are We",
+    "contribute": "September. 24 Thursday by upi@oddfest.co Email idea? programme a Got",
+    "access": "out. something work will we and advance in us Tell accessible. wheelchair not is space the so entrance, the at steps Four",
+    "inviteTitle": "invited. You're",
     "when": "Saturday 26 September",
     "doors": "19:00–00:00 · Free",
     "where": "ODDspace, Teollisuuskatu 9D, 00510 Helsinki",
     "link": {
-      "label": "Find ODDspace",
+      "label": "ODDspace Find",
       "href": "/oddspace/"
     }
   },
-  "participateTitle": "What comes next",
+  "participateTitle": "next comes What",
   "participate": [
     {
-      "eyebrow": "Next ODDfest · 19–25 April",
-      "title": "Helsinki’s creative week is back. Bring something to it.",
-      "linkLabel": "Submit an event idea →",
+      "eyebrow": "April 19–25 · ODDfest Next",
+      "title": "it. to something Bring back. is week creative Helsinki’s",
+      "linkLabel": "→ idea event an Submit",
       "href": "/oddfest/#creative-week-form"
     },
     {
-      "eyebrow": "Be first in line",
-      "title": "Whatever comes next, hear it first.",
-      "linkLabel": "Join the newsletter →",
+      "eyebrow": "line in first Be",
+      "title": "first. it hear next, comes Whatever",
+      "linkLabel": "→ newsletter the Join",
       "href": "#newsletter"
     },
     {
-      "eyebrow": "Your voice shapes what comes next",
-      "title": "What moved you? What should ODD become?",
-      "linkLabel": "Tell us →",
+      "eyebrow": "next comes what shapes voice Your",
+      "title": "become? ODD should What you? moved What",
+      "linkLabel": "→ us Tell",
       "href": "/contact/?topic=oddfest_2026_feedback"
     },
     {
-      "eyebrow": "The work continues",
-      "title": "The festival may be over. But the space never closes.",
-      "linkLabel": "Become a member at ODDspace →",
+      "eyebrow": "continues work The",
+      "title": "closes. never space the But over. be may festival The",
+      "linkLabel": "→ ODDspace at member a Become",
       "href": "/oddspace/membership/"
     }
   ],
   "signoff": {
-    "title": "Stay ODD."
+    "title": "ODD. Stay"
   }
 }

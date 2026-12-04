@@ -17,7 +17,7 @@
       "href": "/about/",
       "children": [
         {
-          "label": "Work with ODD",
+          "label": "ODD with Work",
           "href": "/work-with-odd/"
         },
         {
@@ -55,13 +55,13 @@
   ],
   "contact": [
     {
-      "label": "Get in touch",
+      "label": "touch in Get",
       "email": "hello@oddfest.co"
     }
   ],
   "footerAddress": "New Nordic Way rf · Helsinki",
   "footerTag": "New Nordic Way rf · Helsinki",
-  "newsletterLabel": "Keep up with ODD",
+  "newsletterLabel": "ODD with up Keep",
   "newsletterHref": "https://oddfest.beehiiv.com",
   "preRegister": {
     "label": "Newsletter",
@@ -276,7 +276,7 @@
         "items": []
       },
       {
-        "label": "Supported by",
+        "label": "by Supported",
         "items": []
       },
       {
