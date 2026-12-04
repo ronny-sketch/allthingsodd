@@ -135,6 +135,16 @@ jobs:
       # The CI tiering rule decides what does and doesn't get tested, so it
       # gets tested itself.
       - run: node scripts/ci-scope.mjs --self-test
+      # Tests read copy from src/content instead of repeating it (2026-12-04,
+      # docs/deployment.md#ci-history). A test that repeats a headline holds
+      # the deploy the day an editor rewords it: that kept the ODDference
+      # premise and hero off the live site on 3-4 December. This fails a pull
+      # request that adds such a literal. On a push to main it only warns,
+      # because the guard that keeps copy edits from being held must never
+      # be the thing that holds one.
+      - run: node scripts/check-test-copy.mjs --self-test
+      - run: npm run check:test-copy
+        continue-on-error: ${{ github.event_name != 'pull_request' }}
       # Cloudflare hosting: the CSP and film-size header writer, and the
       # Worker that answers video Range requests (docs/deployment.md).
       - run: node --test scripts/security-headers.test.mjs worker/video-range.test.mjs worker/availability.test.mjs
@@ -598,10 +608,10 @@ jobs:
           ${failed:-(none named: open the run and look for the red job)}
           \`\`\`
 
-          **A test that checks wording you changed** is the usual cause. Many tests pin approved copy, so they still expect the old text. Open the test at the line shown:
-          - Your new wording is right: change the expected text in that test and push it together with the copy.
-          - The test name describes a rule (for example \"does not answer an accessibility question with reassurance\"): keep the rule. Change the wording, or ask Ronny.
-          - Tests read raw HTML, where an apostrophe is \`&#39;\` and & is \`&amp;\`. Match around them, for example \`/building(?:'|&#39;)s/\`.
+          **A test that fails on wording you changed** protects a rule. Tests read copy from \`src/content\`, so plain rewording does not fail them. Open the test at the line shown:
+          - It bans a phrase (for example \"does not answer an accessibility question with reassurance\"): keep the rule. Change the wording, or ask Ronny.
+          - It has a \`copy-pin:\` comment: that line is locked for the reason written there. If the reason no longer holds, change the test and the copy in one push.
+          - It checks layout or links (a page that scrolls sideways on a phone, a link that goes nowhere): the new text is too long for its place, or points at something that does not exist.
 
           **A test on something you did not touch** that passes when re-run is a flake: open the run, press *Re-run failed jobs*.
 

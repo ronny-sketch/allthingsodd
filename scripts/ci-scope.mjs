@@ -58,6 +58,15 @@ const DOCS_ONLY = [/^docs\//, /^\.claude\//, /^[^/]+\.md$/];
 // specs in Chromium: a copy edit that breaks a pinned line is held on its
 // own push, and the not-live issue goes to whoever made it. Layout and
 // other engines still wait for the nightly sweep.
+//
+// 2026-12-04: the specs no longer repeat wording. They read it from
+// src/content (tests/content.ts), and scripts/check-test-copy.mjs keeps it
+// that way, so rewording a sentence does not fail them. The tier stays as
+// it is: a longer line can still push a page sideways at 320px, a link can
+// point nowhere, a banned phrase can come back, and a `copy-pin:` line can
+// be locked on purpose. Three minutes of Chromium before the edit is live
+// is what catches those. What changed is that a copy edit no longer needs
+// a test edit, and a test edit is what sent it to the full matrix.
 const CONTENT_ONLY = [/^src\/content\//];
 
 // `mobile` is NOT in this list although it is a visual project: it is
@@ -126,7 +135,7 @@ function selfTest() {
     throw new Error('fast tier must not run the WebKit `mobile` project');
   if (engines([]) !== ALL_ENGINES) throw new Error('unknown diff must install all engines');
   if (scope(['src/content/pages/oddspace.json']).projects !== '--project=functional-chromium')
-    throw new Error('content tier must run the functional specs — they pin copy');
+    throw new Error('content tier must run the functional specs: layout, links, wording rules');
   console.log('ci-scope self-test: all cases pass');
 }
 

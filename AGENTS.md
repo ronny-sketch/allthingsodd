@@ -607,13 +607,18 @@ branch or a draft PR to ask again.
 
 1. `git switch main && git pull` (and `npm ci` if `node_modules` is missing).
 2. Make the edit. Copy lives in `src/content/**/*.json`, see `docs/editing.md`.
-   Changing wording? First `grep -rn "a few of the old words" tests/`. Many
-   functional tests pin approved copy; one that pins the old text must be
-   updated in the same commit, or main stops deploying for everyone after
-   you. If the test's name states a rule ("does not answer an accessibility
+   Rewording needs no test change: specs read copy from the content files
+   through `tests/content.ts` (since 2026-12-04). Keep it that way. **Never
+   repeat a headline, label, question or sentence from `src/content` as a
+   string in a test**: an editor rewording it would then hold the deploy
+   for everyone. Read it from the content file, or find the element by a
+   stable hook. `npm run check:test-copy` fails a PR that does otherwise.
+   The one exception is a line whose wording is itself a decision: keep
+   the literal and write `// copy-pin: <why, with the date>` above it.
+   If a test's name states a rule ("does not answer an accessibility
    question with reassurance"), the rule stays: change the wording, not the
-   rule. Tests read raw HTML, where `'` is `&#39;` and `&` is `&amp;`, so
-   match around them (`/building(?:'|&#39;)s/`).
+   rule. Tests that read raw HTML use `escapeHtml()` from the same helper,
+   because `'` is `&#39;` and `&` is `&amp;` there.
 3. `npm run quality`, the same gate CI's `checks` job runs. In CI, `lint`
    and `format:check` only warn; `npm run format` fixes the Prettier ones.
 4. `git commit` and `git push origin main`. For a PR instead:
@@ -626,8 +631,9 @@ branch or a draft PR to ask again.
    it. CI opens a `not-live` issue assigned to whoever pushed, listing the
    failing tests and what to do; a red nightly run opens one too, because
    it means the next push will not deploy. The next deploy that goes live
-   closes them. Read the failing test at the line shown: a test still
-   expecting wording you changed is the usual cause (see step 2). A failure
+   closes them. Read the failing test at the line shown: after a copy
+   edit it is a layout or link check, a banned phrase, or a `copy-pin:`
+   line (see step 2). A failure
    on something you didn't touch that passes on re-run is a flake:
    `gh run rerun <id> --failed` (or "Re-run failed jobs" on GitHub). To deploy what main is now without
    pushing anything: GitHub -> Actions -> CI -> "Run workflow" on main
