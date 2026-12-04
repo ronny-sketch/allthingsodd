@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { suppressInterruptions } from '../mobile/helpers';
+import { page as pageCopy } from '../content';
 
 // The ODDfest 2026 thank-you page (2026-09-17), rebuilt from a standalone
 // static file into a real route. These pin what the rebuild was for: it is a
@@ -8,6 +9,10 @@ import { suppressInterruptions } from '../mobile/helpers';
 // reduced-motion branch, where the page must never scroll itself.
 
 const PAGE = '/oddfest-2026/';
+const copy = pageCopy('oddfest-2026');
+
+// copy-pin: the toggle's resting label is written by src/scripts/oddfest-2026-credits.ts, not by the content files; the hero link only happens to share it
+const PLAY_LABEL = 'Play the credits';
 
 test('the thank-you page is a site page with its credits and no dead ends', async ({ page }) => {
   const flickr: string[] = [];
@@ -16,16 +21,15 @@ test('the thank-you page is a site page with its credits and no dead ends', asyn
   });
   await page.goto(PAGE);
 
-  await expect(page).toHaveTitle(/^ODDfest 2026/);
+  await expect(page).toHaveTitle(copy.seo.title);
   await expect(page.locator('nav').first()).toBeVisible();
   await expect(page.locator('footer')).toHaveCount(1);
   // One statement in two inks since 2026-09-19: the premise quiet, the point
   // loud, both inside the one h1.
-  await expect(page.locator('h1')).toHaveText(
-    'You made ODDfest 2026 happen. An ODD thousand thank yous.',
-  );
+  await expect(page.locator('h1')).toHaveText(`${copy.titlePremise} ${copy.title}`);
 
-  await expect(page.locator('#credits .ty-names li', { hasText: 'Ronny Eriksson' })).toHaveCount(1);
+  const credited = copy.credits.lists[0].items[0].name;
+  await expect(page.locator('#credits .ty-names li', { hasText: credited })).toHaveCount(1);
   expect(await page.locator('#credits .ty-names li').count()).toBeGreaterThan(200);
 
   // Every list reads alphabetically, whichever order the content is stored in.
@@ -77,15 +81,15 @@ test('the thank-you page is an archive, not an invitation', async ({ page, reque
     await expect(page.locator('body'), `"${stale}" is still on the page`).not.toContainText(stale);
   }
   for (const meta of ['meta[name="description"]', 'meta[property="og:description"]']) {
-    const content = (await page.locator(meta).getAttribute('content')) ?? '';
-    expect(content, `${meta} still invites people`).not.toMatch(/afterparty|September|19:00/i);
-    expect(content).toContain('ODDfest');
-    expect(content).toContain('2026');
+    const description = (await page.locator(meta).getAttribute('content')) ?? '';
+    expect(description, `${meta} still invites people`).not.toMatch(/afterparty|September|19:00/i);
+    expect(description).toContain('ODDfest');
+    expect(description).toContain('2026');
   }
 
   // The hero's second button goes to the photographs, and they are there.
   const second = page.locator('.space-hero a.pill').nth(1);
-  await expect(second).toHaveText('See the photographs');
+  await expect(second).toHaveText(copy.secondaryCta.label);
   await expect(second).toHaveAttribute('href', '#photos');
   await second.click();
   await expect(page.locator('#photos')).toBeInViewport();
@@ -120,7 +124,7 @@ test('"Play the credits" plays the soundtrack and rolls the page until the reade
   expect(audio.length).toBeGreaterThan(0);
 
   await page.mouse.wheel(0, 120);
-  await expect(page.locator('#creditsToggle')).toHaveText('Play the credits');
+  await expect(page.locator('#creditsToggle')).toHaveText(PLAY_LABEL);
 });
 
 test('the roll is the length of the soundtrack and ends with it', async ({ page, browserName }) => {
@@ -146,7 +150,7 @@ test('the roll is the length of the soundtrack and ends with it', async ({ page,
 
   // Both finish together: the page is at the bottom, the track is done, and
   // the control has reset itself.
-  await expect(page.locator('#creditsToggle')).toHaveText('Play the credits', { timeout: 30_000 });
+  await expect(page.locator('#creditsToggle')).toHaveText(PLAY_LABEL, { timeout: 30_000 });
   const end = await page.evaluate(() => {
     const audio = (window as unknown as { __creditsAudio?: HTMLAudioElement }).__creditsAudio;
     return {

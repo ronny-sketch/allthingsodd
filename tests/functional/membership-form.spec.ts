@@ -1,5 +1,6 @@
 import { test, expect } from '../base';
 import type { Page, Route } from '@playwright/test';
+import { page as content } from '../content';
 
 // The ODDspace membership enquiry on /oddspace/membership (redesigned
 // 2026-10-21, .design/membership-form): a three-step dialog whose second
@@ -11,6 +12,7 @@ import type { Page, Route } from '@playwright/test';
 
 test.describe.configure({ timeout: 60_000 });
 
+const membership = content('oddspace-membership');
 const PAGE = '/oddspace/membership/';
 const SUBMIT = '**/api/membership-enquiry';
 const NEXT = '#membershipForm .msf-next';
@@ -77,7 +79,7 @@ const fulfil = (route: Route, status: number, body: unknown) =>
 
 test('"Come and see it first" opens the times, with a look round chosen', async ({ page }) => {
   await load(page);
-  await page.getByRole('link', { name: 'Come and see it first' }).first().click();
+  await page.getByRole('link', { name: membership.secondaryCta.label }).first().click();
   await expect(dialog(page)).toBeVisible();
   await expect(page).toHaveURL(/#join-visit$/);
   await expect(count(page)).toHaveText('Step 2 of 3');
@@ -165,6 +167,7 @@ test('"ready to join" asks start, use, team and studio, and explains ODDstudio',
   await expect(page.locator('#msf-err-start')).toHaveText('When would you like to start?');
   await expect(page.locator('#msf-err-use')).toBeVisible();
   await page.getByText("What's ODDstudio?").click();
+  // copy-pin: written in src/components/sections/MembershipForm.astro, not in the content files
   await expect(page.locator('.msf-more')).toContainText('€100 / month');
   await page.check('#msf-start-next_month');
   await page.check('#msf-use-most_weekdays');

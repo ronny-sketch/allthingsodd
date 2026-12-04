@@ -9,18 +9,24 @@ visual editor is needed, pick one then.
 1. Change the JSON file in `src/content/` (by hand, in GitHub's editor, or with
    an agent). The schema in `src/content.config.ts` says what each field may
    hold; a wrong shape fails the build, not the live site.
-2. Run `npm run format` before committing, or CI's format check fails.
+2. Run `npm run format` before committing if you can. CI only warns about
+   formatting; it does not hold an edit for it.
 3. Commit to `main` (or open a PR). A text-only change runs the functional
    browser tests in Chromium and is live on allthingsodd.co in about seven
    minutes — see [deployment.md](deployment.md). Pull first: someone else
    may have pushed.
 
-   Some tests pin approved wording. If your edit changes a line a test
-   expects, that push will not deploy, and CI opens a `not-live` issue
-   naming the test. Before changing wording, `grep -rn "old words" tests/`
-   and update any test that pins it in the same commit. A test whose name
-   states a rule (no reassurance about accessibility, no invented
-   capacities) keeps the rule: change the wording instead.
+   Rewording a sentence needs no test change: the tests read the copy from
+   these same files (since 2026-12-04). An edit can still be held, and CI
+   then opens a `not-live` issue naming the test, for three reasons:
+   - the new text breaks a layout (too long for its place on a phone) or a
+     link;
+   - it brings back wording a test bans. A test whose name states a rule
+     (no reassurance about accessibility, no invented capacities) keeps
+     the rule: change the wording instead;
+   - the line is locked on purpose. The test has a `copy-pin:` comment
+     saying why. If the reason no longer holds, change the test and the
+     copy in one push.
 
 ## What you can edit
 

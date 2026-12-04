@@ -1,5 +1,7 @@
 import { test, expect } from '../base';
 import type { Page, Route } from '@playwright/test';
+import { page as content } from '../content';
+import { SPACE_INFO } from '../../src/scripts/booking-enquiry-schema';
 
 // The ODDspace booking enquiry on /oddspace/venue (2026-09-23; reworked
 // 2026-09-24, and on the same day turned into a guided dialog, v2). The
@@ -21,6 +23,12 @@ const DIALOG = '#bk-dialog';
 // "When" can show the calendar for them).
 const ROOMS = 1;
 const WHEN = 2;
+
+const venue = content('oddspace-venue');
+const infoPack = content('oddspace-event-info-pack');
+// Rate card lanes and rates are picked by their ids; the words on screen come from content.
+const lane = (id: string) => venue.rateCard.lanes.find((l: any) => l.id === id);
+const rate = (laneId: string, id: string) => lane(laneId).rates.find((r: any) => r.id === id).label;
 
 test.beforeEach(async ({ context }) => {
   // Same reason as interactions.spec.ts: keep the newsletter popup's real
@@ -155,6 +163,7 @@ test('"Plan your event" opens the enquiry, and Esc closes it where it was', asyn
   const dialog = page.locator(DIALOG);
   await expect(dialog).toBeHidden();
   const open = page.locator('#bk-open');
+  // copy-pin: the opener's label is hard-coded in BookingEnquiryForm.astro (not content) and the test title names this button
   await expect(open).toHaveText('Plan your event');
   await open.click();
   await expect(dialog).toBeVisible();
@@ -196,7 +205,7 @@ test("the phone's back button closes the enquiry and stays on the page", async (
 test("the hero's Plan your event opens the enquiry", async ({ page }) => {
   await load(page);
   const heroCta = page.locator('a[href="#booking-form"]').first();
-  await expect(heroCta).toHaveText(/Plan your event/i);
+  await expect(heroCta).toContainText(venue.primaryCta.label);
   await heroCta.click();
   await expect(page.locator(DIALOG)).toBeVisible();
 });
@@ -245,8 +254,8 @@ test('the drawn cursor moves into the dialog while it is open, and back after', 
 test('the rate card opens the enquiry with its choice carried in', async ({ page }) => {
   await load(page);
   const card = page.locator('.vrc');
-  await card.getByRole('radio', { name: 'Company or organisation' }).check();
-  await card.getByRole('radio', { name: /Full day or evening/ }).check();
+  await card.getByRole('radio', { name: lane('company').name }).check();
+  await card.getByRole('radio', { name: rate('company', 'full') }).check();
   await card.locator('.vrc-cta a').click();
   await expect(page.locator(DIALOG)).toBeVisible();
   await expect(stepHead(page, 1)).toBeFocused();
@@ -277,7 +286,7 @@ test('the ODDspace page leads straight into the enquiry', async ({ page }) => {
   // The event card's own button opens the form. ("Organise an event" in the
   // hero does not: it shows the venue first, see oddspace-conversion.spec.ts.)
   const cta = page.locator('.odds-enter-card a[href="/oddspace/venue/#booking-form"]');
-  await expect(cta).toHaveText(/Plan your event/i);
+  await expect(cta).toContainText(content('oddspace').eventEnquiry.cta.label);
 });
 
 test.describe('the newsletter popup', () => {
@@ -733,13 +742,27 @@ test('the space descriptions still match the event info pack', async ({ page }) 
   // pack. If the pack changes and the form does not, this fails.
   await page.goto('/oddspace/event-info-pack/');
   const pack = page.locator('main');
-  for (const figure of ['150 people, 320 m²', '30 people', '50 seated', '150.2 m²']) {
-    await expect(pack).toContainText(figure);
+  // The figures the form copies: each room's capacity and floor areas.
+  const rooms = Object.values(SPACE_INFO);
+  const areas = rooms.flatMap(
+    (r) => `${r.meta} ${(r.more ?? []).join(' ')}`.match(/[\d.]+ m²/g) ?? [],
+  );
+  expect(areas.length, 'the form quotes floor areas').toBeGreaterThan(0);
+  for (const area of areas) await expect(pack).toContainText(area);
+  for (const { capacity } of rooms) {
+    if (capacity) await expect(pack).toContainText(new RegExp(`\\b${capacity} (people|seated)\\b`));
   }
-  await expect(pack).toContainText(/combined capacity for your event and layout/i);
   await expect(pack).not.toContainText('230 people');
-  await expect(pack).toContainText(/fixed tiered seating/i);
-  await expect(pack).toContainText(/emergency exit only/i);
+  // The two room facts the form repeats in words (SPACE_INFO.more): the
+  // Gallery's back door and the Auditorium's seats. One word each, so
+  // rewording the sentence around the fact does not fail this.
+  await expect(pack).toContainText(/emergency exit/i);
+  await expect(pack).toContainText(/fixed tier/i);
+  // Every paragraph of the pack's sections (the combined capacity, the
+  // Auditorium's fixed seating, the Gallery's emergency exit) is on the page.
+  for (const section of infoPack.sections) {
+    for (const paragraph of section.body) await expect(pack).toContainText(paragraph);
+  }
   await expect(pack).toContainText(/Sturenkatu/);
 });
 
@@ -762,6 +785,7 @@ test('the summary shows every answer, and Edit returns to it', async ({ page }) 
     await expect(review).toContainText(text);
   }
   await expect(page.locator('#bookingEnquiryForm .form-status')).toContainText(
+    // copy-pin: the reply promise is hard-coded in booking-enquiry-form.ts (REPLY_PROMISE), not content, and the footer must keep making it
     'availability and a price',
   );
 
@@ -787,6 +811,7 @@ test('Send without consent stays on the summary and marks it', async ({ page }) 
   );
   await page.check('input[name="consent_privacy"]');
   await expect(page.locator('#bookingEnquiryForm .form-status')).toContainText(
+    // copy-pin: the reply promise is hard-coded in booking-enquiry-form.ts (REPLY_PROMISE), not content, and the footer must keep making it
     'availability and a price',
   );
 });
@@ -1018,6 +1043,7 @@ test('a first event here asks for one to three viewing times, and sends them', a
   await page.check('#bk-before-false');
   const visit = page.locator('#bk-visit');
   await expect(visit).toBeVisible();
+  // copy-pin: written in src/components/sections/BookingEnquiryForm.astro, not in the content files
   await expect(visit).toContainText('30-minute look round');
   // Next without a time is refused, on this question.
   await page.click(NEXT);

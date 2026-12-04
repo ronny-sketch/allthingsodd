@@ -15,6 +15,7 @@ const EVENT_SLUG = 'oddference-2027';
 
 const CATALOG_OK = {
   ok: true,
+  // copy-pin: mocked backend response; the event name as the real catalogue returns it, not page copy
   event: { slug: EVENT_SLUG, name: 'ODDference 2027', currency: 'EUR' },
   ticketTypes: [
     {

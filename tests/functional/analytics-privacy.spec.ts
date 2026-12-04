@@ -21,7 +21,7 @@ const LOG_KEY = '__odd_gtag_commands';
 
 const CATALOG = {
   ok: true,
-  event: { slug: EVENT_SLUG, name: 'ODDference 2027', currency: 'EUR', pricesIncludeTax: false },
+  event: { slug: EVENT_SLUG, name: 'Test event 2027', currency: 'EUR', pricesIncludeTax: false },
   ticketTypes: [
     {
       id: 'tt_blind_bird',
@@ -34,7 +34,7 @@ const CATALOG = {
       taxRateBps: 1350,
       maxPerOrder: 10,
       admissionsPerUnit: 1,
-      benefits: ['Full ODDference 2027 access'],
+      benefits: ['Test benefit'],
       availableToPurchase: 10,
     },
   ],

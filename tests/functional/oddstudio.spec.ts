@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { page as content } from '../content';
 
 // ODDstudio (2026-09-11) — the commercial facts this page exists to state,
 // asserted on the rendered HTML.
@@ -19,6 +20,9 @@ import { test, expect } from '@playwright/test';
 const STUDIO = '/oddstudio/';
 const SPACE = '/oddspace/';
 
+const studio = content('oddstudio');
+const space = content('oddspace');
+
 test('the studio page states plainly that it is not in the membership', async ({ page }) => {
   await page.goto(STUDIO);
 
@@ -28,6 +32,8 @@ test('the studio page states plainly that it is not in the membership', async ({
   const text = (await carveOut.textContent()) ?? '';
   // The two numbers that make the sentence mean anything.
   expect(text).toContain('€150');
+  expect(text).toContain(studio.access.body);
+  // copy-pin: the page must say the studio is not part of the membership
   expect(text).toMatch(/not (part of|included)/i);
 });
 
@@ -36,7 +42,9 @@ test('both rate cards are published, and members are cheaper than non-members', 
 }) => {
   await page.goto(STUDIO);
 
+  // copy-pin: written in src/pages/oddstudio.astro, not in the content files
   const memberRates = page.locator('.odst-rate-table', { hasText: 'ODDspace members' });
+  // copy-pin: written in src/pages/oddstudio.astro, not in the content files
   const publicRates = page.locator('.odst-rate-table', { hasText: 'Without a membership' });
 
   await expect(memberRates).toBeVisible();
@@ -72,6 +80,8 @@ test('ODDspace carries the carve-out and routes to the studio page', async ({ pa
   const callout = page.locator('.odds-studio-callout');
   await expect(callout).toBeVisible();
   await expect(callout).toContainText('€150');
+  await expect(callout).toContainText(space.studioCallout.headline);
+  // copy-pin: the callout must say the studio is not included in the membership
   await expect(callout).toContainText('not included');
 
   // The button Ronny asked for, and the card link beside it — both must
