@@ -368,10 +368,11 @@ test.describe('the lifecycle around playback', () => {
 
     const toggle = page.locator('[data-video-stage] .video-toggle').first();
     await expect(toggle).toBeVisible();
-    await expect(toggle).toHaveAttribute('aria-label', /^Pause preview of ODDfest 2026/);
+    // The film's name after these words comes from the content files.
+    await expect(toggle).toHaveAttribute('aria-label', /^Pause preview of /);
     await toggle.click();
     expect(await first()).toBe(false);
-    await expect(toggle).toHaveAttribute('aria-label', /^Play preview of ODDfest 2026/);
+    await expect(toggle).toHaveAttribute('aria-label', /^Play preview of /);
     // The button sits over a card that is one big link: pressing it must not
     // also open the film.
     await expect(page.locator('#film-dialog')).not.toHaveAttribute('open', '');
