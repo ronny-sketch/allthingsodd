@@ -4,6 +4,8 @@ import { page as content } from '../content';
 const home = content('index');
 const oddference = content('oddference');
 const speakers = content('oddference-speakers').lineup.speakers;
+// Only a speaker with a public question has a back to the card.
+const withHook = speakers.filter((s: any) => s.publicHook);
 // The text a speaker card shows on its back: the public bio, else the hub bio.
 const bio = (s: any) => s.publicBio ?? s.body;
 const questions = oddference.faq.map((item: any) => item.question);
@@ -190,14 +192,12 @@ test('nothing user-facing still advertises the retired production domain', async
   }
 });
 
-test('ODDference shows its approved eight-question FAQ after tickets and partnerships', async ({
-  page,
-}) => {
+test('ODDference shows its approved FAQ after tickets and partnerships', async ({ page }) => {
   await page.goto('/oddference');
 
   const faq = page.locator('#faq');
   await expect(faq.getByRole('heading', { name: 'Frequently asked questions' })).toBeVisible();
-  await expect(faq.locator('details')).toHaveCount(8);
+  await expect(faq.locator('details')).toHaveCount(questions.length);
 
   await expect(faq.locator('summary')).toHaveText(questions);
 
@@ -214,13 +214,18 @@ test('ODDference shows its approved eight-question FAQ after tickets and partner
   await expect(firstItem).toContainText(oddference.faq[0].answer);
 });
 
-test('ODDference shows the 2026 speaker banner after its three themes and omits the former session list', async ({
+test('ODDference shows its 2026 sessions and speaker banner once, after the three themes and before tickets', async ({
   page,
 }) => {
   await page.goto('/oddference');
-  await expect(page.locator('.oddc-past-sub')).toHaveCount(1);
+  const past = page.locator('.oddc-past-sub');
+  await expect(past).toHaveCount(1);
+  await expect(past.locator('.oddc-session')).toHaveCount(oddference.sessionHighlights.length);
+  await expect(past.locator('.oddc-session h3')).toHaveText(
+    oddference.sessionHighlights.map((s: any) => s.title),
+  );
+  await expect(past.getByRole('heading', { name: oddference.pastIntro.headline })).toBeVisible();
   await expect(page.locator('.oddc-sessions-sub')).toHaveCount(0);
-  await expect(page.getByRole('heading', { name: 'What was on stage.' })).toHaveCount(0);
   const order = await page.evaluate(() => {
     const themes = document.querySelector('.oddc-reasons');
     const past = document.querySelector('.oddc-past-sub');
@@ -281,12 +286,14 @@ test('ODDference speakers have public relevance hooks and mobile-readable biogra
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/oddference');
   const hooks = page.locator('.spk-card .spk-hook');
-  await expect(hooks).toHaveCount(6);
+  await expect(hooks).toHaveCount(withHook.length);
   await expect(hooks.first()).toHaveText(speakers[0].publicHook);
   await expect(hooks.nth(1)).toHaveText(speakers[1].publicHook);
-  await expect(page.locator('.spk-card .spk-bio')).toHaveCount(6);
+  await expect(page.locator('.spk-card .spk-bio')).toHaveCount(withHook.length);
   await expect(page.locator('.spk-card .spk-bio').first()).toContainText(bio(speakers[0]));
-  await expect(page.locator('.spk-card .spk-bio').last()).toContainText(bio(speakers[5]));
+  await expect(page.locator('.spk-card .spk-bio').last()).toContainText(
+    bio(withHook[withHook.length - 1]),
+  );
 
   const first = page.locator('.spk-card').first();
   await expect(first.locator('.spk-front .spk-hook')).toHaveCount(0);
@@ -319,7 +326,7 @@ test('ODDference public speaker positioning follows the submitted speaker bios',
 }) => {
   await page.goto('/oddference');
   const cards = page.locator('.spk-card');
-  await expect(cards).toHaveCount(6);
+  await expect(cards).toHaveCount(speakers.length);
   for (const i of [1, 2, 3, 5]) {
     await expect(cards.nth(i).locator('.spk-hook')).toHaveText(speakers[i].publicHook);
     await expect(cards.nth(i).locator('.spk-bio')).toContainText(bio(speakers[i]));
@@ -332,9 +339,9 @@ test('ODDference keeps speaker questions on the reverse and places the aftermovi
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/oddference');
   const cards = page.locator('.spk-card');
-  await expect(cards).toHaveCount(6);
+  await expect(cards).toHaveCount(speakers.length);
   await expect(cards.locator('.spk-front .spk-hook')).toHaveCount(0);
-  await expect(cards.locator('.spk-back .spk-hook')).toHaveCount(6);
+  await expect(cards.locator('.spk-back .spk-hook')).toHaveCount(withHook.length);
   await expect(cards.first().locator('.spk-front .spk-name')).toBeVisible();
   const order = await page.evaluate(() => {
     const tickets = document.querySelector('#tickets');

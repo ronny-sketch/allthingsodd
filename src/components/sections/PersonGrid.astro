@@ -1,8 +1,8 @@
 ---
-// Speaker grid — ODDference's past speakers, its only caller since About
-// dropped its People section. `image` is optional: a card without one keeps
-// the plain typographic treatment; ODDference's speakers have real, verified
-// photos, which render as a photo-led card instead.
+// Speaker grid — ODDference's past speakers and the 2027 lineup on
+// /oddference/v2/. `image` is optional: a speaker with a real, verified photo
+// gets a photo-led card; one without gets the same card with `knownFor` (or
+// the name) in the photo's place, so no card is an empty box.
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 
@@ -13,11 +13,16 @@ interface Person {
   bio?: string;
   href?: string;
   image?: ImageMetadata;
+  // Shown in the photo slot when there is no photo (2026-12-06).
+  knownFor?: string;
 }
 interface Props {
   items: Person[];
+  // Optional last cell after the people, spanning to the end of its row
+  // (2026-12-06): fills the gap a short last row would leave.
+  moreLabel?: string;
 }
-const { items } = Astro.props;
+const { items, moreLabel } = Astro.props;
 ---
 
 <div class="person-grid reveal">
@@ -25,10 +30,14 @@ const { items } = Astro.props;
     items.map((p) => {
       const Tag = p.href ? 'a' : 'div';
       return (
-        <Tag class={`person-card ${p.image ? 'has-photo' : ''}`} href={p.href}>
-          {p.image && (
+        <Tag class={`person-card ${p.image ? 'has-photo' : 'no-photo'}`} href={p.href}>
+          {p.image ? (
             <div class="person-photo">
               <Image src={p.image} alt="" width={480} />
+            </div>
+          ) : (
+            <div class="person-photo is-text" aria-hidden={p.knownFor ? undefined : 'true'}>
+              <span class="person-known">{p.knownFor ?? p.name}</span>
             </div>
           )}
           <span class="person-name">{p.name}</span>
@@ -40,6 +49,16 @@ const { items } = Astro.props;
         </Tag>
       );
     })
+  }
+  {
+    moreLabel && (
+      <div
+        class="person-card person-more"
+        style={`--more-wide: ${5 - (items.length % 5)}; --more-narrow: ${2 - (items.length % 2)}`}
+      >
+        {moreLabel}
+      </div>
+    )
   }
 </div>
 
@@ -71,8 +90,40 @@ const { items } = Astro.props;
   /* Photo-led card (ODDference's speaker roster): the photo takes the top
      of the card edge-to-edge, and name/role sit under it with narrower
      inline padding than the plain card's 1.8rem (see below). */
-  .person-card.has-photo {
+  .person-card:is(.has-photo, .no-photo) {
+    --person-pad: 0.9rem;
     padding: 0 0 var(--space-4);
+  }
+  /* No photo yet (2026-12-06): the slot keeps the photo's 4 / 5, so every
+     card in a row has the same image height and the names line up. What the
+     speaker is known for sits in it, bottom left, in Paper on the backstage
+     ground, inset like the name beneath. No placeholder art, no initials. */
+  .person-photo.is-text {
+    display: flex;
+    align-items: flex-end;
+    padding: var(--person-pad);
+    background: var(--color-backstage);
+  }
+  .person-known {
+    font: var(--text-heading);
+    letter-spacing: var(--tracking-heading);
+    color: var(--color-paper);
+    overflow-wrap: break-word;
+    min-width: 0;
+  }
+  /* The last cell: same ground as the cards, one label, centred. */
+  /* Spans the rest of the last row (a full row when the people fill it).
+     `auto / -1` can't do that: an auto start resolves to span 1. The span
+     is worked out per column count (5 wide, 2 narrow) in the markup. */
+  .person-more {
+    grid-column: span var(--more-wide, 1);
+    display: flex;
+    align-items: center;
+    padding: var(--person-pad, 0.9rem);
+    font: var(--text-heading);
+    letter-spacing: var(--tracking-heading);
+    color: var(--color-paper-60);
+    text-wrap: balance;
   }
   .person-photo {
     aspect-ratio: 4 / 5;
@@ -94,9 +145,9 @@ const { items } = Astro.props;
       filter: contrast(1.05) saturate(1.25) grayscale(0);
     }
   }
-  .person-card.has-photo .person-name,
-  .person-card.has-photo .person-role,
-  .person-card.has-photo .person-bio {
+  .person-card:is(.has-photo, .no-photo) .person-name,
+  .person-card:is(.has-photo, .no-photo) .person-role,
+  .person-card:is(.has-photo, .no-photo) .person-bio {
     padding-inline: 0.9rem;
   }
   /* A fifth of a column is a narrow card, so the photo card's name is Forta
@@ -106,10 +157,10 @@ const { items } = Astro.props;
      leave room. `break-word` catches a word that still does not fit — phones
      narrower than 357px, or a larger browser default font size — so it
      wraps inside its card instead of running under the next one. */
-  .person-card.has-photo .person-name {
+  .person-card:is(.has-photo, .no-photo) .person-name {
     font-size: var(--font-size-body);
   }
-  .person-card.has-photo .person-role {
+  .person-card:is(.has-photo, .no-photo) .person-role {
     margin-top: 0.25rem;
   }
   .person-name,
@@ -117,19 +168,32 @@ const { items } = Astro.props;
     overflow-wrap: break-word;
   }
   @media (max-width: 1023px) {
-    .person-card.has-photo .person-name {
+    .person-card:is(.has-photo, .no-photo) {
+      --person-pad: 0.4rem;
+    }
+    .person-card:is(.has-photo, .no-photo) .person-name {
       font-size: var(--font-size-small);
     }
-    .person-card.has-photo .person-name,
-    .person-card.has-photo .person-role,
-    .person-card.has-photo .person-bio {
+    /* Same step as the names: a card is 117–157px wide here. */
+    .person-known {
+      font-size: var(--font-size-body);
+    }
+    .person-card:is(.has-photo, .no-photo) .person-name,
+    .person-card:is(.has-photo, .no-photo) .person-role,
+    .person-card:is(.has-photo, .no-photo) .person-bio {
       padding-inline: 0.4rem;
     }
   }
   @media (max-width: 720px) {
-    .person-card.has-photo .person-name,
-    .person-card.has-photo .person-role,
-    .person-card.has-photo .person-bio {
+    .person-more {
+      grid-column: span var(--more-narrow, 1);
+    }
+    .person-card:is(.has-photo, .no-photo) {
+      --person-pad: 0.6rem;
+    }
+    .person-card:is(.has-photo, .no-photo) .person-name,
+    .person-card:is(.has-photo, .no-photo) .person-role,
+    .person-card:is(.has-photo, .no-photo) .person-bio {
       padding-inline: 0.6rem;
     }
   }

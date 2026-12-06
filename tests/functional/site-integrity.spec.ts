@@ -31,6 +31,8 @@ const ROUTES = [
   '/impact-report-2026',
   // The speakers' page (2026-11-25): noindex, shared by link only.
   '/oddference/speakers',
+  // The hidden comparison draft (2026-12-06): noindex, shared by link.
+  '/oddference/v2',
   // ODDtheatre (2026-12-02): live but hidden, noindex, shared by link.
   '/oddtheatre',
 ];

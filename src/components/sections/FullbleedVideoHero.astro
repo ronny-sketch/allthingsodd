@@ -20,10 +20,14 @@ interface Props {
   // SubpageFrame's named `hero` slot by each page, not as a plain first
   // child (see SubpageFrame.astro's 2026-08-31 hero-frame comment).
   sub: string;
+  // Optional one-line promise between the h1 and the support paragraph
+  // (2026-12-06, ODDference v2): the sentence the page stands on, set above
+  // the details so it does not read as fine print. Other callers pass none.
+  promise?: string;
   // Optional supporting paragraph under the h1 (2026-09-02 copywriting
-  // pass). Neither caller passes one any more — ODDference's line moved into
-  // its premise section on 2026-09-11 and ODDfest's was cut on 2026-09-14 —
-  // because the `space` frame's composition has no paragraph.
+  // pass). ODDfest's was cut on 2026-09-14 and ODDference's on 2026-09-11,
+  // but ODDference passes one again from 2026-12-06 (one sentence saying what
+  // the event is); the `space` frame styles it in Paper on the scrim.
   support?: string;
   // Optional small secondary line under the h1/support (e.g. "Helsinki · 2027").
   meta?: string;
@@ -65,6 +69,7 @@ const {
   poster,
   eyebrow,
   sub,
+  promise,
   support,
   meta,
   logo,
@@ -129,6 +134,7 @@ const logoScale = logo ? logo.width / logo.height / SPACE_FRAME_LOGO_RATIO : 1;
     </div>
     {eyebrow && <span class="oddfest-hero-eyebrow eyebrow">{eyebrow}</span>}
     <h1 class="oddfest-hero-sub">{sub}</h1>
+    {promise && <p class="oddfest-hero-promise">{promise}</p>}
     {support && <p class="oddfest-hero-support">{support}</p>}
     {meta && <p class="oddfest-hero-meta">{meta}</p>}
     {
@@ -284,6 +290,12 @@ const logoScale = logo ? logo.width / logo.height / SPACE_FRAME_LOGO_RATIO : 1;
     letter-spacing: var(--tracking-heading);
     color: var(--color-paper);
   }
+  .oddfest-hero-promise {
+    margin: 0;
+    font: var(--text-heading);
+    letter-spacing: var(--tracking-heading);
+    color: var(--color-paper);
+  }
   .oddfest-hero-support {
     margin: 0;
     max-width: 34rem;
@@ -309,12 +321,20 @@ const logoScale = logo ? logo.width / logo.height / SPACE_FRAME_LOGO_RATIO : 1;
   @media (prefers-reduced-motion: no-preference) {
     .oddfest-hero-logo,
     .oddfest-hero-sub,
+    .oddfest-hero-promise,
+    .oddfest-hero-support,
     .oddfest-hero-meta,
     .oddfest-hero-cta {
       animation: hero-frame-in 0.9s var(--ease-out-expo) both;
     }
     .oddfest-hero-sub {
       animation-delay: 0.1s;
+    }
+    .oddfest-hero-promise {
+      animation-delay: 0.12s;
+    }
+    .oddfest-hero-support {
+      animation-delay: 0.14s;
     }
     .oddfest-hero-meta {
       animation-delay: 0.18s;
@@ -355,8 +375,15 @@ const logoScale = logo ? logo.width / logo.height / SPACE_FRAME_LOGO_RATIO : 1;
       0 1px 3px rgb(14 9 11 / 75%),
       0 8px 32px rgb(14 9 11 / 50%);
   }
+  /* Paper, not Paper-80: the line has to read on any frame of the film. */
+  .oddfest-hero--frame-space .oddfest-hero-promise,
   .oddfest-hero--frame-space .oddfest-hero-support {
-    max-width: 42rem;
+    max-width: 36rem;
+    color: var(--color-paper);
+    text-wrap: balance;
+    text-shadow:
+      0 1px 3px rgb(14 9 11 / 75%),
+      0 4px 20px rgb(14 9 11 / 50%);
   }
   .oddfest-hero--frame-space .oddfest-hero-cta :global(.pill) {
     padding: 0.8rem 1.9rem;

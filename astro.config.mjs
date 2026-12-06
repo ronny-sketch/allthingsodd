@@ -35,6 +35,8 @@ export default defineConfig({
       // /impact-report-2026/ is hidden the same way (2026-10-29): `noindex`, no
       // link from any page, shared by URL only. /oddference/speakers/ the same
       // way (2026-11-25): the speakers' own page, shared with them by link.
+      // /oddference/v2/ the same way (2026-12-06): a hidden comparison draft of
+      // the ODDference page for Ronny and Aki.
       // /oddtheatre/ the same way (2026-12-02): ODDfest 2027's closing night, a
       // live-but-hidden draft shared by link.
       // /membership/ is a redirect stub (src/pages/membership.astro), not a page.
@@ -48,6 +50,7 @@ export default defineConfig({
           '/impact-report-2026/',
           '/membership/',
           '/oddference/speakers/',
+          '/oddference/v2/',
           '/oddtheatre/',
         ].includes(new URL(page).pathname),
     }),

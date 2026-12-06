@@ -1067,20 +1067,15 @@ const pages = defineCollection({
         // makes sense once there's something to sell and someone to court.
         secondaryCta: linkCta.optional(),
         // The hero's practical-value support line (2026-09-02 copywriting
-        // pass — "A professional event for learning from creative and
-        // cultural expertise — and meeting..."), rendered under the
-        // question-headline `title`/h1. Page-specific (not on subpageBase —
-        // ODDfest's hero has no equivalent line) — see
-        // FullbleedVideoHero.astro's new optional `support` prop.
+        // pass), rendered under the h1 — see FullbleedVideoHero.astro's
+        // optional `support` prop. Page-specific (not on subpageBase —
+        // ODDfest's hero has no equivalent line).
         //
-        // Optional as of 2026-09-11, and currently unset: the hero was
-        // retuned to match ODDspace's (`frame="space"` — see
-        // FullbleedVideoHero.astro), whose composition is wordmark / short
-        // display headline / meta / CTAs with no supporting paragraph. The
-        // practical-value line that used to live here is now the first thing
-        // `concept` says, where it has room to be a real sentence instead of
-        // a caption competing with a display-sized h1. Kept in the schema
-        // because the prop still exists and a future edition may want it back.
+        // Optional. Dropped on 2026-09-11, when the hero moved to ODDspace's
+        // composition (`frame="space"`), and used again from the CRO branch
+        // of 2026-12-06: one plain sentence saying what the event is, because
+        // the h1 alone does not. The `space` frame styles it (see
+        // FullbleedVideoHero.astro).
         heroSupport: z.string().optional(),
         // The one-paragraph concept explainer directly under the hero — same
         // sectionIntro shape oddfest.whatItIs uses. This is the page's "what
@@ -1116,10 +1111,25 @@ const pages = defineCollection({
         // speakers with real photos).
         speakers: z.array(personItem).optional(),
         ticketsHeading: z.string(),
+        // Practical facts under the tickets heading (dates, venue, group
+        // bookings); blank lines become paragraphs (2026-12-06).
+        ticketsBody: z.string().optional(),
         // The 2027 speaker cloud's words (2026-12-02). The names are not here:
         // they are `lineup.speakers` in oddference-speakers.json, the one list
         // of speakers who have said yes, so the two pages cannot disagree.
-        lineupIntro: z.object({ eyebrow: z.string(), headline: z.string(), more: z.string() }),
+        // `more` is the paragraph under the heading (why these six); `hookLabel`
+        // is the small label above each card's question on its back (2026-12-06).
+        lineupIntro: z.object({
+          eyebrow: z.string(),
+          headline: z.string(),
+          more: z.string(),
+          hookLabel: z.string().optional(),
+        }),
+        // The head of the 2026 section: eyebrow, headline and a line saying the
+        // sessions listed under it are from 2026 (2026-12-06).
+        pastIntro: z
+          .object({ eyebrow: z.string(), headline: z.string(), body: z.string().optional() })
+          .optional(),
         // Kept for a real future 2027 programme (ProgrammeList is exactly
         // what it'll need) — ships empty, same "don't invent it" rule as
         // oddfest.examples. Not rendered while empty.
@@ -1260,6 +1270,13 @@ const pages = defineCollection({
               // Their own headshot from the speaker form. No photo yet = a
               // typographic card.
               image: image().optional(),
+              // Travelling in from outside Finland (2026-12-06): feeds the
+              // "of them coming from abroad" figure on /oddference/v2/.
+              abroad: z.boolean().optional(),
+              // Shown in place of a portrait until one exists (2026-12-06):
+              // what the speaker is known for, in a word or two. PersonGrid's
+              // photo-less tile sets it in the Heading role.
+              knownFor: z.string().optional(),
             }),
           ),
         }),
@@ -1297,6 +1314,36 @@ const pages = defineCollection({
             }),
           ),
           general: z.object({ label: z.string(), email: z.string() }),
+        }),
+      }),
+      // /oddference/v2/ — a hidden comparison draft (2026-12-06): "House of
+      // ODD", the same event told as concept, people, experience, tickets.
+      // `noindex`, out of the nav and out of the sitemap, shared by link, so
+      // /oddference/ and PR #260 can be compared with it. The hero, the
+      // speaker cards, the venue photos, the three questions, the aftermovie,
+      // the tickets and the FAQ are all read from oddference.json and
+      // oddference-speakers.json; only the words below are new.
+      z.object({
+        _template: z.literal('oddference-v2'),
+        seo: z.object({ title: z.string(), description: z.string().optional() }),
+        // h1 is oddference.json `title` ("The Creative Advantage", kept per Aki's brief, 2026-12-06).
+        // `promise` is the one big line under it (2026-12-06); `support` the details.
+        hero: z.object({ promise: z.string(), support: z.string() }),
+        why: sectionIntro.omit({ cta: true }),
+        // `headline` carries the literal token {count}; the page swaps in the
+        // hub lineup length (2026-12-06, v3).
+        // `more` is the last cell of the speaker grid.
+        speakers: z.object({ eyebrow: z.string(), headline: z.string(), more: z.string() }),
+        questions: z.object({ eyebrow: z.string(), headline: z.string() }),
+        house: z.object({ eyebrow: z.string(), headline: z.string(), body: z.string() }),
+        // v2 keeps its own ticket heading; the mailto is built on the page
+        // from subject + body (no recipient: the person picks one).
+        tickets: z.object({
+          heading: z.string(),
+          bossLine: z.string(),
+          bossLabel: z.string(),
+          bossSubject: z.string(),
+          bossBody: z.string(),
         }),
       }),
       // /oddtheatre/ — ODDfest 2027's closing night, a hidden draft page

@@ -2,7 +2,8 @@
 interface Card {
   number: string;
   title: string;
-  body: string;
+  // Optional since 2026-12-06: /oddference/v2/ shows its three questions as titles only.
+  body?: string;
   // Optional link under the body (2026-11-25: each speaker on
   // /oddference/speakers/ links to their own site). Off-site links open in a
   // new tab, same rule as Pill.
@@ -31,7 +32,7 @@ const perRow = cards.length === 4 ? 2 : Math.min(cards.length, 3);
       <div>
         <div class="band-meta">{c.number}</div>
         <Heading>{c.title}</Heading>
-        <p>{c.body}</p>
+        {c.body && <p>{c.body}</p>}
         {c.link && (
           <a
             class="oddf-grid-link"
