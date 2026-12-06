@@ -1,8 +1,7 @@
 ---
 // /oddference/v2/ — a hidden comparison draft for Ronny + Aki, 2026-12-06.
-// "House of ODD": the same event told as concept and story, the people, the
-// experience (Tanssin talo as a house that lives), the film, the three
-// questions with who is on stage for each, then the tickets. Spec: scratchpad reports-v2/BUILD-v2.md. `noindex`,
+// v3 (2026-12-06), "less is more": hero, why, speakers, the three questions,
+// the venue and film, tickets, FAQ. One job per section. `noindex`,
 // out of the nav and out of the sitemap (astro.config.mjs), like
 // /oddference/speakers/, so /oddference/ and PR #260 stay as they are and the
 // three can be compared.
@@ -40,20 +39,16 @@ if (!page.heroMedia.video || !page.heroMedia.poster)
 const hub = await getEntry('pages', 'oddference-speakers');
 if (!hub || hub.data._template !== 'oddference-speakers')
   throw new Error('oddference-speakers.json content entry missing or malformed');
-const speakers = hub.data.lineup.speakers.map((s) => ({
-  name: s.title,
-  role: s.tag,
-  image: s.image,
-}));
-// The three figures under the hero: counted from the hub, so they cannot drift.
-const stats = [
-  { value: String(speakers.length), label: v2.stats.speakers },
-  {
-    value: String(hub.data.lineup.speakers.filter((s) => s.abroad).length),
-    label: v2.stats.abroad,
-  },
-  { value: '2', label: v2.stats.days },
-];
+// Based outside Finland first, then speakers with a photo; otherwise hub order
+// (Array.sort is stable). The hub file itself is not reordered.
+const lineup = hub.data.lineup.speakers;
+const rank = (s: (typeof lineup)[number]) => (s.abroad ? 0 : 2) + (s.image ? 0 : 1);
+const speakers = [...lineup]
+  .sort((a, b) => rank(a) - rank(b))
+  .map((s) => ({ name: s.title, role: s.tag, image: s.image }));
+
+// No recipient: the person picks one.
+const bossHref = `mailto:?subject=${encodeURIComponent(v2.tickets.bossSubject)}&body=${encodeURIComponent(v2.tickets.bossBody)}`;
 
 const paragraphs = (text: string) =>
   text
@@ -73,52 +68,52 @@ const paragraphs = (text: string) =>
       slot="hero"
       video={page.heroMedia.video}
       poster={page.heroMedia.poster}
-      sub={page.title}
+      sub={v2.hero.headline}
       meta={page.meta}
       logo={oddferenceWordmark}
       logoAlt="ODDference"
-      support={v2.heroSupport}
+      support={v2.hero.support}
       primaryCta={page.primaryCta}
       accent="signal"
       frame="space"
     />
 
-    <section class="oddc-sub">
-      <div class="wrap">
-        <ul class="oddc-stats reveal">
-          {
-            stats.map((st) => (
-              <li class="oddc-stat">
-                <span class="oddc-stat-value">{st.value}</span>
-                <span class="oddc-stat-label">{st.label}</span>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-    </section>
-
     <SectionIntro eyebrow={v2.why.eyebrow} headline={v2.why.headline} body={v2.why.body} lead />
 
-    <section class="oddc-sub">
+    <section class="oddc-sub" id="speakers">
       <div class="wrap flow">
         <div class="section-head">
-          <span class="eyebrow">{v2.people.eyebrow}</span>
-          <h2>{v2.people.headline}</h2>
-          {paragraphs(v2.people.body).map((para) => <p class="oddc-lede">{para}</p>)}
+          <span class="eyebrow">{v2.speakers.eyebrow}</span>
+          <h2>{v2.speakers.headline.replace('{count}', String(speakers.length))}</h2>
+          <p class="oddc-lede">{v2.speakers.lede}</p>
         </div>
         <PersonGrid items={speakers} />
       </div>
     </section>
 
-    <section class="oddc-sub">
+    <section class="oddc-sub" id="questions">
+      <div class="wrap flow">
+        <div class="section-head">
+          <span class="eyebrow">{v2.questions.eyebrow}</span>
+          <h2>{v2.questions.headline}</h2>
+        </div>
+        <FeatureGrid
+          cards={page.reasons.map((r) => ({
+            number: r.eyebrow ?? r.number,
+            title: r.title,
+            body: r.body,
+          }))}
+        />
+      </div>
+    </section>
+
+    <section class="oddc-sub" id="venue">
       <div class="wrap flow">
         <div class="section-head">
           <span class="eyebrow">{v2.house.eyebrow}</span>
           <h2>{v2.house.headline}</h2>
           {paragraphs(v2.house.body).map((para) => <p class="oddc-lede">{para}</p>)}
         </div>
-        <FeatureGrid cards={v2.house.rooms} />
         <PhotoWall photos={hub.data.venuePhotos.items} />
         <p class="oddc-credit">{hub.data.venuePhotos.credit}</p>
       </div>
@@ -126,44 +121,23 @@ const paragraphs = (text: string) =>
 
     {page.aftermovie && <AftermovieFeature {...page.aftermovie} />}
 
-    <section class="oddc-sub">
-      <div class="wrap flow">
-        <div class="section-head">
-          <span class="eyebrow">{v2.questions.eyebrow}</span>
-          <h2>{v2.questions.headline}</h2>
-          {v2.questions.body && <p class="oddc-lede">{v2.questions.body}</p>}
-        </div>
-        {/* Not FeatureGrid: each card ends with who is on stage for it. */}
-        <ol class="oddc-questions reveal">
-          {
-            page.reasons.map((r, i) => (
-              <li>
-                <div class="band-meta">{r.eyebrow ?? r.number}</div>
-                <h3>{r.title}</h3>
-                <p>{r.body}</p>
-                <p>
-                  {v2.questions.lineupLabel} {v2.questions.lineup[i]}.
-                </p>
-              </li>
-            ))
-          }
-        </ol>
-      </div>
-    </section>
-
     <section class="oddc-sub" id="tickets">
       <div class="wrap">
         <div class="oddc-convert reveal">
           <div class="oddc-convert-tickets flow">
             <div class="section-head">
               <span class="eyebrow">ODDference 2027</span>
-              <h2>{page.ticketsHeading}</h2>
+              <h2>{v2.tickets.heading}</h2>
               {
                 page.ticketsBody &&
                   paragraphs(page.ticketsBody).map((para) => <p class="oddc-lede">{para}</p>)
               }
             </div>
             {page.tickets && page.tickets.length > 0 && <PricingGrid items={page.tickets} />}
+            <p class="oddc-boss">
+              {v2.tickets.bossLine}
+              <a href={bossHref}>{v2.tickets.bossLabel}</a>
+            </p>
           </div>
           <div class="oddc-convert-partner">
             <span class="eyebrow">{page.partnershipCta.eyebrow}</span>
@@ -202,70 +176,25 @@ const paragraphs = (text: string) =>
     color: var(--color-paper-60);
   }
 
-  /* Three figures in one row, stacked on phones: Display numbers, Body
-     labels in Paper 60. */
-  .oddc-stats {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-content);
-    text-align: center;
-  }
-  @media (max-width: 700px) {
-    .oddc-stats {
-      grid-template-columns: minmax(0, 1fr);
-    }
-  }
-  .oddc-stat {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
-  }
-  .oddc-stat-value {
-    font: var(--text-display);
-    letter-spacing: var(--tracking-display);
-    color: var(--color-paper);
-    font-variant-numeric: tabular-nums;
-  }
-  .oddc-stat-label {
-    font: var(--text-body);
-    color: var(--color-paper-60);
-  }
-
-  /* The three questions, each with its lineup line. Same hairline-grid card
-     as FeatureGrid: backstage ground, 1px gap, Heading title, Body text. */
-  .oddc-questions {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1px;
-  }
-  @media (max-width: 900px) {
-    .oddc-questions {
-      grid-template-columns: minmax(0, 1fr);
-    }
-  }
-  .oddc-questions li {
-    background: var(--color-backstage);
-    padding: 1.8rem;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-  }
-  .oddc-questions h3 {
-    margin: 0;
-    font: var(--text-heading);
-    letter-spacing: var(--tracking-heading);
-    color: var(--color-paper);
-  }
-  .oddc-questions p {
+  /* The convince-your-boss line under the ticket cards: Body size, quiet
+     underlined link in the same style as SectionIntro's text link. */
+  .oddc-boss {
     margin: 0;
     font: var(--text-body);
     color: var(--color-paper-60);
+  }
+  .oddc-boss a {
+    margin-left: var(--space-2);
+    color: var(--color-paper-80);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+    text-decoration-color: var(--color-paper-20);
+    transition: color var(--duration-fast) ease;
+  }
+  .oddc-boss a:hover {
+    color: var(--color-heat);
+    text-decoration-color: var(--color-heat);
   }
 
   .oddc-credit {

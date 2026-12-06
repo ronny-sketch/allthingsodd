@@ -1322,31 +1322,21 @@ const pages = defineCollection({
       z.object({
         _template: z.literal('oddference-v2'),
         seo: z.object({ title: z.string(), description: z.string().optional() }),
-        heroSupport: z.string(),
+        hero: z.object({ headline: z.string(), support: z.string() }),
         why: sectionIntro.omit({ cta: true }),
-        // Three figures straight after the hero (2026-12-06). The numbers are
-        // computed from the speakers hub on the page; these are the labels.
-        stats: z.object({ speakers: z.string(), abroad: z.string(), days: z.string() }),
-        people: z.object({
-          eyebrow: z.string(),
-          headline: z.string(),
-          body: z.string(),
-        }),
-        house: z.object({
-          eyebrow: z.string(),
-          headline: z.string(),
-          body: z.string(),
-          rooms: z.array(featureCard),
-        }),
-        questions: z.object({
-          eyebrow: z.string(),
-          headline: z.string(),
-          body: z.string().optional(),
-          // Who is on stage for each of the three questions, index-aligned
-          // with oddference.json `reasons` (2026-12-06). Every name must be a
-          // hub speaker title; the v2 spec checks it.
-          lineupLabel: z.string(),
-          lineup: z.array(z.string()),
+        // `headline` carries the literal token {count}; the page swaps in the
+        // hub lineup length (2026-12-06, v3).
+        speakers: z.object({ eyebrow: z.string(), headline: z.string(), lede: z.string() }),
+        questions: z.object({ eyebrow: z.string(), headline: z.string() }),
+        house: z.object({ eyebrow: z.string(), headline: z.string(), body: z.string() }),
+        // v2 keeps its own ticket heading; the mailto is built on the page
+        // from subject + body (no recipient: the person picks one).
+        tickets: z.object({
+          heading: z.string(),
+          bossLine: z.string(),
+          bossLabel: z.string(),
+          bossSubject: z.string(),
+          bossBody: z.string(),
         }),
       }),
       // /oddtheatre/ — ODDfest 2027's closing night, a hidden draft page

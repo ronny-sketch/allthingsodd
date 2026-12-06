@@ -3,58 +3,34 @@
   "seo": {
     "title": "ODDference 2027: House of ODD (draft v2) | All Things ODD"
   },
-  "heroSupport": "For two days Tanssin talo becomes the House of ODD. Artists, performers and designers talk about their work there with leaders from business and society.",
-  "stats": {
-    "speakers": "speakers confirmed so far",
-    "abroad": "of them based outside Finland",
-    "days": "days, 22 and 23 April 2027"
+  "hero": {
+    "headline": "Business lessons from designers, actors and a magician.",
+    "support": "And the COO of Obama’s 2008 campaign. Two days in Helsinki."
   },
   "why": {
     "eyebrow": "Why ODDference",
-    "headline": "Creative expertise is too useful to leave until the end.",
-    "body": "Creativity shapes what people notice, want, remember and care about. Yet many organisations still bring it in at the end, as decoration or entertainment, after the important decisions are made. ODDference brings it in at the start. For two days, people whose work is making others notice and care show how they do it, in the same house as the people who run companies and public institutions.\n\nNew Nordic Way rf, the Helsinki non-profit behind ODD, was founded in 2023, and the first ODDfest followed in 2025. In 2026 ODDference ran for two days, with more than 50 speakers and more than 30 sessions. In 2027 it takes over Tanssin talo, in the middle of ODDfest, Helsinki’s creative week."
+    "headline": "Many organisations bring creative people in last. ODDference brings them in first.",
+    "body": "Creativity decides what people notice, want, remember and care about. Yet many organisations still bring it in at the end, as decoration or entertainment, after the decisions are made.\n\nFor two days, people who do this for a living show leaders from business and wider society how they work, up close. In 2026 ODDference had more than 50 speakers and more than 30 sessions."
   },
-  "people": {
-    "eyebrow": "ODDference 2027 speakers",
-    "headline": "Confirmed so far.",
-    "body": "The COO of Obama’s 2008 campaign. The director of Käärijä’s Cha Cha Cha video, whose idea the neon green was. The co-founder of the studio behind the multisensory fireworks at London’s 2013 New Year’s Eve. The head of design at Fiskars, the co-founder of IVANAhelsinki, two of the people who built Idean, and the magician in residence at the Institute for the Future.\n\nEach of them has done something organisations also have to do: run the operations of a presidential campaign, help a song become impossible to miss, keep a company founded in 1649 designing new things. At ODDference they show how, to the people who can use it."
-  },
-  "house": {
-    "eyebrow": "House of ODD",
-    "headline": "The whole building is part of the programme.",
-    "body": "ODDference takes over Tanssin talo, Helsinki’s house for dance inside the Cable Factory. Erkko, the big hall, holds the main stage. The rest of the house is being filled with art, installations and performance, and we’re bringing in actors and volunteers to play parts in it. The idea is that everyone in the building helps make it.\n\nWhat happens in each room is being built now. We’ll show it here as it’s confirmed.",
-    "rooms": [
-      {
-        "number": "00",
-        "title": "Glass Courtyard",
-        "body": "Where you come in, under the building's dotted facade."
-      },
-      {
-        "number": "01",
-        "title": "Erkko",
-        "body": "Red seats rising to a black stage under an open lighting grid."
-      },
-      {
-        "number": "02",
-        "title": "Lobby",
-        "body": "Board-marked concrete and a round window."
-      },
-      {
-        "number": "03",
-        "title": "The Cellar",
-        "body": "Bare concrete and columns, one floor down. What happens here isn't announced yet."
-      }
-    ]
+  "speakers": {
+    "eyebrow": "Speakers",
+    "headline": "{count} speakers confirmed so far.",
+    "lede": "Picked because they make people notice, care and take part."
   },
   "questions": {
-    "eyebrow": "The questions",
-    "headline": "Three questions shape the programme.",
-    "body": "Bring the one closest to your own work. The people on stage come at it from design, film, theatre, magic, foresight and an election campaign, and you take back how they did it.",
-    "lineupLabel": "Whose work is closest to this:",
-    "lineup": [
-      "Petteri Masalin, Paola Suhonen, Sam Bompas, Heikki Slåen",
-      "Henry De Sio, Tim Leberecht, Elsa Saisio, Henkka Hyppönen",
-      "Adah Parris, Ida Faldbakken, Ferdinando Buscema, Risto Lähdesmäki, Mikko-Pekka Hanski"
-    ]
+    "eyebrow": "The programme",
+    "headline": "Three questions. Two days."
+  },
+  "house": {
+    "eyebrow": "The venue",
+    "headline": "Tanssin talo. For two days, the House of ODD.",
+    "body": "Helsinki’s house for dance, inside the Cable Factory in Ruoholahti. Erkko, the big hall, holds the main stage. We’re filling the rest of the building with art, installations and performance, and bringing in actors and volunteers to play parts in it. The idea is that everyone in the building helps make it.\n\nWhat happens in each room is being built now. We’ll show it here as it’s confirmed."
+  },
+  "tickets": {
+    "heading": "What it costs to bring creativity in first.",
+    "bossLine": "Need a yes first?",
+    "bossLabel": "Send your manager the case →",
+    "bossSubject": "ODDference 2027, 22–23 April, Helsinki",
+    "bossBody": "Hi,\n\nI’d like to go to ODDference, a two-day business conference powered by creative expertise, on 22–23 April 2027 at Tanssin talo in Helsinki.\n\nThe speakers include Henry De Sio, COO of Barack Obama’s 2008 presidential campaign, Sam Bompas, co-founder of Bompas & Parr, and Petteri Masalin, who leads the Fiskars design team. The programme is built on three questions: why anyone should care, what makes people want to take part, and how to create what doesn’t exist yet.\n\nI’ll bring back what I learn and share it with the team. We can book with company details and ask for an invoice, and if I can’t go, the ticket can be moved to a colleague for free.\n\nProgramme, speakers and current prices: https://allthingsodd.co/oddference/\n\nThanks"
   }
 }
