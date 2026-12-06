@@ -1309,6 +1309,46 @@ const pages = defineCollection({
           general: z.object({ label: z.string(), email: z.string() }),
         }),
       }),
+      // /oddference/v2/ — a hidden comparison draft (2026-12-06): "House of
+      // ODD", the same event told as concept, people, experience, tickets.
+      // `noindex`, out of the nav and out of the sitemap, shared by link, so
+      // /oddference/ and PR #260 can be compared with it. The hero, the six
+      // speaker cards, the venue photos, the three questions, the aftermovie,
+      // the tickets and the FAQ are all read from oddference.json and
+      // oddference-speakers.json; only the words below are new.
+      z.object({
+        _template: z.literal('oddference-v2'),
+        seo: z.object({ title: z.string(), description: z.string().optional() }),
+        heroSupport: z.string(),
+        why: sectionIntro.omit({ cta: true }),
+        people: z.object({
+          eyebrow: z.string(),
+          headline: z.string(),
+          body: z.string(),
+          alsoLabel: z.string(),
+          // Confirmed, no photo yet. Same rule as the speaker tags: words,
+          // never dot-separated stacks.
+          also: z.array(
+            z.object({
+              name: z.string(),
+              credential: z.string().refine((value) => !/[\u00b7\u2022\u2219\u22c5]/u.test(value), {
+                message: 'Credentials must use words, commas or "and", not separator dots',
+              }),
+            }),
+          ),
+        }),
+        house: z.object({
+          eyebrow: z.string(),
+          headline: z.string(),
+          body: z.string(),
+          rooms: z.array(featureCard),
+        }),
+        questions: z.object({
+          eyebrow: z.string(),
+          headline: z.string(),
+          body: z.string().optional(),
+        }),
+      }),
       // /oddtheatre/ — ODDfest 2027's closing night, a hidden draft page
       // (2026-12-02): `noindex`, out of the nav and out of the sitemap, shared
       // by link. Copy is the 2.12 brief verbatim; every "⚑" in it is a draft

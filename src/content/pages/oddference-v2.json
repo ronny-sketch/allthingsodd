@@ -1,0 +1,60 @@
+{
+  "_template": "oddference-v2",
+  "seo": {
+    "title": "ODDference 2027: House of ODD (draft v2) | All Things ODD"
+  },
+  "heroSupport": "For two days Tanssin talo becomes the House of ODD. Artists, performers and designers talk about their work there with leaders from business and society.",
+  "why": {
+    "eyebrow": "Why ODDference",
+    "headline": "Creativity belongs closer to the centre.",
+    "body": "ODDference puts people whose work is imagination and performance in the same house as the people who run companies and public institutions. Creatives aren't the entertainment and companies aren't just the sponsors. Both have their own reasons to be there.\n\nNew Nordic Way rf, the Helsinki non-profit behind ODD, was founded in 2023. The first ODDfest followed in 2025, and in 2026 ODDference grew into a conference. In 2027 it takes over Tanssin talo for two days, in the middle of ODDfest, Helsinki's creative week."
+  },
+  "people": {
+    "eyebrow": "ODDference 2027 speakers",
+    "headline": "Confirmed so far.",
+    "body": "A theatre actor, a magic experience designer, a robotics researcher and the COO of Obama's 2008 campaign are among them. Each of them works on getting people to take part in something.",
+    "alsoLabel": "Also confirmed, photos to come:",
+    "also": [
+      {
+        "name": "Hooman Samani",
+        "credential": "Reader in Creative Robotics at University of the Arts London"
+      },
+      {
+        "name": "Tatu Petersen-Jessen",
+        "credential": "CEO and co-founder of the games AI company Odd Latent"
+      }
+    ]
+  },
+  "house": {
+    "eyebrow": "House of ODD",
+    "headline": "The whole building is part of the programme.",
+    "body": "For both days ODDference takes over Tanssin talo, Helsinki's house for dance inside the Cable Factory. Erkko, the big hall, holds the main stage. The rest of the house is being filled with art, installations and performance, and we're bringing in actors and volunteers to play parts in it. The idea is that everyone in the building helps make it.\n\nWhat happens in each room is being built now. We'll show it here as it's confirmed.",
+    "rooms": [
+      {
+        "number": "00",
+        "title": "Glass Courtyard",
+        "body": "Where you come in, under the building's dotted facade."
+      },
+      {
+        "number": "01",
+        "title": "Erkko",
+        "body": "Red seats rising to a black stage under an open lighting grid."
+      },
+      {
+        "number": "02",
+        "title": "Lobby",
+        "body": "Board-marked concrete and a round window."
+      },
+      {
+        "number": "03",
+        "title": "The Cellar",
+        "body": "Bare concrete and columns, one floor down. What happens here isn't announced yet."
+      }
+    ]
+  },
+  "questions": {
+    "eyebrow": "The questions",
+    "headline": "Three questions shape the programme.",
+    "body": "Bring the one closest to your own work. The people on stage come at it from theatre, games, robotics, magic and an election campaign, and you take back how they did it."
+  }
+}

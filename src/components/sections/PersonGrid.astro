@@ -16,11 +16,14 @@ interface Person {
 }
 interface Props {
   items: Person[];
+  // Desktop columns. 5 is the ten-speaker 5 x 2 wall; 3 is for six cards
+  // (/oddference/v2/, 2026-12-06). Two columns on phones either way.
+  columns?: 3 | 5;
 }
-const { items } = Astro.props;
+const { items, columns = 5 } = Astro.props;
 ---
 
-<div class="person-grid reveal">
+<div class:list={['person-grid', 'reveal', columns === 3 && 'person-grid-3']}>
   {
     items.map((p) => {
       const Tag = p.href ? 'a' : 'div';
@@ -56,8 +59,12 @@ const { items } = Astro.props;
     grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 1px;
   }
+  .person-grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
   @media (max-width: 720px) {
-    .person-grid {
+    .person-grid,
+    .person-grid-3 {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }

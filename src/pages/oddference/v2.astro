@@ -1,0 +1,321 @@
+---
+// /oddference/v2/ — a hidden comparison draft for Ronny + Aki, 2026-12-06.
+// "House of ODD": the same event told as concept and story, the people, the
+// experience (Tanssin talo as a house that lives), the three questions, the
+// film, then the tickets. Spec: scratchpad reports-v2/BUILD-v2.md. `noindex`,
+// out of the nav and out of the sitemap (astro.config.mjs), like
+// /oddference/speakers/, so /oddference/ and PR #260 stay as they are and the
+// three can be compared.
+//
+// Only the new words live in oddference-v2.json. Everything else is read from
+// oddference.json and oddference-speakers.json, so this page cannot disagree
+// with them. If it replaces /oddference/, this file becomes oddference.astro
+// and the CSS copied below (lede, tickets layout) goes away.
+import { getEntry } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import SubpageFrame from '../../components/sections/SubpageFrame.astro';
+import FullbleedVideoHero from '../../components/sections/FullbleedVideoHero.astro';
+import SectionIntro from '../../components/sections/SectionIntro.astro';
+import PersonGrid from '../../components/sections/PersonGrid.astro';
+import FeatureGrid from '../../components/sections/FeatureGrid.astro';
+import PhotoWall from '../../components/sections/PhotoWall.astro';
+import AftermovieFeature from '../../components/sections/AftermovieFeature.astro';
+import PricingGrid from '../../components/sections/PricingGrid.astro';
+import FAQList from '../../components/sections/FAQList.astro';
+import Pill from '../../components/primitives/Pill.astro';
+import oddferenceWordmark from '../../assets/logos/oddference-wordmark.svg';
+
+const entry = await getEntry('pages', 'oddference-v2');
+if (!entry || entry.data._template !== 'oddference-v2')
+  throw new Error('oddference-v2.json content entry missing or malformed');
+const v2 = entry.data;
+
+const fer = await getEntry('pages', 'oddference');
+if (!fer || fer.data._template !== 'oddference')
+  throw new Error('oddference.json content entry missing or malformed');
+const page = fer.data;
+if (!page.heroMedia.video || !page.heroMedia.poster)
+  throw new Error('oddference.json is missing required fullbleed-video hero fields');
+
+const hub = await getEntry('pages', 'oddference-speakers');
+if (!hub || hub.data._template !== 'oddference-speakers')
+  throw new Error('oddference-speakers.json content entry missing or malformed');
+const speakers = hub.data.lineup.speakers.map((s) => ({
+  name: s.title,
+  role: s.tag,
+  image: s.image,
+}));
+
+const paragraphs = (text: string) =>
+  text
+    .split(/\r?\n\s*\r?\n/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+---
+
+<Layout
+  title={v2.seo.title}
+  description={v2.seo.description ?? page.seo.description}
+  ogImage={page.seo.ogImage}
+  noindex
+>
+  <SubpageFrame slug="oddference" railLeft={page.railLeft} railRight={page.railRight}>
+    <FullbleedVideoHero
+      slot="hero"
+      video={page.heroMedia.video}
+      poster={page.heroMedia.poster}
+      sub={page.title}
+      meta={page.meta}
+      logo={oddferenceWordmark}
+      logoAlt="ODDference"
+      support={v2.heroSupport}
+      primaryCta={page.primaryCta}
+      accent="signal"
+      frame="space"
+    />
+
+    <SectionIntro eyebrow={v2.why.eyebrow} headline={v2.why.headline} body={v2.why.body} lead />
+
+    <section class="oddc-sub">
+      <div class="wrap flow">
+        <div class="section-head">
+          <span class="eyebrow">{v2.people.eyebrow}</span>
+          <h2>{v2.people.headline}</h2>
+          <p class="oddc-lede">{v2.people.body}</p>
+        </div>
+        <PersonGrid items={speakers} columns={3} />
+        <p class="oddc-also">
+          {v2.people.alsoLabel}
+          {v2.people.also.map((p) => ` ${p.name}, ${p.credential}.`)}
+        </p>
+      </div>
+    </section>
+
+    <section class="oddc-sub">
+      <div class="wrap flow">
+        <div class="section-head">
+          <span class="eyebrow">{v2.house.eyebrow}</span>
+          <h2>{v2.house.headline}</h2>
+          {paragraphs(v2.house.body).map((para) => <p class="oddc-lede">{para}</p>)}
+        </div>
+        <FeatureGrid cards={v2.house.rooms} />
+        <PhotoWall photos={hub.data.venuePhotos.items} />
+        <p class="oddc-credit">{hub.data.venuePhotos.credit}</p>
+      </div>
+    </section>
+
+    <section class="oddc-sub">
+      <div class="wrap flow">
+        <div class="section-head">
+          <span class="eyebrow">{v2.questions.eyebrow}</span>
+          <h2>{v2.questions.headline}</h2>
+          {v2.questions.body && <p class="oddc-lede">{v2.questions.body}</p>}
+        </div>
+        <FeatureGrid
+          cards={page.reasons.map((r) => ({
+            number: r.eyebrow ?? r.number,
+            title: r.title,
+            body: r.body,
+          }))}
+        />
+      </div>
+    </section>
+
+    {page.aftermovie && <AftermovieFeature {...page.aftermovie} />}
+
+    <section class="oddc-sub" id="tickets">
+      <div class="wrap">
+        <div class="oddc-convert reveal">
+          <div class="oddc-convert-tickets flow">
+            <div class="section-head">
+              <span class="eyebrow">ODDference 2027</span>
+              <h2>{page.ticketsHeading}</h2>
+              {
+                page.ticketsBody &&
+                  paragraphs(page.ticketsBody).map((para) => <p class="oddc-lede">{para}</p>)
+              }
+            </div>
+            {page.tickets && page.tickets.length > 0 && <PricingGrid items={page.tickets} />}
+          </div>
+          <div class="oddc-convert-partner">
+            <span class="eyebrow">{page.partnershipCta.eyebrow}</span>
+            <h2>{page.partnershipCta.title}</h2>
+            {page.partnershipCta.body && <p>{page.partnershipCta.body}</p>}
+            <Pill href={page.partnershipCta.href} variant="outline" magnetic>
+              {page.partnershipCta.linkLabel}
+            </Pill>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {
+      page.faq && page.faq.length > 0 && (
+        <section class="oddc-sub" id="faq">
+          <div class="wrap flow">
+            <div class="section-head">
+              <h2>Frequently asked questions</h2>
+            </div>
+            <FAQList items={page.faq} />
+          </div>
+        </section>
+      )
+    }
+  </SubpageFrame>
+  <script src="../../scripts/oddference-tickets.ts"></script>
+</Layout>
+
+<style>
+  /* A line of explanation under a section heading, inside the head's rule. */
+  .oddc-lede {
+    max-width: var(--measure-prose);
+    margin: var(--space-2) 0 0;
+    font: var(--text-body);
+    color: var(--color-paper-60);
+  }
+
+  .oddc-also {
+    max-width: var(--measure-prose);
+    margin: 0;
+    font: var(--text-body);
+    color: var(--color-paper-60);
+  }
+
+  .oddc-credit {
+    font: var(--text-small);
+    color: var(--color-clay-read);
+    text-align: center;
+    margin: 0;
+  }
+
+  /* 6. Conversion — tickets, then partnerships.
+
+     Stacked as of 2026-09-11; this was `1.4fr 1fr` side by side. The reason
+     is the ticket ladder itself, not taste: side by side, the tickets column
+     measured 628px at 1440px wide, and PricingGrid's `minmax(260px, 1fr)`
+     auto-fit can only fit two 260px tracks in that (3 × 260 + 2 × 20 gap =
+     820px), so the third tier always wrapped onto a row of its own. That was
+     survivable while the three cards looked alike. It is not now that two of
+     them are dimmed: a lone, greyed-out "Regular Ticket" hanging under a row
+     of two reads as a rendering fault rather than as the third rung of a
+     ladder.
+
+     Full width, the same grid fits all three in one row (~385px each inside
+     the 1200px wrap) and the price progression — €250 now, €350, €450 — is
+     legible left to right, which is the whole point of showing the locked
+     tiers at all. Narrowing PricingGrid's track floor instead was the other
+     option and was rejected: at three-across inside 628px each card gets
+     ~196px, ~126px of it content after padding, which wraps "Regular Ticket"
+     onto two lines and would have degraded Membership's grid too.
+
+     The ticket ladder and the partnership band are two groups in one
+     section, so the stack's gap is --space-group. */
+  .oddc-convert {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-group);
+    align-items: start;
+  }
+  /* Grid items default to min-width:auto (content-based). Below ~375px the
+     actual floor turns out to be .oddc-convert-partner's own CTA — Pill's
+     white-space:nowrap keeps "Talk to us about partnering →" on one line,
+     and that unbreakable string's min-content is wider than the track
+     .oddc-convert has to give it. Both items share that one track, so it
+     floors .oddc-convert-tickets right along with it — the ticket card
+     itself has nothing unbreakable that wide (confirmed via a per-child
+     scrollWidth probe: every one of its children matched its own already-
+     allocated width, none were fighting it for space). Real page-level
+     horizontal overflow below ~375px, gone at 390px+. min-width:0 on both
+     items is necessary so the grid can size the track from real available
+     space instead of either item's content floor; letting the CTA wrap
+     (below) is what keeps that content-width fix from just clipping the
+     button text instead. Still load-bearing after the 2026-09-11 stack —
+     the two items share a single track at every width now, not only narrow
+     ones. */
+  .oddc-convert-tickets,
+  .oddc-convert-partner {
+    min-width: 0;
+  }
+  /* Now a full-width band rather than a tall card in a side column (see
+     above). Laid out as text-then-CTA on one row so the block stays the
+     height of its own copy instead of stretching an empty box across the
+     page, and so the partnership ask still reads as a distinct offer next to
+     the ticket ladder rather than as a fourth price card. */
+  .oddc-convert-partner {
+    background: var(--color-backstage);
+    border: 1px solid var(--color-paper-12);
+    padding: 2.2rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      'eyebrow cta'
+      'title   cta'
+      'body    cta';
+    align-items: center;
+    column-gap: 3rem;
+  }
+  .oddc-convert-partner .eyebrow {
+    grid-area: eyebrow;
+    align-self: end;
+  }
+  .oddc-convert-partner h2 {
+    grid-area: title;
+    font: var(--text-heading);
+    letter-spacing: var(--tracking-heading);
+    color: var(--color-paper);
+    margin: var(--space-3) 0 0;
+    max-width: 28ch;
+  }
+  .oddc-convert-partner p {
+    grid-area: body;
+    align-self: start;
+    margin: var(--space-3) 0 0;
+    max-width: var(--measure-prose);
+    font: var(--text-body);
+    color: var(--color-paper-60);
+  }
+  .oddc-convert-partner :global(.pill) {
+    grid-area: cta;
+  }
+  /* Back to a single column below 760px — `1fr auto` with Pill's
+     white-space:nowrap keeps "Talk to us about partnering →" on one line,
+     and below this width that unbreakable string starts taking the space the
+     copy beside it needs. */
+  @media (max-width: 760px) {
+    .oddc-convert-partner {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas:
+        'eyebrow'
+        'title'
+        'body'
+        'cta';
+      align-items: start;
+    }
+    .oddc-convert-partner :global(.pill) {
+      justify-self: start;
+      margin-top: var(--space-6);
+    }
+  }
+  @media (max-width: 480px) {
+    /* 1.5rem, not 2.2rem, so "organisation" in the Heading-size title fits
+       a 320px phone's card. */
+    .oddc-convert-partner {
+      padding: 1.5rem;
+    }
+    .oddc-convert-partner h2 {
+      overflow-wrap: break-word;
+    }
+  }
+  /* The narrowest phones: inside SubpageFrame's column the card is only
+     206px wide at 320px, and "organisation" needs 180px at the Heading
+     role's floor, so the inline padding gives way first. */
+  @media (max-width: 360px) {
+    .oddc-convert-partner {
+      padding-inline: 0.75rem;
+    }
+    .oddc-convert-partner :global(.pill) {
+      white-space: normal;
+      text-align: center;
+    }
+  }
+</style>
