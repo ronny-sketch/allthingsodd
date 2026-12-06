@@ -470,6 +470,10 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
     aspect-ratio: 4 / 5;
     perspective: 1600px;
     container-type: inline-size;
+    /* Portrait zoom and 3D flip must stay inside the card bounds.
+       clip (not hidden) preserves the 3D transforms without creating
+       a scroll container or widening the document on mobile. */
+    overflow: clip;
   }
   /* 320px phones leave a ~208px card between the rails: taller, so the
      longest back (Ada's) still fits. */
