@@ -1322,7 +1322,8 @@ const pages = defineCollection({
       z.object({
         _template: z.literal('oddference-v2'),
         seo: z.object({ title: z.string(), description: z.string().optional() }),
-        hero: z.object({ headline: z.string(), support: z.string() }),
+        // h1 is oddference.json `title` ("The Creative Advantage", kept per Aki's brief, 2026-12-06).
+        hero: z.object({ support: z.string() }),
         why: sectionIntro.omit({ cta: true }),
         // `headline` carries the literal token {count}; the page swaps in the
         // hub lineup length (2026-12-06, v3).

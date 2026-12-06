@@ -12,7 +12,7 @@ test('the hidden ODDference v2 draft is noindex and shows its content', async ({
   await page.goto('/oddference/v2');
 
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/i);
-  await expect(page.locator('h1')).toHaveText(v2.hero.headline);
+  await expect(page.locator('h1')).toHaveText(fer.title);
   await expect(page.getByText(v2.hero.support, { exact: true })).toBeVisible();
   await expect(page.locator('.oddfest-hero-cta a')).toHaveCount(1);
 
