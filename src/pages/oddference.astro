@@ -131,7 +131,7 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
             </div>
             <ul class="spk-cards">
               {lineup.map((s) => (
-                <li class="spk-card" tabindex="-1">
+                <li class="spk-card" tabindex="-1" data-speaker={s.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}>
                   <div class="spk-flip">
                     <div class={`spk-face spk-front ${s.image ? 'has-photo' : 'no-photo'}`}>
                       {s.image && <Image src={s.image} alt="" width={720} />}
@@ -505,12 +505,41 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
     flex-direction: column;
     justify-content: flex-end;
   }
+  /* Editorial portrait crops: use each supplied photo, not an AI-generated
+     replacement. Keep people's eyes in roughly the same band despite the
+     very different source compositions. The shared zoom stays at 1 for
+     already-tight portraits; only wider environmental portraits are enlarged.
+     Values are implementation details, not speaker biographical content. */
+  .spk-card[data-speaker='henry-de-sio'] {
+    --speaker-focus: 50% 40%;
+  }
+  .spk-card[data-speaker='tim-leberecht'] {
+    --speaker-focus: 50% 38%;
+  }
+  .spk-card[data-speaker='ada-parris'] {
+    --speaker-focus: 50% 35%;
+  }
+  .spk-card[data-speaker='elsa-saisio'] {
+    --speaker-focus: 50% 37%;
+    --speaker-zoom: 1.09;
+  }
+  .spk-card[data-speaker='ferdinando-buscema'] {
+    --speaker-focus: 50% 36%;
+    --speaker-zoom: 1.38;
+  }
+  .spk-card[data-speaker='ida-faldbakken'] {
+    --speaker-focus: 50% 37%;
+    --speaker-zoom: 1.18;
+  }
   .spk-front.has-photo :global(img) {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: var(--speaker-focus, 50% 50%);
+    transform: scale(var(--speaker-zoom, 1));
+    transform-origin: var(--speaker-focus, 50% 50%);
     filter: contrast(1.05) saturate(1.05);
   }
   /* The name reads on the photo through a dark fade at the foot of the
