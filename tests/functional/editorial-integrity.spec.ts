@@ -190,14 +190,12 @@ test('nothing user-facing still advertises the retired production domain', async
   }
 });
 
-test('ODDference shows its approved eight-question FAQ after tickets and partnerships', async ({
-  page,
-}) => {
+test('ODDference shows its approved FAQ after tickets and partnerships', async ({ page }) => {
   await page.goto('/oddference');
 
   const faq = page.locator('#faq');
   await expect(faq.getByRole('heading', { name: 'Frequently asked questions' })).toBeVisible();
-  await expect(faq.locator('details')).toHaveCount(8);
+  await expect(faq.locator('details')).toHaveCount(questions.length);
 
   await expect(faq.locator('summary')).toHaveText(questions);
 
@@ -214,13 +212,18 @@ test('ODDference shows its approved eight-question FAQ after tickets and partner
   await expect(firstItem).toContainText(oddference.faq[0].answer);
 });
 
-test('ODDference shows the 2026 speaker banner after its three themes and omits the former session list', async ({
+test('ODDference shows its 2026 sessions and speaker banner once, after the three themes and before tickets', async ({
   page,
 }) => {
   await page.goto('/oddference');
-  await expect(page.locator('.oddc-past-sub')).toHaveCount(1);
+  const past = page.locator('.oddc-past-sub');
+  await expect(past).toHaveCount(1);
+  await expect(past.locator('.oddc-session')).toHaveCount(oddference.sessionHighlights.length);
+  await expect(past.locator('.oddc-session h3')).toHaveText(
+    oddference.sessionHighlights.map((s: any) => s.title),
+  );
+  await expect(past.getByRole('heading', { name: oddference.pastIntro.headline })).toBeVisible();
   await expect(page.locator('.oddc-sessions-sub')).toHaveCount(0);
-  await expect(page.getByRole('heading', { name: 'What was on stage.' })).toHaveCount(0);
   const order = await page.evaluate(() => {
     const themes = document.querySelector('.oddc-reasons');
     const past = document.querySelector('.oddc-past-sub');
