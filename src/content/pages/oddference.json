@@ -13,10 +13,7 @@
     "label": "Get your ticket",
     "href": "/tickets/"
   },
-  "secondaryCta": {
-    "label": "Partner with ODDference",
-    "href": "/work-with-odd/?interest=oddference_corporate#enquiry-form"
-  },
+  "heroSupport": "Two days in Helsinki where artists, performers and designers talk about their work with leaders from business and society.",
   "heroMedia": {
     "video": "/video/oddference-2026-aftermovie-preview.mp4",
     "poster": "../../assets/video/oddference-2026-poster.jpg"
@@ -24,7 +21,7 @@
   "concept": {
     "eyebrow": "The premise",
     "headline": "What can business and wider society learn from creative expertise?",
-    "body": "Creativity shapes what people notice, desire, remember and care about. Yet creative expertise is still too often treated as decoration, entertainment or inspiration — brought in after the important decisions have already been made.\n\nODDference starts from a different premise. For two days at Tanssin talo, creative practitioners bring that expertise into the same room as leaders from business and wider society — exploring what imagination, taste, cultural relevance and experimentation can teach us."
+    "body": "Creativity shapes what people notice, desire, remember and care about. Yet creative expertise is still too often treated as decoration, entertainment or inspiration, brought in after the important decisions have already been made.\n\nODDference starts from a different premise. For two days at Tanssin talo, creative practitioners bring that expertise into the same room as leaders from business and wider society, exploring what imagination, taste, cultural relevance and experimentation can teach us."
   },
   "reasonsIntro": {
     "eyebrow": "Why come",
@@ -221,10 +218,16 @@
       "image": "../../assets/speakers/elina-sievanen.jpg"
     }
   ],
+  "pastIntro": {
+    "eyebrow": "ODDference 2026",
+    "headline": "In 2026 the speakers included a hip hop artist, a choreographer, Marimekko’s CMO and the president of Sitra.",
+    "body": "Four sessions from the 2026 programme, titled as they were then. The 2027 programme will be different."
+  },
   "lineupIntro": {
-    "eyebrow": "ODDFERENCE 2027 / THE LINEUP",
-    "headline": "MEET THE MINDS BEHIND THE IDEAS.",
-    "more": ""
+    "eyebrow": "ODDference 2027 speakers",
+    "headline": "Confirmed so far.",
+    "more": "An actor, a magic experience designer, an artist and futurist, a curator of gatherings, a foresight researcher who co-founded a future festival, and the COO of Obama’s 2008 campaign. Each of them works on getting people to take part in something.",
+    "hookLabel": "A question their work raises"
   },
   "sessionHighlights": [
     {
@@ -236,11 +239,6 @@
       "format": "With",
       "title": "Leading Organizational Creativity — How To Make It or Break It",
       "speakers": "Siamäk Naghian, Aino Ahlnäs, Timo Karanko & Kimmo Timonen"
-    },
-    {
-      "format": "With",
-      "title": "What World-Class Brands Do Differently: Inside Creative Work at the Highest Level",
-      "speakers": "Alexander Pihlainen, Risto Lähdesmäki & Kivi Sotamaa"
     },
     {
       "format": "With",
@@ -290,9 +288,7 @@
       "description": "Secure your place early and save €100 compared to the regular ticket price.",
       "price": "€399",
       "priceNote": "+ VAT 25.5%",
-      "benefits": [
-        "Full ODDference 2027 access"
-      ],
+      "benefits": ["Full ODDference 2027 access"],
       "ctaLabel": "See ticket details",
       "href": "/tickets/",
       "recommended": true,
@@ -306,9 +302,7 @@
       "price": "€499",
       "priceNote": "+ VAT 25.5%",
       "status": "Available later",
-      "benefits": [
-        "Full ODDference 2027 access"
-      ],
+      "benefits": ["Full ODDference 2027 access"],
       "ctaLabel": "See tickets",
       "href": "/tickets/",
       "locked": true
@@ -357,37 +351,42 @@
   ],
   "faq": [
     {
-      "question": "Who is ODDference for?",
-      "answer": "ODDference is for people shaping the future of businesses, organisations and society. From CEOs and leaders in brand, strategy, innovation and people to influential voices in culture and the creative industries.\n\nIt's for decision-makers who recognise that the most interesting answers don't always come from within their own field."
-    },
-    {
-      "question": "Why is ODDference relevant to my work?",
-      "answer": "Every organisation faces questions of relevance, connection and reinvention.\n\nHow do you create something people genuinely care about? What makes people trust, participate and feel they belong? How do you challenge established thinking and find new ways forward?\n\nODDference explores these challenges through the perspectives and practices of people who work with creativity every day."
-    },
-    {
-      "question": "What will I take back to my organisation?",
-      "answer": "Fresh perspectives on familiar challenges, examples of how creative professionals approach complex questions and new connections beyond your usual professional circles.\n\nYou might discover a different way to approach your brand, lead your team or develop an idea. The value isn't a ready-made playbook, but new ways of thinking you can put to work."
-    },
-    {
-      "question": "How is ODDference different from other business conferences?",
-      "answer": "Most business conferences bring business experts together to discuss business challenges. ODDference takes a different approach.\n\nWe put creative practitioners at the centre of the conversation and bring them together with decision-makers from business and society.\n\nRather than hearing more of the same perspectives, you'll encounter people who think, create and solve problems in fundamentally different ways."
-    },
-    {
-      "question": "Who will I meet?",
-      "answer": "We're bringing together decision-makers from business, culture, the creative industries and wider society.\n\nThe ambition is a room where a business leader might find themselves in conversation with an artist, a cultural institution director, a designer or someone shaping public policy.\n\nPeople whose paths rarely cross, but who might have more to learn from each other than they expect."
-    },
-    {
       "question": "What can I expect from the programme?",
-      "answer": "Relevance, Connection and Reinvention are the three questions guiding ODDference 2027 — not separate ticketed tracks.\n\nThe programme is taking shape around the people and expertise we’re bringing together. You can explore the confirmed 2027 speakers and watch the 2026 aftermovie to get a feel for the event while sessions are being developed."
+      "answer": "The first speakers are confirmed and the sessions are being built around them. In 2026, sessions mixed company leaders with people from games, design and live experiences.\n\nRelevance, Connection and Reinvention are the questions guiding 2027, not separate tracks. We publish speakers and sessions here as they’re confirmed."
     },
     {
       "question": "Why book before the full programme is announced?",
-      "answer": "Booking early costs less than waiting for the regular €499 ticket. We’re announcing the 2027 speakers and sessions as they’re confirmed.\n\nIf your organisation needs to see a session-by-session programme before approving a ticket, it makes sense to wait for more detail. You can decide when you have the information you need."
+      "answer": "Early Bird costs €100 less than the regular ticket, for as long as it’s on sale. The current price and end date are on the ticket cards above.\n\nIf you book and then can’t come, you can pass your ticket to someone else for free. If your organisation needs a session-by-session programme before approving a ticket, wait for it."
+    },
+    {
+      "question": "What does a ticket include?",
+      "answer": "Entry for one person to both days. Whether food or an evening programme is included isn’t announced yet. It will be here and on the ticket cards when it is."
+    },
+    {
+      "question": "Can my organisation book several tickets or pay by invoice?",
+      "answer": "Yes. Up to 10 tickets fit in one order, with your company details on the receipt, or an invoice instead of a card payment. Booking for more than 10 people? Write to hello@oddfest.co."
+    },
+    {
+      "question": "What will I take back to my organisation?",
+      "answer": "Not a playbook. You’ll see how people outside your field handle problems you also have. What that is worth depends on the question you bring, so bring one."
+    },
+    {
+      "question": "Who will I meet?",
+      "answer": "Who is in the room depends on who books, so we won’t promise names. We invite the same mix as the people on stage: leaders from business and public life alongside people from culture and the creative industries. The 2026 speakers further up the page show the range."
+    },
+    {
+      "question": "Who is ODDference for?",
+      "answer": "People who lead businesses, organisations and public institutions, especially in brand, marketing, strategy, innovation and people. And people working in culture and the creative industries."
+    },
+    {
+      "question": "How is ODDference different from other business conferences?",
+      "answer": "Most business conferences invite business experts to talk to other business experts. ODDference is made by ODD, the people behind ODDfest, Helsinki’s creative week, and it happens inside that week. Many of the people on stage come from theatre, design, games, music, research and public life."
     },
     {
       "question": "Where and when does ODDference take place?",
-      "answer": "ODDference takes place on 22–23 April 2027 at Tanssin talo (Dance House Helsinki).\n\nYour ticket gives you access to both conference days. You can find the current ticket options and purchasing details on our ticket page. For organisational bookings or invoicing, contact hello@oddfest.co."
+      "answer": "Thursday 22 and Friday 23 April 2027 at Tanssin talo (Dance House Helsinki), inside the Cable Factory at Kaapeliaukio 3 in Ruoholahti.\n\nAccess needs? Email hello@oddfest.co and we’ll send Tanssin talo’s access details."
     }
   ],
-  "ticketsHeading": "Join ODDference 2027."
+  "ticketsHeading": "One ticket, both days.",
+  "ticketsBody": "Thursday 22 and Friday 23 April 2027, at Tanssin talo inside the Cable Factory, Helsinki.\n\nBooking for a team? Up to 10 tickets fit in one order. Add your company details at checkout for the receipt, or choose Request an invoice and we email you one. If someone can’t make it, reply to your confirmation email with the new name and we’ll change it for free."
 }

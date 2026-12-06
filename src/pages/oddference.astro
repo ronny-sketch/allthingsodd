@@ -13,6 +13,14 @@
 //   2026 session highlights are no longer rendered. Order: hero · premise ·
 //   2027 cards · themes · 2026 banner · tickets · aftermovie · FAQ.
 //
+// * 2026-12-06 (CRO branch): the hero's support line is back (`heroSupport`,
+//   one sentence on what the event is) and the partner pill is out of the
+//   hero — the partnership band beside the tickets stays. The 2027 lineup
+//   says why these speakers (`lineupIntro.more`) and labels each card's
+//   question (`hookLabel`). The 2026 session titles are shown again, inside
+//   the 2026 section under `pastIntro`, labelled as 2026 (they were hidden on
+//   2026-12-02). Tickets get a facts paragraph (`ticketsBody`): dates, venue,
+//   group bookings. The FAQ is nine questions.
 //
 // * 2026-09-17: "Who it's for" was deleted as a section; the FAQ holds
 //   its audience list. The 2026 session titles stay archived in content but
@@ -94,8 +102,8 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
 >
   <SubpageFrame slug={page._slug} railLeft={page.railLeft} railRight={page.railRight}>
     <!-- 1. Hero: ODDference mark + a short positioning line (the page's one
-         h1), and Get your ticket / Partner with ODDference right in the
-         hero. `frame="space"` matches ODDspace's hero proportions — see the
+         h1), one support sentence, and Get your ticket right in the hero (the
+         partner ask sits beside the tickets). `frame="space"` matches ODDspace's hero proportions — see the
          file header and FullbleedVideoHero.astro's `frame` prop. -->
     {
       /* `page.eyebrow` ("ODDference · 2027") is deliberately not passed:
@@ -112,8 +120,8 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
       meta={page.meta}
       logo={oddferenceWordmark}
       logoAlt="ODDference"
+      support={page.heroSupport}
       primaryCta={page.primaryCta}
-      secondaryCta={page.secondaryCta}
       accent="signal"
       frame="space"
     />
@@ -140,6 +148,7 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
             <div class="section-head">
               <span class="eyebrow">{page.lineupIntro.eyebrow}</span>
               <h2>{page.lineupIntro.headline}</h2>
+              {page.lineupIntro.more && <p class="oddc-lede">{page.lineupIntro.more}</p>}
             </div>
             <ul class="spk-cards">
               {lineup.map((s) => (
@@ -164,7 +173,7 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
                         aria-label={`Read about ${s.title}`}
                         aria-controls={`spk-details-${s.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
                         aria-expanded="false"
-                      ></button>
+                      />
                     </div>
                     <div
                       class="spk-face spk-back"
@@ -173,14 +182,25 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
                       <p class="spk-back-name" aria-hidden="true">
                         {s.title}
                       </p>
-                      {s.publicHook && <p class="spk-hook">{s.publicHook}</p>}
+                      {s.publicHook && (
+                        <div class="spk-ask">
+                          {page.lineupIntro.hookLabel && (
+                            <span class="eyebrow">{page.lineupIntro.hookLabel}</span>
+                          )}
+                          <p class="spk-hook">{s.publicHook}</p>
+                        </div>
+                      )}
                       <p class="spk-bio">{s.publicBio ?? s.body}</p>
                       {s.link && (
                         <a class="spk-link" href={s.link.href} target="_blank" rel="noreferrer">
                           {s.link.label} ↗
                         </a>
                       )}
-                      <button type="button" class="spk-close" aria-label={`Back to ${s.title} photo`}>
+                      <button
+                        type="button"
+                        class="spk-close"
+                        aria-label={`Back to ${s.title} photo`}
+                      >
                         Back to photo
                       </button>
                     </div>
@@ -227,17 +247,33 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
     </section>
 
     {
-      /* 4. The 2026 speakers as a rolling banner: credibility, not a
-         chapter. The list is rendered twice for a seamless loop; the copy is
+      /* 4. The 2026 section: the sessions that ran (titles as they were then,
+         `pastIntro` says so), then the speakers as a rolling banner:
+         credibility, not a chapter. The banner list is rendered twice for a seamless loop; the copy is
          aria-hidden. Hover pauses it; reduced motion stops it and lets the
          row scroll by hand instead (see the CSS). */
       pastSpeakers.length > 0 && (
         <section class="oddc-sub oddc-past-sub">
           <div class="wrap">
-            <div class="section-head">
-              <span class="eyebrow">Past speakers · ODDference 2026</span>
-              <h2>Some of the people who joined us last time.</h2>
-            </div>
+            {page.pastIntro && (
+              <div class="section-head">
+                <span class="eyebrow">{page.pastIntro.eyebrow}</span>
+                <h2>{page.pastIntro.headline}</h2>
+                {page.pastIntro.body && <p class="oddc-lede">{page.pastIntro.body}</p>}
+              </div>
+            )}
+            {page.sessionHighlights && page.sessionHighlights.length > 0 && (
+              <ol class="oddc-sessions reveal">
+                {page.sessionHighlights.map((s) => (
+                  <li class="oddc-session">
+                    <h3>{s.title}</h3>
+                    <p class="oddc-session-meta">
+                      {s.format} {s.speakers}
+                    </p>
+                  </li>
+                ))}
+              </ol>
+            )}
           </div>
           <div class="oddc-past">
             <div class="oddc-past-track">
@@ -294,6 +330,14 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
             <div class="section-head">
               <span class="eyebrow">ODDference 2027</span>
               <h2>{page.ticketsHeading}</h2>
+              {
+                page.ticketsBody &&
+                  page.ticketsBody
+                    .split(/\r?\n\s*\r?\n/)
+                    .map((para) => para.trim())
+                    .filter(Boolean)
+                    .map((para) => <p class="oddc-lede">{para}</p>)
+              }
             </div>
             {page.tickets && page.tickets.length > 0 && <PricingGrid items={page.tickets} />}
           </div>
@@ -572,9 +616,18 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
     overflow-wrap: break-word;
   }
   /* Editorial question belongs on the back of the card, alongside the bio.
-     The first impression remains a portrait, name and role only. */
+     The first impression remains a portrait, name and role only. The small
+     label above it says what the question is. */
+  .spk-ask {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+  .spk-ask .eyebrow {
+    color: var(--color-paper-60);
+  }
   .spk-hook {
-    margin: var(--space-3) 0 0;
+    margin: 0;
     font: var(--text-small);
     font-weight: 700;
     color: var(--color-paper);
@@ -725,6 +778,58 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
       text-decoration: underline;
       text-underline-offset: 0.25em;
       cursor: pointer;
+    }
+  }
+
+  /* A line of explanation under a section heading, inside the head's rule. */
+  .oddc-lede {
+    max-width: var(--measure-prose);
+    margin: var(--space-2) 0 0;
+    font: var(--text-body);
+    color: var(--color-paper-60);
+  }
+
+  /* 4. The 2026 sessions, as a ruled list between the section head and the
+     banner (restored from 1ff569f, 2026-12-06, with the format label dropped:
+     the line reads "With <speakers>"). An <ol>: a deliberate selection in a
+     deliberate order. On desktop the title takes the wide column at Heading
+     size and the speakers sit beside it; at 1024px and below they stack and
+     the title drops to Body size, because at Heading size a tablet or phone
+     column breaks every title into four or five lines. */
+  .oddc-sessions {
+    list-style: none;
+    margin: var(--space-content) 0 0;
+    padding: 0;
+  }
+  .oddc-session {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 18rem);
+    column-gap: 3rem;
+    align-items: baseline;
+    padding: 1.1rem 0;
+    border-top: 1px solid var(--color-paper-12);
+  }
+  .oddc-session:last-child {
+    border-bottom: 1px solid var(--color-paper-12);
+  }
+  .oddc-session h3 {
+    margin: 0;
+    font: var(--text-heading);
+    letter-spacing: var(--tracking-heading);
+    color: var(--color-paper);
+  }
+  .oddc-session-meta {
+    margin: 0;
+    font: var(--text-small);
+    color: var(--color-paper-60);
+  }
+  @media (max-width: 1024px) {
+    .oddc-session {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 0.4rem;
+    }
+    .oddc-session h3 {
+      font-size: var(--font-size-body);
     }
   }
 
