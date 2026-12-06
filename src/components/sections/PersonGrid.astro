@@ -50,7 +50,16 @@ const { items, moreLabel } = Astro.props;
       );
     })
   }
-  {moreLabel && <div class="person-card person-more">{moreLabel}</div>}
+  {
+    moreLabel && (
+      <div
+        class="person-card person-more"
+        style={`--more-wide: ${5 - (items.length % 5)}; --more-narrow: ${2 - (items.length % 2)}`}
+      >
+        {moreLabel}
+      </div>
+    )
+  }
 </div>
 
 <style>
@@ -103,8 +112,11 @@ const { items, moreLabel } = Astro.props;
     min-width: 0;
   }
   /* The last cell: same ground as the cards, one label, centred. */
+  /* Spans the rest of the last row (a full row when the people fill it).
+     `auto / -1` can't do that: an auto start resolves to span 1. The span
+     is worked out per column count (5 wide, 2 narrow) in the markup. */
   .person-more {
-    grid-column: auto / -1;
+    grid-column: span var(--more-wide, 1);
     display: flex;
     align-items: center;
     padding: var(--person-pad, 0.9rem);
@@ -173,6 +185,9 @@ const { items, moreLabel } = Astro.props;
     }
   }
   @media (max-width: 720px) {
+    .person-more {
+      grid-column: span var(--more-narrow, 1);
+    }
     .person-card:is(.has-photo, .no-photo) {
       --person-pad: 0.6rem;
     }
