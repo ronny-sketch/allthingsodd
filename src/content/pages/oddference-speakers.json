@@ -127,6 +127,7 @@
       {
         "number": "07",
         "title": "Sam Bompas",
+        "knownFor": "Bompas & Parr",
         "tag": "Co-founder of Bompas & Parr, the London studio for food and multisensory experiences",
         "body": "Co-founder, with Harry Parr, of Bompas & Parr, the London studio founded in 2007 that works with food, flavour and multisensory experiences. Its projects include the British Museum of Food and multisensory fireworks for London’s New Year’s Eve 2013.",
         "abroad": true
@@ -134,6 +135,7 @@
       {
         "number": "08",
         "title": "Paola Suhonen",
+        "knownFor": "IVANAhelsinki",
         "tag": "Co-founder of IVANAhelsinki, designer, artist and film director",
         "body": "Co-founder of the fashion label IVANAhelsinki, and a designer, artist and filmmaker. She wrote and directed the road movie Keskiyön auringosta ikuisuuteen, shot on 16mm film across Finland."
       },
@@ -147,24 +149,28 @@
       {
         "number": "10",
         "title": "Petteri Masalin",
+        "knownFor": "Fiskars",
         "tag": "Head of the Fiskars design team, Red Dot Design Team of the Year 2020",
         "body": "Leads the Fiskars design team, which Red Dot named Design Team of the Year in 2020. He joined Fiskars in 2010."
       },
       {
         "number": "11",
         "title": "Henkka Hyppönen",
+        "knownFor": "Zero Latency",
         "tag": "Author and speaker on creativity, writer of Zero Latency",
         "body": "Author, speaker and entrepreneur, and a former radio and TV host. His books include Zero Latency (2020)."
       },
       {
         "number": "12",
         "title": "Risto Lähdesmäki",
+        "knownFor": "Idean",
         "tag": "Co-founder and former CEO of the design firm Idean",
         "body": "Co-founded Idean and led it as CEO, building it into a design firm with studios in Finland and the United States. Capgemini acquired Idean in 2017."
       },
       {
         "number": "13",
         "title": "Mikko-Pekka Hanski",
+        "knownFor": "Solovey Music",
         "tag": "Co-founder of Idean, now building Solovey Music",
         "body": "Co-founded the design firm Idean, which Capgemini acquired in 2017. He now builds Solovey Music, a Finnish-Ukrainian cultural platform."
       }

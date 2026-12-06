@@ -1,7 +1,8 @@
 ---
 // Speaker grid — ODDference's past speakers and the 2027 lineup on
 // /oddference/v2/. `image` is optional: a speaker with a real, verified photo
-// gets a photo-led card; one without gets the same card with no photo.
+// gets a photo-led card; one without gets the same card with `knownFor` (or
+// the name) in the photo's place, so no card is an empty box.
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 
@@ -12,11 +13,16 @@ interface Person {
   bio?: string;
   href?: string;
   image?: ImageMetadata;
+  // Shown in the photo slot when there is no photo (2026-12-06).
+  knownFor?: string;
 }
 interface Props {
   items: Person[];
+  // Optional last cell after the people, spanning to the end of its row
+  // (2026-12-06): fills the gap a short last row would leave.
+  moreLabel?: string;
 }
-const { items } = Astro.props;
+const { items, moreLabel } = Astro.props;
 ---
 
 <div class="person-grid reveal">
@@ -25,9 +31,13 @@ const { items } = Astro.props;
       const Tag = p.href ? 'a' : 'div';
       return (
         <Tag class={`person-card ${p.image ? 'has-photo' : 'no-photo'}`} href={p.href}>
-          {p.image && (
+          {p.image ? (
             <div class="person-photo">
               <Image src={p.image} alt="" width={480} />
+            </div>
+          ) : (
+            <div class="person-photo is-text" aria-hidden={p.knownFor ? undefined : 'true'}>
+              <span class="person-known">{p.knownFor ?? p.name}</span>
             </div>
           )}
           <span class="person-name">{p.name}</span>
@@ -40,6 +50,7 @@ const { items } = Astro.props;
       );
     })
   }
+  {moreLabel && <div class="person-card person-more">{moreLabel}</div>}
 </div>
 
 <style>
@@ -70,20 +81,37 @@ const { items } = Astro.props;
   /* Photo-led card (ODDference's speaker roster): the photo takes the top
      of the card edge-to-edge, and name/role sit under it with narrower
      inline padding than the plain card's 1.8rem (see below). */
-  .person-card.has-photo {
+  .person-card:is(.has-photo, .no-photo) {
+    --person-pad: 0.9rem;
     padding: 0 0 var(--space-4);
   }
-  /* No photo yet (2026-12-06): the same card, same backstage ground and the
-     same name and role type as a photo card, with the text at the foot where
-     it sits under a photo. 4 / 5 keeps a row of them as tall as a row of
-     photo cards; in a mixed row the grid stretches them to match. No
-     placeholder art, no initials. */
-  .person-card.no-photo {
+  /* No photo yet (2026-12-06): the slot keeps the photo's 4 / 5, so every
+     card in a row has the same image height and the names line up. What the
+     speaker is known for sits in it, bottom left, in Paper on the backstage
+     ground, inset like the name beneath. No placeholder art, no initials. */
+  .person-photo.is-text {
     display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    aspect-ratio: 4 / 5;
-    padding: 0 0 var(--space-4);
+    align-items: flex-end;
+    padding: var(--person-pad);
+    background: var(--color-backstage);
+  }
+  .person-known {
+    font: var(--text-heading);
+    letter-spacing: var(--tracking-heading);
+    color: var(--color-paper);
+    overflow-wrap: break-word;
+    min-width: 0;
+  }
+  /* The last cell: same ground as the cards, one label, centred. */
+  .person-more {
+    grid-column: auto / -1;
+    display: flex;
+    align-items: center;
+    padding: var(--person-pad, 0.9rem);
+    font: var(--text-heading);
+    letter-spacing: var(--tracking-heading);
+    color: var(--color-paper-60);
+    text-wrap: balance;
   }
   .person-photo {
     aspect-ratio: 4 / 5;
@@ -128,8 +156,15 @@ const { items } = Astro.props;
     overflow-wrap: break-word;
   }
   @media (max-width: 1023px) {
+    .person-card:is(.has-photo, .no-photo) {
+      --person-pad: 0.4rem;
+    }
     .person-card:is(.has-photo, .no-photo) .person-name {
       font-size: var(--font-size-small);
+    }
+    /* Same step as the names: a card is 117–157px wide here. */
+    .person-known {
+      font-size: var(--font-size-body);
     }
     .person-card:is(.has-photo, .no-photo) .person-name,
     .person-card:is(.has-photo, .no-photo) .person-role,
@@ -138,6 +173,9 @@ const { items } = Astro.props;
     }
   }
   @media (max-width: 720px) {
+    .person-card:is(.has-photo, .no-photo) {
+      --person-pad: 0.6rem;
+    }
     .person-card:is(.has-photo, .no-photo) .person-name,
     .person-card:is(.has-photo, .no-photo) .person-role,
     .person-card:is(.has-photo, .no-photo) .person-bio {

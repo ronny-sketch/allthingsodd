@@ -200,6 +200,8 @@ class). Buttons and CTA labels are Small at 600, uppercase, `--tracking-caps`.
    and "Jääskeläinen" at Body does not fit it. The step is to the next reuse
    size, not a new one. Below 357px even Small does not fit a two-column
    card, and the name wraps inside it (`overflow-wrap: break-word`).
+   The photo-less tile's `knownFor` line (2026-12-06) takes the same step:
+   Heading from 1024px, Body below it.
 8. **Poster type** (`PosterWord.astro`, 2026-12-03, `/oddtheatre` only). A
    name or a short heading drawn wall to wall, the way a club poster sets a name: an SVG whose
    one `<text>` is fitted to the full width with `textLength`, stretched to a

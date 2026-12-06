@@ -5,16 +5,18 @@
     "description": "The Creative Advantage. Two days at Tanssin talo, Helsinki, 22–23 April 2027, with designers, an actor, a magician and the COO of Obama’s 2008 campaign."
   },
   "hero": {
-    "support": "When AI makes the ordinary, the advantage is odd. Two days in Helsinki with designers, an actor, a magician and the COO of Obama’s 2008 campaign."
+    "promise": "When AI makes the ordinary, the advantage is odd.",
+    "support": "Two days in Helsinki with designers, an actor, a magician and the COO of Obama’s 2008 campaign."
   },
   "why": {
     "eyebrow": "Why ODDference",
-    "headline": "Many organisations bring creative people in last. ODDference brings them in first.",
+    "headline": "Creative people in first, not last.",
     "body": "Creativity decides what people notice, want, remember and care about. As AI makes the average version of almost anything quick and cheap, that is where the difference will be. Yet many organisations still bring creative people in at the end, as decoration or entertainment, after the decisions are made.\n\nODD exists to change that, by bringing creative expertise closer to business and society. For two days at ODDference, people who do this for a living show leaders how they work. In 2026 it had more than 50 speakers, among them a hip hop artist, a choreographer, Marimekko’s CMO and the president of Sitra."
   },
   "speakers": {
     "eyebrow": "Speakers",
-    "headline": "{count} speakers confirmed so far."
+    "headline": "{count} speakers confirmed so far.",
+    "more": "More names as they confirm."
   },
   "questions": {
     "eyebrow": "The programme",

@@ -1273,6 +1273,10 @@ const pages = defineCollection({
               // Travelling in from outside Finland (2026-12-06): feeds the
               // "of them coming from abroad" figure on /oddference/v2/.
               abroad: z.boolean().optional(),
+              // Shown in place of a portrait until one exists (2026-12-06):
+              // what the speaker is known for, in a word or two. PersonGrid's
+              // photo-less tile sets it in the Heading role.
+              knownFor: z.string().optional(),
             }),
           ),
         }),
@@ -1323,11 +1327,13 @@ const pages = defineCollection({
         _template: z.literal('oddference-v2'),
         seo: z.object({ title: z.string(), description: z.string().optional() }),
         // h1 is oddference.json `title` ("The Creative Advantage", kept per Aki's brief, 2026-12-06).
-        hero: z.object({ support: z.string() }),
+        // `promise` is the one big line under it (2026-12-06); `support` the details.
+        hero: z.object({ promise: z.string(), support: z.string() }),
         why: sectionIntro.omit({ cta: true }),
         // `headline` carries the literal token {count}; the page swaps in the
         // hub lineup length (2026-12-06, v3).
-        speakers: z.object({ eyebrow: z.string(), headline: z.string() }),
+        // `more` is the last cell of the speaker grid.
+        speakers: z.object({ eyebrow: z.string(), headline: z.string(), more: z.string() }),
         questions: z.object({ eyebrow: z.string(), headline: z.string() }),
         house: z.object({ eyebrow: z.string(), headline: z.string(), body: z.string() }),
         // v2 keeps its own ticket heading; the mailto is built on the page

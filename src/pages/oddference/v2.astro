@@ -1,5 +1,8 @@
 ---
 // /oddference/v2/ — a hidden comparison draft for Ronny + Aki, 2026-12-06.
+// Final pass (2026-12-06, from screenshots): the promise gets its own hero
+// line, the Why headline is short, speakers without a photo show what they
+// are known for, and the tickets show prices before the small print.
 // v3 (2026-12-06), "less is more": hero, why, speakers, the three questions,
 // the venue and film, tickets, FAQ. One job per section. `noindex`,
 // out of the nav and out of the sitemap (astro.config.mjs), like
@@ -45,7 +48,7 @@ const lineup = hub.data.lineup.speakers;
 const rank = (s: (typeof lineup)[number]) => (s.abroad ? 0 : 2) + (s.image ? 0 : 1);
 const speakers = [...lineup]
   .sort((a, b) => rank(a) - rank(b))
-  .map((s) => ({ name: s.title, role: s.tag, image: s.image }));
+  .map((s) => ({ name: s.title, role: s.tag, image: s.image, knownFor: s.knownFor }));
 
 // No recipient: the person picks one.
 const bossHref = `mailto:?subject=${encodeURIComponent(v2.tickets.bossSubject)}&body=${encodeURIComponent(v2.tickets.bossBody)}`;
@@ -72,6 +75,7 @@ const paragraphs = (text: string) =>
       meta={page.meta}
       logo={oddferenceWordmark}
       logoAlt="ODDference"
+      promise={v2.hero.promise}
       support={v2.hero.support}
       primaryCta={page.primaryCta}
       accent="signal"
@@ -86,7 +90,7 @@ const paragraphs = (text: string) =>
           <span class="eyebrow">{v2.speakers.eyebrow}</span>
           <h2>{v2.speakers.headline.replace('{count}', String(speakers.length))}</h2>
         </div>
-        <PersonGrid items={speakers} />
+        <PersonGrid items={speakers} moreLabel={v2.speakers.more} />
       </div>
     </section>
 
@@ -126,12 +130,17 @@ const paragraphs = (text: string) =>
             <div class="section-head">
               <span class="eyebrow">ODDference 2027</span>
               <h2>{v2.tickets.heading}</h2>
-              {
-                page.ticketsBody &&
-                  paragraphs(page.ticketsBody).map((para) => <p class="oddc-lede">{para}</p>)
-              }
             </div>
             {page.tickets && page.tickets.length > 0 && <PricingGrid items={page.tickets} />}
+            {
+              page.ticketsBody && (
+                <div>
+                  {paragraphs(page.ticketsBody).map((para) => (
+                    <p class="oddc-lede">{para}</p>
+                  ))}
+                </div>
+              )
+            }
             <p class="oddc-boss">
               {v2.tickets.bossLine}
               <a href={bossHref}>{v2.tickets.bossLabel}</a>

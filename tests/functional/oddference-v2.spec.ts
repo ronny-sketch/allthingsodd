@@ -13,6 +13,9 @@ test('the hidden ODDference v2 draft is noindex and shows its content', async ({
 
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/i);
   await expect(page.locator('h1')).toHaveText(fer.title);
+  // The promise is its own line, straight after the h1, not inside the support text.
+  await expect(page.locator('h1 + .oddfest-hero-promise')).toHaveText(v2.hero.promise);
+  await expect(page.locator('h1 + .oddfest-hero-promise')).toBeVisible();
   await expect(page.getByText(v2.hero.support, { exact: true })).toBeVisible();
   await expect(page.locator('.oddfest-hero-cta a')).toHaveCount(1);
 
@@ -89,4 +92,32 @@ test('v3 has no stats row, no speaker pairing lines and no room cards', async ({
   for (const room of ['Glass Courtyard', 'The Cellar']) {
     await expect(page.getByRole('heading', { name: room, exact: true })).toHaveCount(0);
   }
+});
+
+test('speakers without a photo show what they are known for, and the grid ends on the more cell', async ({
+  page,
+}) => {
+  await page.goto('/oddference/v2');
+  const known = speakers.filter((s) => !s.image && s.knownFor);
+  expect(known.length).toBeGreaterThan(0);
+  for (const s of known) {
+    const card = page.locator('.person-card', {
+      has: page.locator('.person-name', { hasText: s.title }),
+    });
+    await expect(card.locator('.person-photo')).toContainText(s.knownFor);
+  }
+  const more = page.locator('.person-grid > :last-child');
+  await expect(more).toHaveClass(/person-more/);
+  await expect(more).toHaveText(v2.speakers.more);
+});
+
+test('the ticket prices come before the ticket notes', async ({ page }) => {
+  await page.goto('/oddference/v2');
+  const note = fer.ticketsBody.split(/\r?\n\s*\r?\n/)[0].trim();
+  const prices = await page.locator('#tickets [data-ticket-slug]').first().elementHandle();
+  const text = await page.getByText(note, { exact: true }).elementHandle();
+  expect(prices && text).toBeTruthy();
+  const order = await page.evaluate(([a, b]) => a!.compareDocumentPosition(b!), [prices, text]);
+  // DOCUMENT_POSITION_FOLLOWING (4): the note follows the first ticket card.
+  expect(order & 4).toBe(4);
 });
