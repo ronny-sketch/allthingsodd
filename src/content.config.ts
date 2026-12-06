@@ -1270,6 +1270,9 @@ const pages = defineCollection({
               // Their own headshot from the speaker form. No photo yet = a
               // typographic card.
               image: image().optional(),
+              // Travelling in from outside Finland (2026-12-06): feeds the
+              // "of them coming from abroad" figure on /oddference/v2/.
+              abroad: z.boolean().optional(),
             }),
           ),
         }),
@@ -1312,7 +1315,7 @@ const pages = defineCollection({
       // /oddference/v2/ — a hidden comparison draft (2026-12-06): "House of
       // ODD", the same event told as concept, people, experience, tickets.
       // `noindex`, out of the nav and out of the sitemap, shared by link, so
-      // /oddference/ and PR #260 can be compared with it. The hero, the six
+      // /oddference/ and PR #260 can be compared with it. The hero, the
       // speaker cards, the venue photos, the three questions, the aftermovie,
       // the tickets and the FAQ are all read from oddference.json and
       // oddference-speakers.json; only the words below are new.
@@ -1321,21 +1324,13 @@ const pages = defineCollection({
         seo: z.object({ title: z.string(), description: z.string().optional() }),
         heroSupport: z.string(),
         why: sectionIntro.omit({ cta: true }),
+        // Three figures straight after the hero (2026-12-06). The numbers are
+        // computed from the speakers hub on the page; these are the labels.
+        stats: z.object({ speakers: z.string(), abroad: z.string(), days: z.string() }),
         people: z.object({
           eyebrow: z.string(),
           headline: z.string(),
           body: z.string(),
-          alsoLabel: z.string(),
-          // Confirmed, no photo yet. Same rule as the speaker tags: words,
-          // never dot-separated stacks.
-          also: z.array(
-            z.object({
-              name: z.string(),
-              credential: z.string().refine((value) => !/[\u00b7\u2022\u2219\u22c5]/u.test(value), {
-                message: 'Credentials must use words, commas or "and", not separator dots',
-              }),
-            }),
-          ),
         }),
         house: z.object({
           eyebrow: z.string(),
@@ -1347,6 +1342,11 @@ const pages = defineCollection({
           eyebrow: z.string(),
           headline: z.string(),
           body: z.string().optional(),
+          // Who is on stage for each of the three questions, index-aligned
+          // with oddference.json `reasons` (2026-12-06). Every name must be a
+          // hub speaker title; the v2 spec checks it.
+          lineupLabel: z.string(),
+          lineup: z.array(z.string()),
         }),
       }),
       // /oddtheatre/ — ODDfest 2027's closing night, a hidden draft page

@@ -4,6 +4,8 @@ import { page as content } from '../content';
 const home = content('index');
 const oddference = content('oddference');
 const speakers = content('oddference-speakers').lineup.speakers;
+// Only a speaker with a public question has a back to the card.
+const withHook = speakers.filter((s: any) => s.publicHook);
 // The text a speaker card shows on its back: the public bio, else the hub bio.
 const bio = (s: any) => s.publicBio ?? s.body;
 const questions = oddference.faq.map((item: any) => item.question);
@@ -284,12 +286,14 @@ test('ODDference speakers have public relevance hooks and mobile-readable biogra
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/oddference');
   const hooks = page.locator('.spk-card .spk-hook');
-  await expect(hooks).toHaveCount(6);
+  await expect(hooks).toHaveCount(withHook.length);
   await expect(hooks.first()).toHaveText(speakers[0].publicHook);
   await expect(hooks.nth(1)).toHaveText(speakers[1].publicHook);
-  await expect(page.locator('.spk-card .spk-bio')).toHaveCount(6);
+  await expect(page.locator('.spk-card .spk-bio')).toHaveCount(withHook.length);
   await expect(page.locator('.spk-card .spk-bio').first()).toContainText(bio(speakers[0]));
-  await expect(page.locator('.spk-card .spk-bio').last()).toContainText(bio(speakers[5]));
+  await expect(page.locator('.spk-card .spk-bio').last()).toContainText(
+    bio(withHook[withHook.length - 1]),
+  );
 
   const first = page.locator('.spk-card').first();
   await expect(first.locator('.spk-front .spk-hook')).toHaveCount(0);
@@ -322,7 +326,7 @@ test('ODDference public speaker positioning follows the submitted speaker bios',
 }) => {
   await page.goto('/oddference');
   const cards = page.locator('.spk-card');
-  await expect(cards).toHaveCount(6);
+  await expect(cards).toHaveCount(speakers.length);
   for (const i of [1, 2, 3, 5]) {
     await expect(cards.nth(i).locator('.spk-hook')).toHaveText(speakers[i].publicHook);
     await expect(cards.nth(i).locator('.spk-bio')).toContainText(bio(speakers[i]));
@@ -335,9 +339,9 @@ test('ODDference keeps speaker questions on the reverse and places the aftermovi
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/oddference');
   const cards = page.locator('.spk-card');
-  await expect(cards).toHaveCount(6);
+  await expect(cards).toHaveCount(speakers.length);
   await expect(cards.locator('.spk-front .spk-hook')).toHaveCount(0);
-  await expect(cards.locator('.spk-back .spk-hook')).toHaveCount(6);
+  await expect(cards.locator('.spk-back .spk-hook')).toHaveCount(withHook.length);
   await expect(cards.first().locator('.spk-front .spk-name')).toBeVisible();
   const order = await page.evaluate(() => {
     const tickets = document.querySelector('#tickets');

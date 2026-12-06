@@ -1,8 +1,7 @@
 ---
-// Speaker grid — ODDference's past speakers, its only caller since About
-// dropped its People section. `image` is optional: a card without one keeps
-// the plain typographic treatment; ODDference's speakers have real, verified
-// photos, which render as a photo-led card instead.
+// Speaker grid — ODDference's past speakers and the 2027 lineup on
+// /oddference/v2/. `image` is optional: a speaker with a real, verified photo
+// gets a photo-led card; one without gets the same card with no photo.
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 
@@ -16,19 +15,16 @@ interface Person {
 }
 interface Props {
   items: Person[];
-  // Desktop columns. 5 is the ten-speaker 5 x 2 wall; 3 is for six cards
-  // (/oddference/v2/, 2026-12-06). Two columns on phones either way.
-  columns?: 3 | 5;
 }
-const { items, columns = 5 } = Astro.props;
+const { items } = Astro.props;
 ---
 
-<div class:list={['person-grid', 'reveal', columns === 3 && 'person-grid-3']}>
+<div class="person-grid reveal">
   {
     items.map((p) => {
       const Tag = p.href ? 'a' : 'div';
       return (
-        <Tag class={`person-card ${p.image ? 'has-photo' : ''}`} href={p.href}>
+        <Tag class={`person-card ${p.image ? 'has-photo' : 'no-photo'}`} href={p.href}>
           {p.image && (
             <div class="person-photo">
               <Image src={p.image} alt="" width={480} />
@@ -59,12 +55,8 @@ const { items, columns = 5 } = Astro.props;
     grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 1px;
   }
-  .person-grid-3 {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
   @media (max-width: 720px) {
-    .person-grid,
-    .person-grid-3 {
+    .person-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
@@ -79,6 +71,18 @@ const { items, columns = 5 } = Astro.props;
      of the card edge-to-edge, and name/role sit under it with narrower
      inline padding than the plain card's 1.8rem (see below). */
   .person-card.has-photo {
+    padding: 0 0 var(--space-4);
+  }
+  /* No photo yet (2026-12-06): the same card, same backstage ground and the
+     same name and role type as a photo card, with the text at the foot where
+     it sits under a photo. 4 / 5 keeps a row of them as tall as a row of
+     photo cards; in a mixed row the grid stretches them to match. No
+     placeholder art, no initials. */
+  .person-card.no-photo {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    aspect-ratio: 4 / 5;
     padding: 0 0 var(--space-4);
   }
   .person-photo {
@@ -101,9 +105,9 @@ const { items, columns = 5 } = Astro.props;
       filter: contrast(1.05) saturate(1.25) grayscale(0);
     }
   }
-  .person-card.has-photo .person-name,
-  .person-card.has-photo .person-role,
-  .person-card.has-photo .person-bio {
+  .person-card:is(.has-photo, .no-photo) .person-name,
+  .person-card:is(.has-photo, .no-photo) .person-role,
+  .person-card:is(.has-photo, .no-photo) .person-bio {
     padding-inline: 0.9rem;
   }
   /* A fifth of a column is a narrow card, so the photo card's name is Forta
@@ -113,10 +117,10 @@ const { items, columns = 5 } = Astro.props;
      leave room. `break-word` catches a word that still does not fit — phones
      narrower than 357px, or a larger browser default font size — so it
      wraps inside its card instead of running under the next one. */
-  .person-card.has-photo .person-name {
+  .person-card:is(.has-photo, .no-photo) .person-name {
     font-size: var(--font-size-body);
   }
-  .person-card.has-photo .person-role {
+  .person-card:is(.has-photo, .no-photo) .person-role {
     margin-top: 0.25rem;
   }
   .person-name,
@@ -124,19 +128,19 @@ const { items, columns = 5 } = Astro.props;
     overflow-wrap: break-word;
   }
   @media (max-width: 1023px) {
-    .person-card.has-photo .person-name {
+    .person-card:is(.has-photo, .no-photo) .person-name {
       font-size: var(--font-size-small);
     }
-    .person-card.has-photo .person-name,
-    .person-card.has-photo .person-role,
-    .person-card.has-photo .person-bio {
+    .person-card:is(.has-photo, .no-photo) .person-name,
+    .person-card:is(.has-photo, .no-photo) .person-role,
+    .person-card:is(.has-photo, .no-photo) .person-bio {
       padding-inline: 0.4rem;
     }
   }
   @media (max-width: 720px) {
-    .person-card.has-photo .person-name,
-    .person-card.has-photo .person-role,
-    .person-card.has-photo .person-bio {
+    .person-card:is(.has-photo, .no-photo) .person-name,
+    .person-card:is(.has-photo, .no-photo) .person-role,
+    .person-card:is(.has-photo, .no-photo) .person-bio {
       padding-inline: 0.6rem;
     }
   }

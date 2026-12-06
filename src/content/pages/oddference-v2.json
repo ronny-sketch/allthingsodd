@@ -4,31 +4,25 @@
     "title": "ODDference 2027: House of ODD (draft v2) | All Things ODD"
   },
   "heroSupport": "For two days Tanssin talo becomes the House of ODD. Artists, performers and designers talk about their work there with leaders from business and society.",
+  "stats": {
+    "speakers": "speakers confirmed so far",
+    "abroad": "of them based outside Finland",
+    "days": "days, 22 and 23 April 2027"
+  },
   "why": {
     "eyebrow": "Why ODDference",
-    "headline": "Creativity belongs closer to the centre.",
-    "body": "ODDference puts people whose work is imagination and performance in the same house as the people who run companies and public institutions. Creatives aren't the entertainment and companies aren't just the sponsors. Both have their own reasons to be there.\n\nNew Nordic Way rf, the Helsinki non-profit behind ODD, was founded in 2023. The first ODDfest followed in 2025, and in 2026 ODDference grew into a conference. In 2027 it takes over Tanssin talo for two days, in the middle of ODDfest, Helsinki's creative week."
+    "headline": "Creative expertise is too useful to leave until the end.",
+    "body": "Creativity shapes what people notice, want, remember and care about. Yet many organisations still bring it in at the end, as decoration or entertainment, after the important decisions are made. ODDference brings it in at the start. For two days, people whose work is making others notice and care show how they do it, in the same house as the people who run companies and public institutions.\n\nNew Nordic Way rf, the Helsinki non-profit behind ODD, was founded in 2023, and the first ODDfest followed in 2025. In 2026 ODDference ran for two days, with more than 50 speakers and more than 30 sessions. In 2027 it takes over Tanssin talo, in the middle of ODDfest, Helsinki’s creative week."
   },
   "people": {
     "eyebrow": "ODDference 2027 speakers",
     "headline": "Confirmed so far.",
-    "body": "A theatre actor, a magic experience designer, a robotics researcher and the COO of Obama's 2008 campaign are among them. Each of them works on getting people to take part in something.",
-    "alsoLabel": "Also confirmed, photos to come:",
-    "also": [
-      {
-        "name": "Hooman Samani",
-        "credential": "Reader in Creative Robotics at University of the Arts London"
-      },
-      {
-        "name": "Tatu Petersen-Jessen",
-        "credential": "CEO and co-founder of the games AI company Odd Latent"
-      }
-    ]
+    "body": "The COO of Obama’s 2008 campaign. The director of Käärijä’s Cha Cha Cha video, whose idea the neon green was. The co-founder of the studio behind the multisensory fireworks at London’s 2013 New Year’s Eve. The head of design at Fiskars, the co-founder of IVANAhelsinki, two of the people who built Idean, and the magician in residence at the Institute for the Future.\n\nEach of them has done something organisations also have to do: run the operations of a presidential campaign, help a song become impossible to miss, keep a company founded in 1649 designing new things. At ODDference they show how, to the people who can use it."
   },
   "house": {
     "eyebrow": "House of ODD",
     "headline": "The whole building is part of the programme.",
-    "body": "For both days ODDference takes over Tanssin talo, Helsinki's house for dance inside the Cable Factory. Erkko, the big hall, holds the main stage. The rest of the house is being filled with art, installations and performance, and we're bringing in actors and volunteers to play parts in it. The idea is that everyone in the building helps make it.\n\nWhat happens in each room is being built now. We'll show it here as it's confirmed.",
+    "body": "ODDference takes over Tanssin talo, Helsinki’s house for dance inside the Cable Factory. Erkko, the big hall, holds the main stage. The rest of the house is being filled with art, installations and performance, and we’re bringing in actors and volunteers to play parts in it. The idea is that everyone in the building helps make it.\n\nWhat happens in each room is being built now. We’ll show it here as it’s confirmed.",
     "rooms": [
       {
         "number": "00",
@@ -55,6 +49,12 @@
   "questions": {
     "eyebrow": "The questions",
     "headline": "Three questions shape the programme.",
-    "body": "Bring the one closest to your own work. The people on stage come at it from theatre, games, robotics, magic and an election campaign, and you take back how they did it."
+    "body": "Bring the one closest to your own work. The people on stage come at it from design, film, theatre, magic, foresight and an election campaign, and you take back how they did it.",
+    "lineupLabel": "Whose work is closest to this:",
+    "lineup": [
+      "Petteri Masalin, Paola Suhonen, Sam Bompas, Heikki Slåen",
+      "Henry De Sio, Tim Leberecht, Elsa Saisio, Henkka Hyppönen",
+      "Adah Parris, Ida Faldbakken, Ferdinando Buscema, Risto Lähdesmäki, Mikko-Pekka Hanski"
+    ]
   }
 }

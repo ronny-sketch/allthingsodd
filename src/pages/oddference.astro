@@ -82,7 +82,7 @@ const lineup = hub.data.lineup.speakers;
 const speakerPortraits: Record<string, { focus: string; zoom: number }> = {
   'Henry De Sio': { focus: '50% 40%', zoom: 1 },
   'Tim Leberecht': { focus: '50% 38%', zoom: 1 },
-  'Ada Parris': { focus: '50% 35%', zoom: 1 },
+  'Adah Parris': { focus: '50% 35%', zoom: 1 },
   'Elsa Saisio': { focus: '50% 37%', zoom: 1 },
   'Ferdinando Buscema': { focus: '50% 37%', zoom: 2.3 },
   'Ida Faldbakken': { focus: '50% 31%', zoom: 1.7 },
@@ -152,7 +152,10 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
             </div>
             <ul class="spk-cards">
               {lineup.map((s) => (
-                <li class="spk-card" tabindex="-1">
+                <li
+                  class={`spk-card ${s.publicHook ? '' : 'spk-flat'}`}
+                  tabindex={s.publicHook ? '-1' : undefined}
+                >
                   <div class="spk-flip">
                     <div class={`spk-face spk-front ${s.image ? 'has-photo' : 'no-photo'}`}>
                       {s.image && (
@@ -167,43 +170,47 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
                         <h3 class="spk-name">{s.title}</h3>
                         <p class="spk-tag">{s.tag}</p>
                       </div>
-                      <button
-                        type="button"
-                        class="spk-open"
-                        aria-label={`Read about ${s.title}`}
-                        aria-controls={`spk-details-${s.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
-                        aria-expanded="false"
-                      />
-                    </div>
-                    <div
-                      class="spk-face spk-back"
-                      id={`spk-details-${s.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
-                    >
-                      <p class="spk-back-name" aria-hidden="true">
-                        {s.title}
-                      </p>
                       {s.publicHook && (
-                        <div class="spk-ask">
-                          {page.lineupIntro.hookLabel && (
-                            <span class="eyebrow">{page.lineupIntro.hookLabel}</span>
-                          )}
-                          <p class="spk-hook">{s.publicHook}</p>
-                        </div>
+                        <button
+                          type="button"
+                          class="spk-open"
+                          aria-label={`Read about ${s.title}`}
+                          aria-controls={`spk-details-${s.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
+                          aria-expanded="false"
+                        />
                       )}
-                      <p class="spk-bio">{s.publicBio ?? s.body}</p>
-                      {s.link && (
-                        <a class="spk-link" href={s.link.href} target="_blank" rel="noreferrer">
-                          {s.link.label} ↗
-                        </a>
-                      )}
-                      <button
-                        type="button"
-                        class="spk-close"
-                        aria-label={`Back to ${s.title} photo`}
-                      >
-                        Back to photo
-                      </button>
                     </div>
+                    {s.publicHook && (
+                      <div
+                        class="spk-face spk-back"
+                        id={`spk-details-${s.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
+                      >
+                        <p class="spk-back-name" aria-hidden="true">
+                          {s.title}
+                        </p>
+                        {s.publicHook && (
+                          <div class="spk-ask">
+                            {page.lineupIntro.hookLabel && (
+                              <span class="eyebrow">{page.lineupIntro.hookLabel}</span>
+                            )}
+                            <p class="spk-hook">{s.publicHook}</p>
+                          </div>
+                        )}
+                        <p class="spk-bio">{s.publicBio ?? s.body}</p>
+                        {s.link && (
+                          <a class="spk-link" href={s.link.href} target="_blank" rel="noreferrer">
+                            {s.link.label} ↗
+                          </a>
+                        )}
+                        <button
+                          type="button"
+                          class="spk-close"
+                          aria-label={`Back to ${s.title} photo`}
+                        >
+                          Back to photo
+                        </button>
+                      </div>
+                    )}
                   </div>
                 </li>
               ))}
@@ -556,6 +563,12 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
   .spk-card:hover .spk-flip,
   .spk-card:focus-within .spk-flip {
     transform: rotateY(180deg);
+  }
+  /* A speaker with no public question has only a front (2026-12-06): no
+     back to turn to, so hover and focus leave the card as it is. */
+  .spk-flat:hover .spk-flip,
+  .spk-flat:focus-within .spk-flip {
+    transform: none;
   }
   @media (prefers-reduced-motion: reduce) {
     .spk-flip {

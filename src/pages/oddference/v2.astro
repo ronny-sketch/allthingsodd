@@ -1,8 +1,8 @@
 ---
 // /oddference/v2/ — a hidden comparison draft for Ronny + Aki, 2026-12-06.
 // "House of ODD": the same event told as concept and story, the people, the
-// experience (Tanssin talo as a house that lives), the three questions, the
-// film, then the tickets. Spec: scratchpad reports-v2/BUILD-v2.md. `noindex`,
+// experience (Tanssin talo as a house that lives), the film, the three
+// questions with who is on stage for each, then the tickets. Spec: scratchpad reports-v2/BUILD-v2.md. `noindex`,
 // out of the nav and out of the sitemap (astro.config.mjs), like
 // /oddference/speakers/, so /oddference/ and PR #260 stay as they are and the
 // three can be compared.
@@ -45,6 +45,15 @@ const speakers = hub.data.lineup.speakers.map((s) => ({
   role: s.tag,
   image: s.image,
 }));
+// The three figures under the hero: counted from the hub, so they cannot drift.
+const stats = [
+  { value: String(speakers.length), label: v2.stats.speakers },
+  {
+    value: String(hub.data.lineup.speakers.filter((s) => s.abroad).length),
+    label: v2.stats.abroad,
+  },
+  { value: '2', label: v2.stats.days },
+];
 
 const paragraphs = (text: string) =>
   text
@@ -74,6 +83,21 @@ const paragraphs = (text: string) =>
       frame="space"
     />
 
+    <section class="oddc-sub">
+      <div class="wrap">
+        <ul class="oddc-stats reveal">
+          {
+            stats.map((st) => (
+              <li class="oddc-stat">
+                <span class="oddc-stat-value">{st.value}</span>
+                <span class="oddc-stat-label">{st.label}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
     <SectionIntro eyebrow={v2.why.eyebrow} headline={v2.why.headline} body={v2.why.body} lead />
 
     <section class="oddc-sub">
@@ -81,13 +105,9 @@ const paragraphs = (text: string) =>
         <div class="section-head">
           <span class="eyebrow">{v2.people.eyebrow}</span>
           <h2>{v2.people.headline}</h2>
-          <p class="oddc-lede">{v2.people.body}</p>
+          {paragraphs(v2.people.body).map((para) => <p class="oddc-lede">{para}</p>)}
         </div>
-        <PersonGrid items={speakers} columns={3} />
-        <p class="oddc-also">
-          {v2.people.alsoLabel}
-          {v2.people.also.map((p) => ` ${p.name}, ${p.credential}.`)}
-        </p>
+        <PersonGrid items={speakers} />
       </div>
     </section>
 
@@ -104,6 +124,8 @@ const paragraphs = (text: string) =>
       </div>
     </section>
 
+    {page.aftermovie && <AftermovieFeature {...page.aftermovie} />}
+
     <section class="oddc-sub">
       <div class="wrap flow">
         <div class="section-head">
@@ -111,17 +133,23 @@ const paragraphs = (text: string) =>
           <h2>{v2.questions.headline}</h2>
           {v2.questions.body && <p class="oddc-lede">{v2.questions.body}</p>}
         </div>
-        <FeatureGrid
-          cards={page.reasons.map((r) => ({
-            number: r.eyebrow ?? r.number,
-            title: r.title,
-            body: r.body,
-          }))}
-        />
+        {/* Not FeatureGrid: each card ends with who is on stage for it. */}
+        <ol class="oddc-questions reveal">
+          {
+            page.reasons.map((r, i) => (
+              <li>
+                <div class="band-meta">{r.eyebrow ?? r.number}</div>
+                <h3>{r.title}</h3>
+                <p>{r.body}</p>
+                <p>
+                  {v2.questions.lineupLabel} {v2.questions.lineup[i]}.
+                </p>
+              </li>
+            ))
+          }
+        </ol>
       </div>
     </section>
-
-    {page.aftermovie && <AftermovieFeature {...page.aftermovie} />}
 
     <section class="oddc-sub" id="tickets">
       <div class="wrap">
@@ -174,8 +202,67 @@ const paragraphs = (text: string) =>
     color: var(--color-paper-60);
   }
 
-  .oddc-also {
-    max-width: var(--measure-prose);
+  /* Three figures in one row, stacked on phones: Display numbers, Body
+     labels in Paper 60. */
+  .oddc-stats {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-content);
+    text-align: center;
+  }
+  @media (max-width: 700px) {
+    .oddc-stats {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .oddc-stat {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+  .oddc-stat-value {
+    font: var(--text-display);
+    letter-spacing: var(--tracking-display);
+    color: var(--color-paper);
+    font-variant-numeric: tabular-nums;
+  }
+  .oddc-stat-label {
+    font: var(--text-body);
+    color: var(--color-paper-60);
+  }
+
+  /* The three questions, each with its lineup line. Same hairline-grid card
+     as FeatureGrid: backstage ground, 1px gap, Heading title, Body text. */
+  .oddc-questions {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1px;
+  }
+  @media (max-width: 900px) {
+    .oddc-questions {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .oddc-questions li {
+    background: var(--color-backstage);
+    padding: 1.8rem;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+  .oddc-questions h3 {
+    margin: 0;
+    font: var(--text-heading);
+    letter-spacing: var(--tracking-heading);
+    color: var(--color-paper);
+  }
+  .oddc-questions p {
     margin: 0;
     font: var(--text-body);
     color: var(--color-paper-60);
