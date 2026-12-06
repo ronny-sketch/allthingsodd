@@ -85,7 +85,6 @@ const paragraphs = (text: string) =>
         <div class="section-head">
           <span class="eyebrow">{v2.speakers.eyebrow}</span>
           <h2>{v2.speakers.headline.replace('{count}', String(speakers.length))}</h2>
-          <p class="oddc-lede">{v2.speakers.lede}</p>
         </div>
         <PersonGrid items={speakers} />
       </div>
@@ -101,7 +100,6 @@ const paragraphs = (text: string) =>
           cards={page.reasons.map((r) => ({
             number: r.eyebrow ?? r.number,
             title: r.title,
-            body: r.body,
           }))}
         />
       </div>

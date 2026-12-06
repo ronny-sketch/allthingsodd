@@ -1327,7 +1327,7 @@ const pages = defineCollection({
         why: sectionIntro.omit({ cta: true }),
         // `headline` carries the literal token {count}; the page swaps in the
         // hub lineup length (2026-12-06, v3).
-        speakers: z.object({ eyebrow: z.string(), headline: z.string(), lede: z.string() }),
+        speakers: z.object({ eyebrow: z.string(), headline: z.string() }),
         questions: z.object({ eyebrow: z.string(), headline: z.string() }),
         house: z.object({ eyebrow: z.string(), headline: z.string(), body: z.string() }),
         // v2 keeps its own ticket heading; the mailto is built on the page

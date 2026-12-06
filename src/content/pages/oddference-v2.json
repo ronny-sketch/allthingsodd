@@ -1,20 +1,20 @@
 {
   "_template": "oddference-v2",
   "seo": {
-    "title": "ODDference 2027: House of ODD (draft v2) | All Things ODD"
+    "title": "ODDference 2027: House of ODD (draft v2) | All Things ODD",
+    "description": "The Creative Advantage. Two days at Tanssin talo, Helsinki, 22–23 April 2027, with designers, an actor, a magician and the COO of Obama’s 2008 campaign."
   },
   "hero": {
-    "support": "Business needs what creative people know. Two days in Helsinki with designers, actors, a magician and the COO of Obama’s 2008 campaign."
+    "support": "When AI makes the ordinary, the advantage is odd. Two days in Helsinki with designers, an actor, a magician and the COO of Obama’s 2008 campaign."
   },
   "why": {
     "eyebrow": "Why ODDference",
     "headline": "Many organisations bring creative people in last. ODDference brings them in first.",
-    "body": "Creativity decides what people notice, want, remember and care about. That makes it one of the most useful skills a company or a city has, and one of the least used. It usually arrives at the end, as decoration or entertainment, after the decisions are made.\n\nODD exists to change that, by bringing creative expertise closer to business and society. For two days at ODDference, people who do this for a living show leaders how they work, up close. In 2026 it had more than 50 speakers, among them a hip hop artist, a choreographer, Marimekko’s CMO and the president of Sitra."
+    "body": "Creativity decides what people notice, want, remember and care about. As AI makes the average version of almost anything quick and cheap, that is where the difference will be. Yet many organisations still bring creative people in at the end, as decoration or entertainment, after the decisions are made.\n\nODD exists to change that, by bringing creative expertise closer to business and society. For two days at ODDference, people who do this for a living show leaders how they work. In 2026 it had more than 50 speakers, among them a hip hop artist, a choreographer, Marimekko’s CMO and the president of Sitra."
   },
   "speakers": {
     "eyebrow": "Speakers",
-    "headline": "{count} speakers confirmed so far.",
-    "lede": "Picked because they make people notice, care and take part."
+    "headline": "{count} speakers confirmed so far."
   },
   "questions": {
     "eyebrow": "The programme",
