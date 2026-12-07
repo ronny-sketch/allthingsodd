@@ -72,12 +72,17 @@ const lineup = hub.data.lineup.speakers;
 // verify in the rendered markup. These values refer to the current source
 // images and should be rechecked whenever a speaker supplies a new portrait.
 const speakerPortraits: Record<string, { focus: string; zoom: number }> = {
-  'Henry De Sio': { focus: '50% 40%', zoom: 1 },
-  'Tim Leberecht': { focus: '50% 38%', zoom: 1 },
-  'Ada Parris': { focus: '50% 35%', zoom: 1 },
-  'Elsa Saisio': { focus: '50% 37%', zoom: 1 },
-  'Ferdinando Buscema': { focus: '50% 37%', zoom: 2.3 },
-  'Ida Faldbakken': { focus: '50% 31%', zoom: 1.7 },
+  // The originals of Henry and Tim already touch the top edge; further
+  // cropping would cut their heads. Show their source portraits in full.
+  'Henry De Sio': { focus: '50% 0%', zoom: 1 },
+  'Tim Leberecht': { focus: '50% 0%', zoom: 1 },
+  'Ada Parris': { focus: '50% 0%', zoom: 1 },
+  // Elsa's original portrait is the visual reference: head, shoulders, torso.
+  'Elsa Saisio': { focus: '50% 0%', zoom: 1 },
+  // Keep the full head and shoulders while bringing environmental portraits
+  // closer to Elsa's upper-body framing, without aggressive face-only zoom.
+  'Ferdinando Buscema': { focus: '50% 0%', zoom: 1.42 },
+  'Ida Faldbakken': { focus: '50% 0%', zoom: 1.10 },
 };
 const pastSpeakers = page.speakers ?? [];
 
@@ -528,8 +533,10 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
     flex-direction: column;
     justify-content: flex-end;
   }
-  /* Each image has explicit speaker-specific cropping set at render time.
-     Scaling is contained by the card, including during mobile 3D flips. */
+  /* Preserve the original portrait's complete top edge. Henry and Tim
+     were supplied with almost no headroom, so zooming cannot recreate it.
+     Any optional enlargement is top-anchored to protect the full head.
+     The card clips the image during 3D flips to avoid mobile overflow. */
   .spk-front.has-photo :global(img) {
     position: absolute;
     inset: 0;
