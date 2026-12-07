@@ -290,6 +290,17 @@ const logoScale = logo ? logo.width / logo.height / SPACE_FRAME_LOGO_RATIO : 1;
     font: var(--text-body);
     color: var(--color-paper-80);
   }
+  /* ODDference's positioning line needs to be legible over the moving
+     aftermovie. Keep this adjustment scoped to its Signal hero so the
+     ODDfest video hero retains its existing treatment. */
+  .oddfest-hero--signal .oddfest-hero-support {
+    max-width: 46rem;
+    color: var(--color-paper);
+    font-size: clamp(1.25rem, 1.05rem + 0.65vw, 1.55rem);
+    line-height: 1.35;
+    font-weight: 500;
+    text-shadow: 0 2px 12px rgb(14 9 11 / 65%);
+  }
   .oddfest-hero-meta {
     margin: 0;
     font: var(--text-small);
