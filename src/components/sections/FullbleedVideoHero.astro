@@ -27,9 +27,6 @@ interface Props {
   support?: string;
   // Optional small secondary line under the h1/support (e.g. "Helsinki · 2027").
   meta?: string;
-  // Place the venue/date above the wordmark instead of below the description.
-  // Opt-in per page; ODDfest keeps its current arrangement.
-  metaAboveLogo?: boolean;
   // A real page-specific wordmark (e.g. src/assets/logos/oddfest-wordmark.svg)
   // takes priority over the generic ODD mark below — pass it whenever one
   // exists rather than showing the brand's generic mark on a page that has
@@ -70,7 +67,6 @@ const {
   sub,
   support,
   meta,
-  metaAboveLogo = false,
   logo,
   logoAlt = '',
   primaryCta,
@@ -128,14 +124,13 @@ const logoScale = logo ? logo.width / logo.height / SPACE_FRAME_LOGO_RATIO : 1;
   <video data-autoplay-video muted loop playsinline preload="none" data-src={video}></video>
   <div class="oddfest-hero-scrim"></div>
   <div class="oddfest-hero-overlay">
-    {meta && metaAboveLogo && <p class="oddfest-hero-meta oddfest-hero-meta--top">{meta}</p>}
     <div class="oddfest-hero-logo">
       {logo ? <Image src={logo} alt={logoAlt} width={960} /> : <Logo ariaHidden />}
     </div>
     {eyebrow && <span class="oddfest-hero-eyebrow eyebrow">{eyebrow}</span>}
     <h1 class="oddfest-hero-sub">{sub}</h1>
     {support && <p class="oddfest-hero-support">{support}</p>}
-    {meta && !metaAboveLogo && <p class="oddfest-hero-meta">{meta}</p>}
+    {meta && <p class="oddfest-hero-meta">{meta}</p>}
     {
       (primaryCta || secondaryCta) && (
         <div class="oddfest-hero-cta">
@@ -301,9 +296,6 @@ const logoScale = logo ? logo.width / logo.height / SPACE_FRAME_LOGO_RATIO : 1;
   .oddfest-hero--signal .oddfest-hero-support {
     max-width: 46rem;
     color: var(--color-paper);
-    font-size: clamp(1.25rem, 1.05rem + 0.65vw, 1.55rem);
-    line-height: 1.35;
-    font-weight: 500;
     text-shadow: 0 2px 12px rgb(14 9 11 / 65%);
   }
   .oddfest-hero-meta {
@@ -314,12 +306,6 @@ const logoScale = logo ? logo.width / logo.height / SPACE_FRAME_LOGO_RATIO : 1;
     text-transform: uppercase;
     color: rgb(226 223 222 / 88%);
     text-shadow: 0 1px 8px rgb(14 9 11 / 70%);
-  }
-  /* A smaller introductory line above the logo reduces the stacked feel
-     beneath the ODDference headline. Kept in normal flex flow on mobile. */
-  .oddfest-hero-meta--top {
-    font-size: clamp(0.75rem, 0.7rem + 0.22vw, 0.875rem);
-    color: var(--color-paper);
   }
   .oddfest-hero-cta {
     display: flex;
