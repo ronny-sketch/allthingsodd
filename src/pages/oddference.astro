@@ -81,8 +81,8 @@ const speakerPortraits: Record<string, { focus: string; zoom: number }> = {
   'Elsa Saisio': { focus: '50% 0%', zoom: 1 },
   // Keep the full head and shoulders while bringing environmental portraits
   // closer to Elsa's upper-body framing, without aggressive face-only zoom.
-  'Ferdinando Buscema': { focus: '50% 0%', zoom: 1.42 },
-  'Ida Faldbakken': { focus: '50% 0%', zoom: 1.10 },
+  'Ferdinando Buscema': { focus: '50% 50%', zoom: 1.42 },
+  'Ida Faldbakken': { focus: '50% 50%', zoom: 1.10 },
 };
 const pastSpeakers = page.speakers ?? [];
 
@@ -535,7 +535,7 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
   }
   /* Preserve the original portrait's complete top edge. Henry and Tim
      were supplied with almost no headroom, so zooming cannot recreate it.
-     Any optional enlargement is top-anchored to protect the full head.
+     Environmental portraits are enlarged conservatively while keeping visible headroom.
      The card clips the image during 3D flips to avoid mobile overflow. */
   .spk-front.has-photo :global(img) {
     position: absolute;
