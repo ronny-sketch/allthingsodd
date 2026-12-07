@@ -126,12 +126,14 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
 
     <!-- 2. The premise — the central question, and the answer to "what is
          this". Two paragraphs (SectionIntro splits on the blank line). -->
-    <SectionIntro
-      eyebrow={page.concept.eyebrow}
-      headline={page.concept.headline}
-      body={page.concept.body}
-      lead
-    />
+    <div class="oddf-premise">
+      <SectionIntro
+        eyebrow={page.concept.eyebrow}
+        headline={page.concept.headline}
+        body={page.concept.body}
+        lead
+      />
+    </div>
 
     {
       /* 2b. ODDference 2027, confirmed so far, as cards (2026-12-02, Ronny):
@@ -385,6 +387,18 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
 </Layout>
 
 <style>
+  /* The longer creative-and-cultural premise heading needs a little more
+     desktop measure to retain its intended three-line editorial treatment.
+     This only affects the ODDference premise, not shared SectionIntro uses. */
+  @media (min-width: 900px) {
+    .oddf-premise :global(.section-intro-inner) {
+      max-width: 48rem;
+    }
+    .oddf-premise :global(.section-intro-inner h2) {
+      text-wrap: balance;
+    }
+  }
+
   /* No section padding here: every .oddc-sub takes layout.css's section
      rhythm, and the hero→content gap is SubpageFrame's .oddf-center half
      plus the premise section's own half. */
