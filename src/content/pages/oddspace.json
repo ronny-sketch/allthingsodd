@@ -189,7 +189,7 @@
         "endsOn": "2026-12-15",
         "time": "Daily 13:00–20:00",
         "room": "Gallery",
-        "note": "An exhibition, part of Helsinki Photo Festival."
+        "note": "Nicola Fioravanti’s exhibition, curated by Rafael Rybczynski. Part of Helsinki Photo Festival."
       },
       {
         "title": "Toivon ja tulevaisuuden illat: Oras Tynkkynen",
@@ -206,7 +206,7 @@
         "endsOn": "2026-12-10",
         "time": "17:00–20:00",
         "room": "Auditorium",
-        "note": "Helsinki Photo Festival's seminar, on site and online."
+        "note": "Helsinki Photo Festival’s seminar with Stefan Bremer, Meeri Koutaniemi, Stig Marlon Weston, Uzi Varon and guests. On site and online."
       },
       {
         "title": "Helsinki Photo Festival Christmas Art Fair",
@@ -214,7 +214,7 @@
         "endsOn": "2026-12-13",
         "time": "10:00–22:00",
         "room": "Aula, Gallery and Auditorium",
-        "note": "A Christmas art fair with artist talks."
+        "note": "A Christmas art fair with artist talks, Sari Soininen among them."
       },
       {
         "title": "ODDcomedy",
@@ -380,6 +380,14 @@
         "date": "Sat 15 Aug",
         "time": "19:00–23:00",
         "endsOn": "2026-08-15"
+      },
+      {
+        "title": "Innerdance workshop",
+        "date": "Wed 9 Dec",
+        "endsOn": "2026-12-09",
+        "time": "From 17:00",
+        "room": "Gallery",
+        "note": "A layered soundscape for an inner journey on yoga mats, with a sharing circle at the start and the end."
       }
     ],
     "cta": {
