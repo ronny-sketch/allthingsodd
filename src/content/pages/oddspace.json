@@ -92,12 +92,7 @@
     {
       "name": "Auditorium",
       "body": "Tiered seating for talks, screenings, presentations, workshops and smaller events.",
-      "bullets": [
-        "Talks and screenings",
-        "Presentations",
-        "Workshops",
-        "Smaller events"
-      ],
+      "bullets": ["Talks and screenings", "Presentations", "Workshops", "Smaller events"],
       "image": "../../assets/oddspace/auditorium-tiered.jpg",
       "goLabel": "Enquire about the auditorium",
       "href": "/oddspace/venue/#booking-form"
@@ -188,6 +183,74 @@
     "pastTitle": "Past",
     "items": [
       {
+        "title": "Alvar Aalto Reimagined",
+        "date": "1–15 Dec",
+        "startsOn": "2026-12-01",
+        "endsOn": "2026-12-15",
+        "time": "Daily 13:00–20:00",
+        "room": "Gallery",
+        "note": "An exhibition, part of Helsinki Photo Festival."
+      },
+      {
+        "title": "Toivon ja tulevaisuuden illat: Oras Tynkkynen",
+        "date": "Tue 8 Dec",
+        "time": "18:00–21:00",
+        "endsOn": "2026-12-08",
+        "note": "Talk series on realistic utopias. In Finnish, on site and online.",
+        "href": "https://www.voimauttavavalokuva.net/arvostavan-katseen-yhteisot/#toivon-tiistait",
+        "room": "2nd floor"
+      },
+      {
+        "title": "Helphoto Photography Seminar 2026",
+        "date": "Thu 10 Dec",
+        "endsOn": "2026-12-10",
+        "time": "17:00–20:00",
+        "room": "Auditorium",
+        "note": "Helsinki Photo Festival's seminar, on site and online."
+      },
+      {
+        "title": "Helsinki Photo Festival Christmas Art Fair",
+        "date": "Sun 13 Dec",
+        "endsOn": "2026-12-13",
+        "time": "10:00–22:00",
+        "room": "Aula, Gallery and Auditorium",
+        "note": "A Christmas art fair with artist talks."
+      },
+      {
+        "title": "ODDcomedy",
+        "date": "Fri 8 Jan 2027",
+        "endsOn": "2027-01-08",
+        "room": "Gallery",
+        "note": "Stand-up comedy in the Gallery. Times to follow."
+      },
+      {
+        "title": "Toivon ja tulevaisuuden illat: Tarja Halonen",
+        "date": "Tue 16 Feb 2027",
+        "time": "18:00–21:00",
+        "endsOn": "2027-02-16",
+        "note": "Talk series on realistic utopias. In Finnish, on site and online.",
+        "href": "https://www.voimauttavavalokuva.net/arvostavan-katseen-yhteisot/#toivon-tiistait",
+        "room": "2nd floor"
+      },
+      {
+        "title": "Toivon ja tulevaisuuden illat: Annuska Dal Maso",
+        "date": "Tue 9 Mar 2027",
+        "time": "18:00–21:00",
+        "endsOn": "2027-03-09",
+        "note": "Talk series on realistic utopias. In Finnish, on site and online.",
+        "href": "https://www.voimauttavavalokuva.net/arvostavan-katseen-yhteisot/#toivon-tiistait",
+        "room": "2nd floor"
+      },
+      {
+        "title": "Toivon ja tulevaisuuden illat: Dawn Prescott & Lime Art",
+        "date": "Tue 11 May 2027",
+        "time": "18:00–21:00",
+        "endsOn": "2027-05-11",
+        "note": "Talk series on realistic utopias. In Finnish, on site and online.",
+        "href": "https://www.voimauttavavalokuva.net/arvostavan-katseen-yhteisot/#toivon-tiistait",
+        "room": "2nd floor"
+      },
+      {
         "title": "ODDbachata",
         "date": "Fridays",
         "time": "From 17:00",
@@ -256,38 +319,6 @@
         "time": "17:30–21:30",
         "endsOn": "2026-11-26",
         "note": "Making new friends on purpose: conversation, movement, hands-on activities and play. By UPWARD."
-      },
-      {
-        "title": "Toivon ja tulevaisuuden illat: Oras Tynkkynen",
-        "date": "Tue 8 Dec",
-        "time": "18:00–21:00",
-        "endsOn": "2026-12-08",
-        "note": "Talk series on realistic utopias. In Finnish, on site and online.",
-        "href": "https://www.voimauttavavalokuva.net/arvostavan-katseen-yhteisot/#toivon-tiistait"
-      },
-      {
-        "title": "Toivon ja tulevaisuuden illat: Tarja Halonen",
-        "date": "Tue 16 Feb 2027",
-        "time": "18:00–21:00",
-        "endsOn": "2027-02-16",
-        "note": "Talk series on realistic utopias. In Finnish, on site and online.",
-        "href": "https://www.voimauttavavalokuva.net/arvostavan-katseen-yhteisot/#toivon-tiistait"
-      },
-      {
-        "title": "Toivon ja tulevaisuuden illat: Annuska Dal Maso",
-        "date": "Tue 9 Mar 2027",
-        "time": "18:00–21:00",
-        "endsOn": "2027-03-09",
-        "note": "Talk series on realistic utopias. In Finnish, on site and online.",
-        "href": "https://www.voimauttavavalokuva.net/arvostavan-katseen-yhteisot/#toivon-tiistait"
-      },
-      {
-        "title": "Toivon ja tulevaisuuden illat: Dawn Prescott & Lime Art",
-        "date": "Tue 11 May 2027",
-        "time": "18:00–21:00",
-        "endsOn": "2027-05-11",
-        "note": "Talk series on realistic utopias. In Finnish, on site and online.",
-        "href": "https://www.voimauttavavalokuva.net/arvostavan-katseen-yhteisot/#toivon-tiistait"
       },
       {
         "title": "Toivon ja tulevaisuuden illat: Anni Marttinen",
@@ -367,64 +398,84 @@
   },
   "gallery": {
     "eyebrow": "Life at ODDspace",
-    "title": "Talks, sets, lunches, work.",
-    "note": "From the ODDspace opening and ordinary working days.",
+    "title": "Talks, shoots, installations, nights.",
+    "note": "From the opening in April to this winter. Credits are on the photos.",
     "photos": [
       {
-        "image": "../../assets/oddspace/opening-audience-laughing.jpg",
-        "alt": "An audience laughing during a talk at the ODDspace opening"
+        "image": "../../assets/oddspace/imagine-listening-chairs.jpg",
+        "alt": "Visitors resting in low lounge chairs in the Gallery, in black and white",
+        "caption": "Night of the Arts: Imagine, a sound installation · Aug 2026 · Photo: Linda Illman / ODD"
       },
       {
-        "image": "../../assets/oddspace/opening-performer-gold.jpg",
-        "alt": "A performer in a gold jacket speaking into a microphone"
+        "image": "../../assets/oddspace/toivon-illat-talk.jpg",
+        "alt": "A speaker presenting to an audience on sofas and chairs, a camera on a tripod recording",
+        "caption": "Toivon ja tulevaisuuden illat with Emma Holten · May 2026 · Photo: Toivon ja tulevaisuuden illat"
       },
       {
-        "image": "../../assets/oddspace/opening-djs.jpg",
-        "alt": "Two DJs playing at a wooden booth by the windows"
+        "image": "../../assets/oddspace/imagine-cables-candles.jpg",
+        "alt": "A plant, candles and blue-lit cables on the Gallery floor in front of empty chairs",
+        "caption": "Night of the Arts: Imagine · Aug 2026 · Photo: Linda Illman / ODD"
       },
       {
-        "image": "../../assets/oddspace/opening-mic-duo.jpg",
-        "alt": "One host listening while another speaks into the microphone"
-      },
-      {
-        "image": "../../assets/oddspace/opening-talk-audience.jpg",
-        "alt": "A seated crowd facing a speaker in the ODDspace lounge"
+        "image": "../../assets/oddspace/mona-reckless-shoot-crew.jpg",
+        "alt": "A film crew with a camera and lights shooting a dancer in the Gallery",
+        "caption": "Shooting mona.’s music video “Reckless” · Sep 2026"
       },
       {
         "image": "../../assets/oddspace/opening-ambient-set.jpg",
-        "alt": "A musician performing in front of a projected forest, the audience in silhouette"
+        "alt": "A musician performing in front of a projected forest, the audience in silhouette",
+        "caption": "Opening night · Apr 2026"
+      },
+      {
+        "image": "../../assets/oddspace/gallery-night-crowd.jpg",
+        "alt": "A crowd standing in the Gallery after dark under blue light",
+        "caption": "The Gallery after dark"
+      },
+      {
+        "image": "../../assets/oddspace/toivon-illat-tables.jpg",
+        "alt": "People in conversation around low tables and sofas",
+        "caption": "Toivon ja tulevaisuuden illat · May 2026 · Photo: Toivon ja tulevaisuuden illat"
+      },
+      {
+        "image": "../../assets/oddspace/opening-audience-laughing.jpg",
+        "alt": "An audience laughing during a talk at the ODDspace opening",
+        "caption": "Opening night · Apr 2026"
+      },
+      {
+        "image": "../../assets/oddspace/coworking-desk-curtain.jpg",
+        "alt": "Someone working on a laptop at a wooden desk by the window, a patterned curtain beside them"
+      },
+      {
+        "image": "../../assets/oddspace/mona-reckless-shoot-gallery.jpg",
+        "alt": "Crew and performers between takes on a film set in the Gallery",
+        "caption": "mona.’s “Reckless” video shoot · Sep 2026"
+      },
+      {
+        "image": "../../assets/oddspace/opening-djs.jpg",
+        "alt": "Two DJs playing at a wooden booth by the windows",
+        "caption": "Opening night · Apr 2026"
+      },
+      {
+        "image": "../../assets/oddspace/imagine-visitors-table.jpg",
+        "alt": "Three visitors looking at objects on a long table in front of a large print, in black and white",
+        "caption": "Night of the Arts: Imagine · Aug 2026 · Photo: Linda Illman / ODD"
+      },
+      {
+        "image": "../../assets/oddspace/gallery-circle.jpg",
+        "alt": "A large circle of people seated on sofas and chairs in the Gallery"
+      },
+      {
+        "image": "../../assets/oddspace/shared-table-food.jpg",
+        "alt": "A shared table of small bowls of food, hands reaching in"
       },
       {
         "image": "../../assets/oddspace/opening-mural-finished.jpg",
-        "alt": "A finished black-ink Valio Beats mural on a white wall"
-      },
-      {
-        "image": "../../assets/oddspace/opening-talk-stage.jpg",
-        "alt": "A talk in front of the DJ booth and speakers, seen from the back of the audience"
-      },
-      {
-        "image": "../../assets/oddspace/opening-speaker.jpg",
-        "alt": "A speaker mid-sentence with a microphone"
-      },
-      {
-        "image": "../../assets/oddspace/opening-live-electronics.jpg",
-        "alt": "A musician playing live electronics under blue light"
-      },
-      {
-        "image": "../../assets/oddspace/everyday-desk-work.jpg",
-        "alt": "Someone working on a laptop at a desk by the window"
+        "alt": "A finished black-ink Valio Beats mural on a white wall",
+        "caption": "Opening night · Apr 2026"
       },
       {
         "image": "../../assets/oddspace/everyday-lunch.jpg",
         "alt": "People having lunch together around a table"
-      },
-      {
-        "image": "../../assets/oddspace/opening-presenters.jpg",
-        "alt": "Two presenters with a microphone at the DJ booth"
-      },
-      {
-        "image": "../../assets/oddspace/opening-bar.jpg",
-        "alt": "A guest sitting at a bar table with drinks"
       }
     ]
   },

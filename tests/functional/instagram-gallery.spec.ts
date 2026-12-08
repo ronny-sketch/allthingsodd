@@ -78,8 +78,8 @@ test.describe('feed not configured', () => {
     // either way. (It was the Google Calendar embed until 2026-09-11 —
     // /oddspace now publishes a hand-kept events list instead, so this
     // asserts on that list rather than on the removed iframe; since
-    // 2026-10-15 the list is the Upcoming/Past tables.)
-    await expect(page.locator('.odds-events-table tbody tr').first()).toBeVisible();
+    // 2026-12-08 it is one grouped list.)
+    await expect(page.locator('.odds-events-list .ev-row').first()).toBeVisible();
 
     const privacy = await (await request.get('/privacy')).text();
     expect(privacy, '/privacy lists a processor this build never contacts').not.toContain('Behold');

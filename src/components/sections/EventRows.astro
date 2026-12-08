@@ -1,0 +1,146 @@
+---
+// The rows of one group in /oddspace's "What's on" list (2026-12-08): date |
+// title with its note under it | time and room on the right. On a phone the
+// row stacks: date, title, note, then "time · room" on one line. `compact` is
+// the Past list: tighter, and no room label. Rules and type are the same
+// hairline-and-small-caps family as ProgrammeList's; Ember stays out of it
+// (it means "booked" in the availability grid).
+interface Row {
+  title: string;
+  date: string;
+  time?: string;
+  room?: string;
+  note?: string;
+  href?: string;
+}
+interface Props {
+  rows: Row[];
+  compact?: boolean;
+}
+const { rows, compact = false } = Astro.props;
+---
+
+<ul class:list={['ev-rows', { 'ev-compact': compact }]} role="list">
+  {
+    rows.map((row) => (
+      <li class="ev-row">
+        <span class="ev-date">{row.date}</span>
+        <div class="ev-main">
+          {row.href ? (
+            <a class="ev-title" href={row.href}>
+              {row.title}
+            </a>
+          ) : (
+            <span class="ev-title">{row.title}</span>
+          )}
+          {row.note && <span class="ev-note">{row.note}</span>}
+        </div>
+        {(row.time || (row.room && !compact)) && (
+          <p class="ev-meta">
+            {row.time && <span class="ev-time">{row.time}</span>}
+            {row.room && !compact && <span class="ev-room">{row.room}</span>}
+          </p>
+        )}
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .ev-rows {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-bottom: 1px solid var(--color-paper-12);
+  }
+  .ev-row {
+    display: grid;
+    grid-template-columns: 9.5rem minmax(0, 1fr) 13rem;
+    column-gap: var(--space-6);
+    padding-block: var(--space-4);
+    border-top: 1px solid var(--color-paper-12);
+  }
+  .ev-compact .ev-row {
+    padding-block: var(--space-3);
+  }
+  .ev-date {
+    font: var(--text-small);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-paper);
+  }
+  .ev-main {
+    min-width: 0;
+  }
+  .ev-title,
+  .ev-note {
+    display: block;
+  }
+  .ev-title {
+    font: var(--text-body);
+    font-weight: 600;
+    color: var(--color-paper);
+    text-decoration: none;
+  }
+  a.ev-title {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    text-decoration-color: var(--color-paper-40);
+  }
+  @media (hover: hover) {
+    a.ev-title:hover {
+      text-decoration-color: var(--color-paper);
+    }
+  }
+  .ev-note {
+    margin-top: var(--space-1);
+    font: var(--text-small);
+    color: var(--color-paper-60);
+  }
+  .ev-meta {
+    grid-column: 3;
+    grid-row: 1;
+    margin: 0;
+    text-align: right;
+    font: var(--text-small);
+    font-variant-numeric: tabular-nums;
+    color: var(--color-paper-60);
+  }
+  .ev-time,
+  .ev-room {
+    display: block;
+  }
+  .ev-room {
+    margin-top: var(--space-1);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: var(--tracking-eyebrow);
+    text-transform: uppercase;
+    color: var(--color-paper-40);
+  }
+
+  /* Phones: one column, date over title over note, then "time · room". */
+  @media (max-width: 700px) {
+    .ev-row {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: var(--space-1);
+    }
+    .ev-meta {
+      grid-column: 1;
+      grid-row: auto;
+      text-align: left;
+    }
+    .ev-time,
+    .ev-room {
+      display: inline;
+    }
+    .ev-room {
+      margin: 0;
+    }
+    .ev-time + .ev-room::before {
+      content: ' · ';
+      font-weight: 400;
+    }
+  }
+</style>

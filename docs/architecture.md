@@ -740,6 +740,18 @@ activity first, rooms second.
 - As of 2026-09-14, `/oddspace/membership` and `/oddspace/venue` still use the
   older set.
 
+**2026-12-08: event photos and captions.** The `gallery` wall now carries event
+photos (Night of the Arts: Imagine, Toivon ja tulevaisuuden illat, the
+mona. "Reckless" shoot, the Gallery at night) with an optional per-photo
+`caption`: event, month, credit, laid over the tile's bottom edge by
+`PhotoWall.astro`. Event photos come from Drive `06_Images`, one folder per
+set, each with a `00_CREDITS.txt`. Only sets cleared for the website are used,
+and the credit goes in the caption when the credits file asks for one. Not
+cleared for the site: One Day Choir (their own comms only), the
+Tunement/ODDstudio shoot, Taimi Wetterstrand, Humans & Creatures (social
+only) and the Halloween set (no credits file yet). Each new photo also needs
+an entry in `photo-credits.json` (`npm run check:credits`).
+
 ## ODDspace Instagram
 
 The wall of recent `@oddspace.co` posts (`InstagramGallery.astro` +

@@ -1521,6 +1521,12 @@ const pages = defineCollection({
         // under Past once that day is over. Leave `endsOn` off a weekly
         // thing and it stays at the top of Upcoming.
         //
+        // 2026-12-08: rebuilt as one grouped list (see oddspace.astro).
+        // `startsOn` is the first day of a run (an exhibition): it files the
+        // row under "On now" while the run lasts, and under its start month
+        // otherwise. `room` is the booking calendar's room, shown as a small
+        // label. Both optional.
+        //
         // Publish only what a stranger can actually turn up to or book,
         // and only what is confirmed: this list is edited by hand, so a
         // cancelled or moved date stays wrong until someone fixes it. The
@@ -1537,10 +1543,15 @@ const pages = defineCollection({
                 title: z.string(),
                 date: z.string(),
                 time: z.string().optional(),
+                startsOn: z
+                  .string()
+                  .regex(/^\d{4}-\d{2}-\d{2}$/)
+                  .optional(),
                 endsOn: z
                   .string()
                   .regex(/^\d{4}-\d{2}-\d{2}$/)
                   .optional(),
+                room: z.string().optional(),
                 note: z.string().optional(),
                 href: z.string().optional(),
               }),
@@ -1553,14 +1564,18 @@ const pages = defineCollection({
         // you could turn up to, the wall shows what that looks like. Any
         // number of photos, any mix of portrait and landscape: PhotoWall.astro
         // packs them by orientation, so an editor can't open a hole in it.
-        // Each photo needs alt text describing what is actually shown.
+        // Each photo needs alt text describing what is actually shown. An
+        // optional `caption` (event · month · credit) is laid over the
+        // photo's bottom edge by PhotoWall.astro (2026-12-08).
         // Optional so the section can be removed without touching the page.
         gallery: z
           .object({
             eyebrow: z.string().optional(),
             title: z.string(),
             note: z.string().optional(),
-            photos: z.array(z.object({ image: image(), alt: z.string() })),
+            photos: z.array(
+              z.object({ image: image(), alt: z.string(), caption: z.string().optional() }),
+            ),
           })
           .optional(),
         // The live @oddspace.co Instagram wall, under the events list
