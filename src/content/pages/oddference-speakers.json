@@ -78,20 +78,20 @@
           "href": "https://adahparris.com/"
         },
         "publicHook": "What type of ancestor do you want to be?",
-        "publicBio": "We don't have a technology crisis but a listening crisis, argues Ada. A futurist, artist and AI ethics lecturer, she brings ancestral knowledge and ecology into conversations about emerging technologies. In Leadership Legacy, she asks us to consider what innovation leaves to generations not yet born."
+        "publicBio": "A futurist, artist and AI ethics lecturer at the London Interdisciplinary School, Ada brings ancestral knowledge and ecology into conversations about emerging technologies. In Leadership Legacy, she challenges us to judge innovation not just by what it makes possible today, but by what it leaves to generations not yet born."
       },
       {
         "number": "04",
-        "title": "Elsa Saisio",
-        "body": "Elsa Saisio is a Helsinki-based freelance actor who graduated from the Theatre Academy in 2003. She has performed leading roles at the Finnish National Theatre, Helsinki City Theatre and other Finnish theatres, and had the female lead in the Disney+ series Whiskey on the Rocks (2025). She also works as a singer, speaker and moderator. Her interests include listening, teamwork, interaction, performance, self-direction and sustaining an artistic career amid uncertainty.",
-        "tag": "Actor & Freelance Artist — Whiskey on the Rocks & Finnish National Theatre",
-        "image": "../../assets/speakers/elsa-saisio.jpg",
+        "title": "Petteri Masalin",
+        "body": "Few objects are as instantly recognisable as Fiskars' orange-handled scissors. But how do you keep a centuries-old design heritage relevant without becoming its prisoner? Petteri leads the Fiskars design team, recognised as Red Dot Design Team of the Year in 2020. His approach combines painstaking research into how people use things with a belief that great design means knowing when to stop. Through Fiskars LAB, he's also making room for experimentation inside an established global brand.",
+        "tag": "Chief Design Officer — Fiskars",
+        "publicHook": "What happens when engineers become designers and designers become engineers?",
+        "publicBio": "Petteri was the first designer to lead Fiskars R&D. He developed a hybrid approach where engineers and designers work as one. His team was named Red Dot Design Team of the Year in 2020. Their ambition is not novelty for its own sake, but products that perform for decades.",
+        "image": "../../assets/speakers/petteri-masalin-speaker.webp",
         "link": {
-          "label": "elsasaisio.com",
-          "href": "https://elsasaisio.com/"
-        },
-        "publicHook": "What does an actor know about listening that leaders might miss?",
-        "publicBio": "An actor can know every line and still lose a scene by failing to listen. From leading roles at the Finnish National Theatre to Whiskey on the Rocks, Elsa has spent two decades in a profession where trust, attention and uncertainty are daily realities, not leadership exercises."
+          "label": "fiskars.com",
+          "href": "https://www.fiskars.com/"
+        }
       },
       {
         "number": "05",
@@ -134,16 +134,16 @@
       },
       {
         "number": "08",
-        "title": "Petteri Masalin",
-        "body": "Few objects are as instantly recognisable as Fiskars' orange-handled scissors. But how do you keep a centuries-old design heritage relevant without becoming its prisoner? Petteri leads the Fiskars design team, recognised as Red Dot Design Team of the Year in 2020. His approach combines painstaking research into how people use things with a belief that great design means knowing when to stop. Through Fiskars LAB, he's also making room for experimentation inside an established global brand.",
-        "tag": "Chief Design Officer — Fiskars",
-        "publicHook": "What happens when engineers become designers and designers become engineers?",
-        "publicBio": "Petteri was the first designer to lead Fiskars R&D. He developed a hybrid approach where engineers and designers work as one. His team was named Red Dot Design Team of the Year in 2020. Their ambition is not novelty for its own sake, but products that perform for decades.",
-        "image": "../../assets/speakers/petteri-masalin-speaker.webp",
+        "title": "Elsa Saisio",
+        "body": "Elsa Saisio is a Helsinki-based freelance actor who graduated from the Theatre Academy in 2003. She has performed leading roles at the Finnish National Theatre, Helsinki City Theatre and other Finnish theatres, and had the female lead in the Disney+ series Whiskey on the Rocks (2025). She also works as a singer, speaker and moderator. Her interests include listening, teamwork, interaction, performance, self-direction and sustaining an artistic career amid uncertainty.",
+        "tag": "Actor & Freelance Artist — Whiskey on the Rocks & Finnish National Theatre",
+        "image": "../../assets/speakers/elsa-saisio.jpg",
         "link": {
-          "label": "fiskars.com",
-          "href": "https://www.fiskars.com/"
-        }
+          "label": "elsasaisio.com",
+          "href": "https://elsasaisio.com/"
+        },
+        "publicHook": "What does an actor know about listening that leaders might miss?",
+        "publicBio": "An actor can know every line and still lose a scene by failing to listen. From leading roles at the Finnish National Theatre to Whiskey on the Rocks, Elsa has spent two decades in a profession where trust, attention and uncertainty are daily realities, not leadership exercises."
       }
     ]
   },
