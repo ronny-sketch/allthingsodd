@@ -327,6 +327,24 @@ test('ODDference public speaker positioning follows the submitted speaker bios',
   }
 });
 
+test('ODDference desktop speaker biographies and links fit without scrolling', async ({ page }) => {
+  for (const width of [1366, 1440, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/oddference');
+    await page.evaluate(async () => {
+      await document.fonts.ready;
+    });
+    const backs = page.locator('.spk-back');
+    await expect(backs).toHaveCount(speakers.length);
+    for (let i = 0; i < speakers.length; i++) {
+      const overflow = await backs.nth(i).evaluate((element) => {
+        return element.scrollHeight - element.clientHeight;
+      });
+      expect(overflow, `${speakers[i].title} at ${width}px`).toBeLessThanOrEqual(1);
+    }
+  }
+});
+
 test('ODDference keeps speaker questions on the reverse and places the aftermovie after tickets', async ({
   page,
 }) => {
