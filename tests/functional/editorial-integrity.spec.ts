@@ -281,12 +281,12 @@ test('ODDference speakers have public relevance hooks and mobile-readable biogra
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/oddference');
   const hooks = page.locator('.spk-card .spk-hook');
-  await expect(hooks).toHaveCount(6);
+  await expect(hooks).toHaveCount(speakers.length);
   await expect(hooks.first()).toHaveText(speakers[0].publicHook);
   await expect(hooks.nth(1)).toHaveText(speakers[1].publicHook);
-  await expect(page.locator('.spk-card .spk-bio')).toHaveCount(6);
+  await expect(page.locator('.spk-card .spk-bio')).toHaveCount(speakers.length);
   await expect(page.locator('.spk-card .spk-bio').first()).toContainText(bio(speakers[0]));
-  await expect(page.locator('.spk-card .spk-bio').last()).toContainText(bio(speakers[5]));
+  await expect(page.locator('.spk-card .spk-bio').last()).toContainText(bio(speakers[speakers.length - 1]));
 
   const first = page.locator('.spk-card').first();
   await expect(first.locator('.spk-front .spk-hook')).toHaveCount(0);
@@ -319,8 +319,9 @@ test('ODDference public speaker positioning follows the submitted speaker bios',
 }) => {
   await page.goto('/oddference');
   const cards = page.locator('.spk-card');
-  await expect(cards).toHaveCount(6);
-  for (const i of [1, 2, 3, 5]) {
+  await expect(cards).toHaveCount(speakers.length);
+  expect(speakers).toHaveLength(8);
+  for (const i of speakers.map((_: any, index: number) => index)) {
     await expect(cards.nth(i).locator('.spk-hook')).toHaveText(speakers[i].publicHook);
     await expect(cards.nth(i).locator('.spk-bio')).toContainText(bio(speakers[i]));
   }
@@ -332,9 +333,9 @@ test('ODDference keeps speaker questions on the reverse and places the aftermovi
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/oddference');
   const cards = page.locator('.spk-card');
-  await expect(cards).toHaveCount(6);
+  await expect(cards).toHaveCount(speakers.length);
   await expect(cards.locator('.spk-front .spk-hook')).toHaveCount(0);
-  await expect(cards.locator('.spk-back .spk-hook')).toHaveCount(6);
+  await expect(cards.locator('.spk-back .spk-hook')).toHaveCount(speakers.length);
   await expect(cards.first().locator('.spk-front .spk-name')).toBeVisible();
   const order = await page.evaluate(() => {
     const tickets = document.querySelector('#tickets');
