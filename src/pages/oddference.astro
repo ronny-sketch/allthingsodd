@@ -86,6 +86,7 @@ const speakerPortraits: Record<string, { focus: string; zoom: number }> = {
   // closer to Elsa's upper-body framing, without aggressive face-only zoom.
   'Ferdinando Buscema': { focus: '50% 50%', zoom: 1.42 },
   'Ida Faldbakken': { focus: '50% 50%', zoom: 1.10 },
+  'Petteri Masalin': { focus: '50% 50%', zoom: 1 },
 };
 const pastSpeakers = page.speakers ?? [];
 
@@ -514,21 +515,22 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
     background: var(--color-paper-12);
     border: 1px solid var(--color-paper-12);
   }
+  /* Separate the image from the editorial copy. Projected stage lettering in
+     the Debate in the Dark photograph previously collided with the heading. */
   .oddc-experience-card {
     position: relative;
     min-width: 0;
-    min-height: 25rem;
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    padding: clamp(1.5rem, 2.4vw, 2.5rem);
-    padding-bottom: clamp(1.25rem, 1.8vw, 1.75rem);
-    background: var(--color-backstage);
+    padding: 0;
+    background: var(--color-ink);
     isolation: isolate;
   }
   .oddc-experience-photo {
     position: absolute;
-    inset: 0;
+    inset: 0 0 auto;
+    height: 11rem;
     z-index: 0;
     overflow: hidden;
   }
@@ -546,35 +548,12 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-      180deg,
-      rgb(14 9 11 / 57%) 0%,
-      rgb(14 9 11 / 63%) 24%,
-      rgb(14 9 11 / 82%) 55%,
-      rgb(14 9 11 / 96%) 100%
-    );
+    background: linear-gradient(180deg, rgb(14 9 11 / 65%) 0%, rgb(14 9 11 / 24%) 65%, rgb(14 9 11 / 75%) 100%);
     pointer-events: none;
   }
-  .oddc-experience-card--dance {
-    --experience-photo-focus: 50% 38%;
-  }
-  .oddc-experience-card--format {
-    --experience-photo-focus: 50% 43%;
-  }
-  .oddc-experience-card--connections {
-    --experience-photo-focus: 52% 47%;
-  }
-  /* The debate photograph is genuinely dark; preserve its stage projection
-     while keeping the white copy legible at the bottom of the card. */
-  .oddc-experience-card--format .oddc-experience-photo::after {
-    background: linear-gradient(180deg, rgb(14 9 11 / 26%) 0%, rgb(14 9 11 / 49%) 38%, rgb(14 9 11 / 78%) 68%, rgb(14 9 11 / 95%) 100%);
-  }
-  .oddc-experience-card--connections .oddc-experience-photo::after {
-    background: linear-gradient(180deg, rgb(14 9 11 / 40%) 0%, rgb(14 9 11 / 57%) 38%, rgb(14 9 11 / 80%) 68%, rgb(14 9 11 / 94%) 100%);
-  }
-  /* Fixed-height top row keeps all three headings aligned under the
-     numbers, independent of paragraph length. Previously space-between
-     pushed the headings to three different vertical positions. */
+  .oddc-experience-card--dance { --experience-photo-focus: 50% 38%; }
+  .oddc-experience-card--format { --experience-photo-focus: 50% 60%; }
+  .oddc-experience-card--connections { --experience-photo-focus: 52% 47%; }
   .oddc-experience-card-top {
     position: relative;
     z-index: 1;
@@ -582,14 +561,16 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
     justify-content: space-between;
     align-items: flex-start;
     gap: var(--space-4);
-    min-height: 6.5rem;
+    min-height: 11rem;
+    padding: var(--space-6);
   }
   .oddc-experience-index {
     font-family: var(--font-display);
     font-size: clamp(3rem, 5vw, 5.25rem);
     line-height: 0.9;
     letter-spacing: var(--tracking-display);
-    color: var(--color-paper-60);
+    color: var(--color-paper);
+    text-shadow: 0 2px 14px rgb(0 0 0 / 65%);
   }
   .oddc-experience-category {
     font: var(--text-small);
@@ -599,10 +580,14 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
     color: var(--color-paper);
     border-top: 2px solid var(--color-signal-bright);
     padding-top: var(--space-2);
+    text-shadow: 0 2px 12px rgb(0 0 0 / 75%);
   }
   .oddc-experience-card-copy {
     position: relative;
     z-index: 1;
+    flex: 1;
+    background: var(--color-ink);
+    padding: var(--space-5) var(--space-6) var(--space-5);
   }
   .oddc-experience-card h3 {
     margin: 0;
@@ -614,38 +599,24 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
   .oddc-experience-card p {
     margin: var(--space-4) 0 0;
     font: var(--text-body);
-    color: var(--color-paper);
+    color: var(--color-paper-80);
   }
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    .oddc-experience-card:hover .oddc-experience-photo :global(img) {
-      transform: scale(1.055);
-    }
+    .oddc-experience-card:hover .oddc-experience-photo :global(img) { transform: scale(1.05); }
   }
   @media (max-width: 900px) {
-    .oddc-experience-grid {
-      grid-template-columns: 1fr;
-    }
-    .oddc-experience-card {
-      min-height: 0;
-    }
-    .oddc-experience-card-top {
-      min-height: 5.75rem;
-    }
-    .oddc-experience-card h3 {
-      max-width: 28ch;
-    }
-    .oddc-experience-card p {
-      max-width: 54ch;
-    }
+    .oddc-experience-grid { grid-template-columns: 1fr; }
+    .oddc-experience-card h3 { max-width: 28ch; }
+    .oddc-experience-card p { max-width: 54ch; }
   }
   @media (max-width: 480px) {
     .oddc-experience-heading h2 {
       font: var(--text-heading);
       letter-spacing: var(--tracking-heading);
     }
-    .oddc-experience-card {
-      padding: var(--space-6);
-    }
+    .oddc-experience-photo { height: 9.5rem; }
+    .oddc-experience-card-top { min-height: 9.5rem; padding: var(--space-5); }
+    .oddc-experience-card-copy { padding: var(--space-5); }
   }
 
   /* No section padding here: every .oddc-sub takes layout.css's section
@@ -741,10 +712,10 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
     margin-block-end: 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: var(--space-grid);
   }
-  @media (max-width: 1023px) {
+  @media (max-width: 1199px) {
     .spk-cards {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -755,7 +726,7 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
     }
   }
   .spk-card {
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 3 / 4.5;
     perspective: 1600px;
     container-type: inline-size;
     /* Portrait zoom and 3D flip must stay inside the card bounds.
@@ -832,6 +803,7 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
   .spk-name {
     margin: 0;
     font: var(--text-heading);
+    font-size: clamp(1.4rem, 2.2vw, 2.15rem);
     letter-spacing: var(--tracking-heading);
     color: var(--color-paper);
     text-wrap: balance;
@@ -862,6 +834,10 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
   }
   .spk-back {
     transform: rotateY(180deg);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-paper-40) transparent;
     justify-content: flex-start;
     gap: var(--space-4);
     padding: var(--space-6);
@@ -941,6 +917,7 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
     }
     .spk-back {
       display: none;
+      overflow-y: visible;
       transform: none;
       border: 1px solid var(--color-paper-12);
       padding: var(--space-5);

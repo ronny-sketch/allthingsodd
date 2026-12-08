@@ -45,79 +45,104 @@
         "number": "01",
         "title": "Henry De Sio",
         "body": "Chief operating officer of Barack Obama’s 2008 presidential campaign, then Deputy Assistant to the President in the White House. Author of Changemaker Playbook and Campaign Inc., and known as the global ambassador for changemakers.",
-        "tag": "COO, Obama 2008 campaign",
+        "tag": "COO — Barack Obama's 2008 presidential campaign",
         "image": "../../assets/speakers/henry-de-sio.jpg",
         "link": {
           "label": "henrydesio.com",
           "href": "https://www.henrydesio.com/"
         },
-        "publicHook": "How do you help people become changemakers?",
-        "publicBio": "Henry was chief operating officer of Barack Obama's 2008 presidential campaign and later served as Deputy Assistant to the President in the White House. He is the author of Changemaker Playbook and Campaign Inc. and is known for his work with changemakers."
+        "publicHook": "How do you build a movement bigger than its leader?",
+        "publicBio": "Barack Obama was the face of the campaign. Henry helped build the organisation behind it. As COO in 2008, he helped steer an operation that grew from a scrappy start-up into a nearly $1 billion enterprise, then served in the White House. In Campaign Inc. and Changemaker Playbook, he explores what happens when leadership stops being the privilege of a few and becomes something thousands of people can practise."
       },
       {
         "number": "02",
         "title": "Tim Leberecht",
         "body": "Tim Leberecht is a German-American entrepreneur, writer and curator, and co-founder and co-CEO of the House of Beautiful Business, a network for the life-centred economy. He was previously chief marketing officer of Frog Design and NBBJ. His books include The Business Romantic and The End of Winning, and he is writing a new book about curation. He also co-founded the 15 Toasts dinner series with Priya Parker to make space for difficult conversations.",
-        "tag": "Writer and curator at House of Beautiful Business",
+        "tag": "Co-founder & Co-CEO — House of Beautiful Business",
         "image": "../../assets/speakers/tim-leberecht.jpg",
         "link": {
           "label": "timleberecht.com",
           "href": "https://www.timleberecht.com/"
         },
-        "publicHook": "Can beauty change how we do business?",
-        "publicBio": "Tim co-founded the House of Beautiful Business, a network for the life-centred economy. A former chief marketing officer at Frog Design and NBBJ, he wrote The Business Romantic and The End of Winning. His work spans writing, curation and gatherings that make space for conversations people might otherwise avoid."
+        "publicHook": "What if business has become too good at winning?",
+        "publicBio": "Tim spent years as CMO of design firms frog and NBBJ before co-founding the House of Beautiful Business, a global community exploring a more life-centred economy. Author of The Business Romantic and The End of Winning, he questions our obsession with efficiency, competition and measurable success. He also co-created 15 Toasts with Priya Parker, experimenting with how meaningful conversations happen. What might business gain by making room for the things it cannot easily measure?"
       },
       {
         "number": "03",
         "title": "Ada Parris",
         "body": "Ada Parris is a futurist, artist and author of Leadership Legacy (Wiley, 2026). Her starting point is that we are not in a technology crisis, but a listening crisis. She asks: What type of ancestor do you want to be? She works across art, ecology, technology and leadership, lectures in AI ethics at the London Interdisciplinary School, and chairs Mental Health First Aid England. She is an Honorary Fellow of Arts University Plymouth and advises EarthPercent on music.",
-        "tag": "Futurist, artist and AI ethicist",
+        "tag": "Futurist, artist & author — Leadership Legacy",
         "image": "../../assets/speakers/ada-parris.jpg",
         "link": {
           "label": "adahparris.com",
           "href": "https://adahparris.com/"
         },
         "publicHook": "What type of ancestor do you want to be?",
-        "publicBio": "Ada's work in AI ethics begins with listening rather than technology alone. A futurist, artist and author of Leadership Legacy, she works across art, ecology, technology and leadership. She lectures in AI ethics at the London Interdisciplinary School and asks what kind of future our decisions leave to those who come after us."
+        "publicBio": "\"We don't have a technology problem. We have a listening crisis.\" That's Ada's diagnosis of a world eager to build before it has learned to pay attention. A futurist, artist and AI ethicist, she brings ancestral knowledge, ecology and emerging technology into conversations with organisations including Google and Meta. In Leadership Legacy, she asks leaders to consider a radically different measure of success: what their decisions will mean to generations who aren't here yet."
       },
       {
         "number": "04",
         "title": "Elsa Saisio",
         "body": "Elsa Saisio is a Helsinki-based freelance actor who graduated from the Theatre Academy in 2003. She has performed leading roles at the Finnish National Theatre, Helsinki City Theatre and other Finnish theatres, and had the female lead in the Disney+ series Whiskey on the Rocks (2025). She also works as a singer, speaker and moderator. Her interests include listening, teamwork, interaction, performance, self-direction and sustaining an artistic career amid uncertainty.",
-        "tag": "Actor and freelance artist",
+        "tag": "Actor & Freelance Artist — Whiskey on the Rocks & Finnish National Theatre",
         "image": "../../assets/speakers/elsa-saisio.jpg",
         "link": {
           "label": "elsasaisio.com",
           "href": "https://elsasaisio.com/"
         },
-        "publicHook": "How do you listen and collaborate when nothing is certain?",
-        "publicBio": "Elsa is a Helsinki-based freelance actor with leading roles at the Finnish National Theatre and in the Disney+ series Whiskey on the Rocks. Alongside acting and singing, she speaks about listening, teamwork, performance and staying self-directed while working in the uncertainty of freelance artistic life."
+        "publicHook": "What does an actor know about listening that leaders might miss?",
+        "publicBio": "An actor can know every line and still lose a scene by failing to listen. Elsa has spent more than two decades in leading roles across Finnish theatres and stars in the internationally released series Whiskey on the Rocks. She's also a singer, moderator and author who has explored identity under the gaze of others. Her working life makes attention, trust and responding to another person a professional necessity, not a leadership workshop exercise."
       },
       {
         "number": "05",
         "title": "Ferdinando Buscema",
         "body": "Magic experience designer and sleight-of-hand artist who builds experiences of wonder for personal and organisational change. Trained in mechanical engineering and humanistic psychology; co-author of L’arte di stupire, the first manual on designing magical experiences.",
-        "tag": "Magic experience designer",
+        "tag": "Magician-in-Residence — Institute for the Future",
         "image": "../../assets/speakers/ferdinando-buscema.jpg",
         "link": {
           "label": "ferdinando.biz",
           "href": "https://www.ferdinando.biz/"
         },
-        "publicHook": "How can wonder change the way people see what's possible?",
-        "publicBio": "Ferdinando is a magic experience designer and sleight-of-hand artist whose work draws on engineering and psychology. He creates experiences of wonder for people and organisations, and co-wrote L'arte di stupire, a manual on designing magical experiences."
+        "publicHook": "Why would a futurist need a magician?",
+        "publicBio": "The Institute for the Future didn't appoint Ferdinando its first Magician-in-Residence to liven up the office party. It brought a master of illusion into the business of imagining tomorrow. A sleight-of-hand artist and experience designer who has worked with organisations including CERN and Ferrari, Ferdinando explores how easily our expectations deceive us. If our assumptions determine which futures we can imagine, perhaps a magician is exactly the person to challenge them."
       },
       {
         "number": "06",
         "title": "Ida Faldbakken",
         "body": "Ida Faldbakken is founder and CEO of Lineage Foresight, a research and design practice at the intersection of culture, technology and organisational change. Over 25 years, she has built grassroots initiatives, nonprofits and international platforms connecting people and ideas across disciplines. She co-founded Katapult Future Fest and has an MPhil in Media and Cultural Studies from the University of Oslo. Her current work explores human agency in the age of AI, including Human Before the Loop.",
-        "tag": "Founder and CEO at Lineage Foresight",
+        "tag": "Founder & CEO — Lineage Foresight",
         "image": "../../assets/speakers/ida-faldbakken.jpg",
         "link": {
           "label": "lineageforesight.xyz",
           "href": "https://www.lineageforesight.xyz/"
         },
-        "publicHook": "What does human agency mean in the age of AI?",
-        "publicBio": "Ida founded Lineage Foresight to study how culture, technology and organisations change. She co-founded Katapult Future Fest and has spent 25 years building initiatives that bring people and disciplines together. Her current research and writing explore human agency in the age of AI."
+        "publicHook": "If AI can create, who decides what matters?",
+        "publicBio": "Ida has spent 25 years building initiatives that bring people and ideas together, including co-founding Katapult Future Fest. Now, through Lineage Foresight and Human Before the Loop, she's investigating what happens to human agency when AI becomes part of the creative process. With a background in cultural studies, she looks beyond what machines can produce to the judgement, taste and lived experience that determine what's worth creating in the first place."
+      },
+      {
+        "number": "07",
+        "title": "Sam Bompas",
+        "body": "On New Year's Eve 2013, Bompas & Parr made London's fireworks taste of strawberries. Their spectacle combined pyrotechnics with flavoured mist, orange-scented smoke and edible confetti. It sounds absurd until you realise how completely it changes an experience everyone thought they understood. Sam co-founded the studio through experiments with architectural jelly, and its work now spans food, science and spectacle. He makes a compelling case for taking seemingly ridiculous ideas seriously.",
+        "tag": "Co-founder — Bompas & Parr, creators of flavoured fireworks",
+        "publicHook": "Who decided fireworks should only be watched?",
+        "publicBio": "On New Year's Eve 2013, Bompas & Parr made London's fireworks taste of strawberries. Their spectacle combined pyrotechnics with flavoured mist, orange-scented smoke and edible confetti. It sounds absurd until you realise how completely it changes an experience everyone thought they understood. Sam co-founded the studio through experiments with architectural jelly, and its work now spans food, science and spectacle. He makes a compelling case for taking seemingly ridiculous ideas seriously.",
+        "link": {
+          "label": "bompasandparr.com",
+          "href": "https://bompasandparr.com/"
+        }
+      },
+      {
+        "number": "08",
+        "title": "Petteri Masalin",
+        "body": "Few objects are as instantly recognisable as Fiskars' orange-handled scissors. But how do you keep a centuries-old design heritage relevant without becoming its prisoner? Petteri leads the Fiskars design team, recognised as Red Dot Design Team of the Year in 2020. His approach combines painstaking research into how people use things with a belief that great design means knowing when to stop. Through Fiskars LAB, he's also making room for experimentation inside an established global brand.",
+        "tag": "Chief Design Officer — Fiskars",
+        "publicHook": "How do you reinvent an icon without ruining it?",
+        "publicBio": "Few objects are as instantly recognisable as Fiskars' orange-handled scissors. But how do you keep a centuries-old design heritage relevant without becoming its prisoner? Petteri leads the Fiskars design team, recognised as Red Dot Design Team of the Year in 2020. His approach combines painstaking research into how people use things with a belief that great design means knowing when to stop. Through Fiskars LAB, he's also making room for experimentation inside an established global brand.",
+        "image": "../../assets/speakers/petteri-masalin-speaker.webp",
+        "link": {
+          "label": "fiskars.com",
+          "href": "https://www.fiskars.com/"
+        }
       }
     ]
   },
