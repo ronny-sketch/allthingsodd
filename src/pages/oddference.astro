@@ -54,6 +54,9 @@ import PricingGrid from '../components/sections/PricingGrid.astro';
 import FAQList from '../components/sections/FAQList.astro';
 import Pill from '../components/primitives/Pill.astro';
 import oddferenceWordmark from '../assets/logos/oddference-wordmark.svg';
+import experienceDance from '../assets/oddfest-2026/aerial-duo.jpg';
+import experienceFormat from '../assets/oddtheatre/oddtheatre-blindfold-conversation.jpg';
+import experienceConnections from '../assets/about/oddfest-2025-terrace-crowd.jpg';
 
 const entry = await getEntry('pages', 'oddference');
 if (!entry || entry.data._template !== 'oddference')
@@ -149,7 +152,10 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
           </p>
         </header>
         <div class="oddc-experience-grid">
-          <article class="oddc-experience-card">
+          <article class="oddc-experience-card oddc-experience-card--dance">
+            <div class="oddc-experience-photo" aria-hidden="true">
+              <Image src={experienceDance} alt="" width={1000} loading="lazy" />
+            </div>
             <div class="oddc-experience-card-top">
               <span class="oddc-experience-index" aria-hidden="true">01</span>
               <span class="oddc-experience-category">Experience</span>
@@ -162,7 +168,10 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
               </p>
             </div>
           </article>
-          <article class="oddc-experience-card">
+          <article class="oddc-experience-card oddc-experience-card--format">
+            <div class="oddc-experience-photo" aria-hidden="true">
+              <Image src={experienceFormat} alt="" width={1000} loading="lazy" />
+            </div>
             <div class="oddc-experience-card-top">
               <span class="oddc-experience-index" aria-hidden="true">02</span>
               <span class="oddc-experience-category">Format</span>
@@ -175,7 +184,10 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
               </p>
             </div>
           </article>
-          <article class="oddc-experience-card">
+          <article class="oddc-experience-card oddc-experience-card--connections">
+            <div class="oddc-experience-photo" aria-hidden="true">
+              <Image src={experienceConnections} alt="" width={1000} loading="lazy" />
+            </div>
             <div class="oddc-experience-card-top">
               <span class="oddc-experience-index" aria-hidden="true">03</span>
               <span class="oddc-experience-category">Connections</span>
@@ -466,9 +478,10 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
     }
   }
 
-  /* ODDference's experience pitch: one expressive three-part band instead
-     of another programme grid. The sitewide Ink / Signal / Backstage palette
-     is used throughout; all decoration is CSS, with no external assets. */
+  /* Three real ODDfest / ODDference-era photographs, selected for the
+     artistic, unconventional-format and connection aspects of the experience.
+     Image is decorative; text supplies the meaning. The common dark scrim
+     preserves contrast and makes three different lighting situations coherent. */
   .oddc-experience-heading {
     display: flex;
     flex-direction: column;
@@ -504,61 +517,77 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
   .oddc-experience-card {
     position: relative;
     min-width: 0;
-    min-height: 23rem;
+    min-height: 28rem;
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
     padding: clamp(1.5rem, 2.4vw, 2.5rem);
-    background:
-      radial-gradient(ellipse at 87% 2%, rgb(80 122 175 / 17%), transparent 58%),
-      var(--color-backstage);
+    background: var(--color-backstage);
     isolation: isolate;
-    transition: background-color var(--duration-base) ease;
   }
-  .oddc-experience-card::before {
-    content: '';
+  .oddc-experience-photo {
     position: absolute;
-    z-index: -1;
-    width: 14rem;
-    height: 14rem;
-    border: 1px solid rgb(226 223 222 / 11%);
-    border-radius: 50%;
-    right: -7rem;
-    top: -8rem;
-    box-shadow: 0 0 0 2.5rem rgb(80 122 175 / 5%), 0 0 0 5rem rgb(80 122 175 / 4%);
-    pointer-events: none;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .oddc-experience-photo :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--experience-photo-focus, 50% 50%);
+    filter: saturate(0.85) contrast(1.06);
+    transform: scale(1.015);
     transition: transform var(--duration-slow) var(--ease-out-expo);
   }
-  .oddc-experience-card:nth-child(2) {
-    background:
-      radial-gradient(ellipse at 65% 0%, rgb(80 122 175 / 11%), transparent 57%),
-      var(--color-backstage);
+  .oddc-experience-photo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgb(14 9 11 / 57%) 0%,
+      rgb(14 9 11 / 63%) 24%,
+      rgb(14 9 11 / 82%) 55%,
+      rgb(14 9 11 / 96%) 100%
+    );
+    pointer-events: none;
   }
-  .oddc-experience-card:nth-child(3) {
-    background:
-      radial-gradient(ellipse at 100% 0%, rgb(80 122 175 / 21%), transparent 54%),
-      var(--color-backstage);
+  .oddc-experience-card--dance {
+    --experience-photo-focus: 50% 38%;
   }
+  .oddc-experience-card--format {
+    --experience-photo-focus: 7% 50%;
+  }
+  .oddc-experience-card--connections {
+    --experience-photo-focus: 53% 45%;
+  }
+  /* Fixed-height top row keeps all three headings aligned under the
+     numbers, independent of paragraph length. Previously space-between
+     pushed the headings to three different vertical positions. */
   .oddc-experience-card-top {
+    position: relative;
+    z-index: 1;
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
     gap: var(--space-4);
+    min-height: 7.5rem;
   }
   .oddc-experience-index {
     font-family: var(--font-display);
     font-size: clamp(3rem, 5vw, 5.25rem);
     line-height: 0.9;
     letter-spacing: var(--tracking-display);
-    color: var(--color-paper-20);
+    color: var(--color-paper-60);
   }
   .oddc-experience-category {
     font: var(--text-small);
     font-weight: 700;
     letter-spacing: var(--tracking-eyebrow);
     text-transform: uppercase;
-    color: var(--color-paper-80);
+    color: var(--color-paper);
     border-top: 2px solid var(--color-signal-bright);
     padding-top: var(--space-2);
   }
@@ -576,11 +605,11 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
   .oddc-experience-card p {
     margin: var(--space-4) 0 0;
     font: var(--text-body);
-    color: var(--color-paper-80);
+    color: var(--color-paper);
   }
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    .oddc-experience-card:hover::before {
-      transform: translate(-2.5rem, 2.5rem);
+    .oddc-experience-card:hover .oddc-experience-photo :global(img) {
+      transform: scale(1.055);
     }
   }
   @media (max-width: 900px) {
@@ -589,7 +618,9 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
     }
     .oddc-experience-card {
       min-height: 0;
-      gap: var(--space-10);
+    }
+    .oddc-experience-card-top {
+      min-height: 6.5rem;
     }
     .oddc-experience-card h3 {
       max-width: 28ch;
@@ -604,7 +635,6 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
       letter-spacing: var(--tracking-heading);
     }
     .oddc-experience-card {
-      gap: var(--space-8);
       padding: var(--space-6);
     }
   }
