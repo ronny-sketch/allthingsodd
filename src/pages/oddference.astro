@@ -757,47 +757,57 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
     }
   }
   .spk-card {
-    aspect-ratio: 3 / 4.5;
-    perspective: 1600px;
+    display: grid;
     container-type: inline-size;
-    /* Portrait zoom and 3D flip must stay inside the card bounds.
-       clip (not hidden) preserves the 3D transforms without creating
-       a scroll container or widening the document on mobile. */
     overflow: clip;
   }
-  /* 320px phones leave a ~208px card between the rails: taller, so the
-     longest back (Ada's) still fits. */
-  @media (max-width: 360px) {
-    .spk-card {
-      aspect-ratio: 1 / 2;
-    }
-  }
+  /* Both faces occupy one grid cell. The portrait ratio is the minimum
+     height, but the biography can make the row taller instead of scrolling.
+     Rotate the faces independently: a transformed scroll container inside
+     a preserve-3d parent can paint correctly yet intercept link clicks. */
   .spk-flip {
     position: relative;
-    height: 100%;
-    transform-style: preserve-3d;
-    transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+    display: grid;
+    min-width: 0;
+    perspective: 1600px;
   }
-  /* Hover only. Focus covers keyboard (tab to the link) and touch (a tap
-     focuses the card via tabindex="-1"; a tap elsewhere turns it back). */
-  .spk-card:hover .spk-flip,
-  .spk-card:focus-within .spk-flip {
-    transform: rotateY(180deg);
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .spk-flip {
-      transition: none;
-    }
+  .spk-flip::before {
+    content: '';
+    grid-area: 1 / 1;
+    width: 100%;
+    aspect-ratio: 3 / 4.5;
+    pointer-events: none;
   }
   .spk-face {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
+    grid-area: 1 / 1;
+    position: relative;
+    min-width: 0;
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
+    transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .spk-front {
+    overflow: hidden;
+    transform: rotateY(0deg);
+    pointer-events: auto;
+  }
+  .spk-card:hover .spk-front,
+  .spk-card:focus-within .spk-front {
+    transform: rotateY(-180deg);
+    pointer-events: none;
+  }
+  .spk-card:hover .spk-back,
+  .spk-card:focus-within .spk-back {
+    transform: rotateY(0deg);
+    pointer-events: auto;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .spk-face {
+      transition: none;
+    }
   }
   /* Preserve the original portrait's complete top edge. Henry and Tim
      were supplied with almost no headroom, so zooming cannot recreate it.
@@ -865,10 +875,9 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
   }
   .spk-back {
     transform: rotateY(180deg);
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    scrollbar-width: thin;
-    scrollbar-color: var(--color-paper-40) transparent;
+    pointer-events: none;
+    overflow: visible;
+    overflow-wrap: anywhere;
     justify-content: flex-start;
     gap: var(--space-4);
     padding: var(--space-6);
@@ -922,25 +931,29 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
      question and bio are hidden until the reader opens the card. */
   @media (hover: none), (max-width: 640px) {
     .spk-card {
-      aspect-ratio: auto;
-      perspective: none;
+      display: block;
     }
-    .spk-card .spk-flip,
-    .spk-card:hover .spk-flip,
-    .spk-card:focus-within .spk-flip {
+    .spk-flip {
       display: flex;
       flex-direction: column;
       height: auto;
-      transform: none;
-      transform-style: flat;
-      transition: none;
+      perspective: none;
     }
-    .spk-face {
+    .spk-flip::before {
+      display: none;
+    }
+    .spk-face,
+    .spk-card:hover .spk-front,
+    .spk-card:focus-within .spk-front,
+    .spk-card:hover .spk-back,
+    .spk-card:focus-within .spk-back {
       position: relative;
-      inset: auto;
       overflow: visible;
       backface-visibility: visible;
       -webkit-backface-visibility: visible;
+      transform: none;
+      pointer-events: auto;
+      transition: none;
     }
     .spk-front {
       aspect-ratio: 4 / 5;

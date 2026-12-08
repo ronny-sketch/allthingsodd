@@ -327,6 +327,40 @@ test('ODDference public speaker positioning follows the submitted speaker bios',
   }
 });
 
+test('ODDference speaker website links open their destinations on desktop and mobile', async ({ page, context }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/oddference');
+  const cards = page.locator('.spk-card');
+  for (let i = 0; i < speakers.length; i++) {
+    const card = cards.nth(i);
+    const destination = new URL(speakers[i].link.href).href;
+    // Intercept the external request, not the click. A real user click must
+    // open a new tab at the configured destination without relying on third-party uptime.
+    await context.route(destination, (route) => route.fulfill({ contentType: 'text/html', body: '<title>Speaker website</title>' }));
+    await card.hover();
+    const [popup] = await Promise.all([
+      page.waitForEvent('popup'),
+      card.locator('.spk-link').click(),
+    ]);
+    await popup.waitForURL(destination);
+    await popup.close();
+    await context.unroute(destination);
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/oddference');
+  const first = cards.first();
+  const destination = new URL(speakers[0].link.href).href;
+  await context.route(destination, (route) => route.fulfill({ contentType: 'text/html', body: '<title>Speaker website</title>' }));
+  await first.locator('.spk-open').click();
+  const [popup] = await Promise.all([
+    page.waitForEvent('popup'),
+    first.locator('.spk-link').click(),
+  ]);
+  await popup.waitForURL(destination);
+  await popup.close();
+  await context.unroute(destination);
+});
+
 test('ODDference desktop speaker biographies and links fit without scrolling', async ({ page }) => {
   for (const width of [1366, 1440, 1920]) {
     await page.setViewportSize({ width, height: 900 });
