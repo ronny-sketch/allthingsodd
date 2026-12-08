@@ -55,8 +55,8 @@ import FAQList from '../components/sections/FAQList.astro';
 import Pill from '../components/primitives/Pill.astro';
 import oddferenceWordmark from '../assets/logos/oddference-wordmark.svg';
 import experienceDance from '../assets/oddfest-2026/aerial-duo.jpg';
-import experienceFormat from '../assets/oddtheatre/oddtheatre-blindfold-conversation.jpg';
-import experienceConnections from '../assets/about/oddfest-2025-terrace-crowd.jpg';
+import experienceFormat from '../assets/oddference/experience-debate-in-dark.webp';
+import experienceConnections from '../assets/oddference/experience-gathering.webp';
 
 const entry = await getEntry('pages', 'oddference');
 if (!entry || entry.data._template !== 'oddference')
@@ -517,11 +517,12 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
   .oddc-experience-card {
     position: relative;
     min-width: 0;
-    min-height: 28rem;
+    min-height: 25rem;
     overflow: hidden;
     display: flex;
     flex-direction: column;
     padding: clamp(1.5rem, 2.4vw, 2.5rem);
+    padding-bottom: clamp(1.25rem, 1.8vw, 1.75rem);
     background: var(--color-backstage);
     isolation: isolate;
   }
@@ -558,10 +559,18 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
     --experience-photo-focus: 50% 38%;
   }
   .oddc-experience-card--format {
-    --experience-photo-focus: 7% 50%;
+    --experience-photo-focus: 50% 43%;
   }
   .oddc-experience-card--connections {
-    --experience-photo-focus: 53% 45%;
+    --experience-photo-focus: 52% 47%;
+  }
+  /* The debate photograph is genuinely dark; preserve its stage projection
+     while keeping the white copy legible at the bottom of the card. */
+  .oddc-experience-card--format .oddc-experience-photo::after {
+    background: linear-gradient(180deg, rgb(14 9 11 / 26%) 0%, rgb(14 9 11 / 49%) 38%, rgb(14 9 11 / 78%) 68%, rgb(14 9 11 / 95%) 100%);
+  }
+  .oddc-experience-card--connections .oddc-experience-photo::after {
+    background: linear-gradient(180deg, rgb(14 9 11 / 40%) 0%, rgb(14 9 11 / 57%) 38%, rgb(14 9 11 / 80%) 68%, rgb(14 9 11 / 94%) 100%);
   }
   /* Fixed-height top row keeps all three headings aligned under the
      numbers, independent of paragraph length. Previously space-between
@@ -573,7 +582,7 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
     justify-content: space-between;
     align-items: flex-start;
     gap: var(--space-4);
-    min-height: 7.5rem;
+    min-height: 6.5rem;
   }
   .oddc-experience-index {
     font-family: var(--font-display);
@@ -620,7 +629,7 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
       min-height: 0;
     }
     .oddc-experience-card-top {
-      min-height: 6.5rem;
+      min-height: 5.75rem;
     }
     .oddc-experience-card h3 {
       max-width: 28ch;
