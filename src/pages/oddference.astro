@@ -444,6 +444,16 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
 </Layout>
 
 <style>
+  /* ODDference's premise is an editorial, centred introduction at every width.
+     SectionIntro defaults to left-aligned prose on phones; override only this
+     instance so its body matches the centred premise and Experience headings. */
+  @media (max-width: 640px) {
+    .oddf-premise :global(.section-intro-inner.is-lead p) {
+      text-align: center;
+      text-wrap: pretty;
+    }
+  }
+
   /* The longer creative-and-cultural premise heading needs a little more
      desktop measure to retain its intended three-line editorial treatment.
      This only affects the ODDference premise, not shared SectionIntro uses. */
