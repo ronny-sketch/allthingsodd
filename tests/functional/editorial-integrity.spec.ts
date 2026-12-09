@@ -431,6 +431,40 @@ test('ODDference speaker biographies and links fit inside the actual card at eve
   }
 });
 
+test('ODDference portrait framing is independent of the height of long biographies', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const width of [390, 834, 1200, 1440, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/oddference');
+    const photos = page.locator('.spk-photo');
+    await expect(photos).toHaveCount(speakers.length);
+    const issues = await photos.evaluateAll((elements) => {
+      const problems: string[] = [];
+      for (const photo of elements) {
+        const card = photo.closest('.spk-card')!;
+        const front = photo.closest('.spk-front')!;
+        const img = photo.querySelector('img')!;
+        const bounds = photo.getBoundingClientRect();
+        const face = front.getBoundingClientRect();
+        const name = card.querySelector('.spk-name')?.textContent?.trim() ?? 'Speaker';
+        if (
+          Math.abs(bounds.width - face.width) > 2 ||
+          Math.abs(bounds.top - face.top) > 2 ||
+          Math.abs(bounds.height - Math.min(face.height, face.width * 1.5)) > 2 ||
+          getComputedStyle(img).objectFit !== 'cover' ||
+          getComputedStyle(photo).overflow !== 'hidden'
+        ) {
+          problems.push(name);
+        }
+      }
+      return problems;
+    });
+    expect(issues, `Portrait framing at ${width}px`).toEqual([]);
+  }
+});
+
 test('ODDference keeps speaker questions on the reverse and places the aftermovie after tickets', async ({
   page,
 }) => {

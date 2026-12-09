@@ -75,19 +75,17 @@ const lineup = hub.data.lineup.speakers;
 // verify in the rendered markup. These values refer to the current source
 // images and should be rechecked whenever a speaker supplies a new portrait.
 const speakerPortraits: Record<string, { focus: string; zoom: number }> = {
-  // The originals of Henry and Tim already touch the top edge; further
-  // cropping would cut their heads. Show their source portraits in full.
+  // Art direction based on the actual source portraits, not a shared centre crop.
+  // Henry and Tim have no extra headroom in the originals: never zoom them.
   'Henry De Sio': { focus: '50% 0%', zoom: 1 },
-  'Tim Leberecht': { focus: '50% 0%', zoom: 1 },
-  'Ada Parris': { focus: '50% 0%', zoom: 1 },
-  // Elsa's original portrait is the visual reference: head, shoulders, torso.
-  'Elsa Saisio': { focus: '50% 0%', zoom: 1 },
-  'Sam Bompas': { focus: '50% 0%', zoom: 1 },
-  // Keep the full head and shoulders while bringing environmental portraits
-  // closer to Elsa's upper-body framing, without aggressive face-only zoom.
-  'Ferdinando Buscema': { focus: '50% 50%', zoom: 1.42 },
-  'Ida Faldbakken': { focus: '50% 50%', zoom: 1.10 },
-  'Petteri Masalin': { focus: '50% 12%', zoom: 1.02 },
+  'Tim Leberecht': { focus: '42% 0%', zoom: 1 },
+  'Ada Parris': { focus: '49% 0%', zoom: 1 },
+  'Petteri Masalin': { focus: '56% 20%', zoom: 1.10 },
+  // Keep the little figure beside Ferdinando's head in the composition.
+  'Ferdinando Buscema': { focus: '44% 80%', zoom: 1.18 },
+  'Ida Faldbakken': { focus: '37% 25%', zoom: 1.12 },
+  'Sam Bompas': { focus: '54% 40%', zoom: 1.15 },
+  'Elsa Saisio': { focus: '20% 0%', zoom: 1 },
 };
 const pastSpeakers = page.speakers ?? [];
 
@@ -226,12 +224,12 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
                   <div class="spk-flip">
                     <div class={`spk-face spk-front ${s.image ? 'has-photo' : 'no-photo'}`}>
                       {s.image && (
-                        <Image
-                          src={s.image}
-                          alt=""
-                          width={720}
+                        <div
+                          class="spk-photo"
                           style={`--speaker-focus: ${speakerPortraits[s.title]?.focus ?? '50% 50%'}; --speaker-zoom: ${speakerPortraits[s.title]?.zoom ?? 1};`}
-                        />
+                        >
+                          <Image src={s.image} alt="" width={720} />
+                        </div>
                       )}
                       <div class="spk-front-text">
                         <h3 class="spk-name">{s.title}</h3>
@@ -821,13 +819,21 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
       transition: none;
     }
   }
-  /* Preserve the original portrait's complete top edge. Henry and Tim
-     were supplied with almost no headroom, so zooming cannot recreate it.
-     Environmental portraits are enlarged conservatively while keeping visible headroom.
-     The card clips the image during 3D flips to avoid mobile overflow. */
-  .spk-front.has-photo :global(img) {
+  /* The reverse determines the row height, but must not determine how far
+     a face is enlarged. Cap the portrait window at the original 2:3 ratio.
+     Longer cards blend the bottom of the photograph into the same ink
+     background as the rest of the front, keeping the name at the foot. */
+  .spk-front.has-photo {
+    background: var(--color-ink);
+  }
+  .spk-photo {
     position: absolute;
-    inset: 0;
+    inset: 0 0 auto;
+    height: min(100%, 150cqi);
+    overflow: hidden;
+  }
+  .spk-photo :global(img) {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -836,13 +842,12 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
     transform-origin: var(--speaker-focus, 50% 50%);
     filter: contrast(1.05) saturate(1.05);
   }
-  /* The name reads on the photo through a dark fade at the foot of the
-     card: Paper type on photos only (brand rule), never a box. */
-  .spk-front.has-photo::after {
+  .spk-photo::after {
     content: '';
     position: absolute;
-    inset: 45% 0 0;
-    background: linear-gradient(to top, rgb(0 0 0 / 78%), transparent);
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 48%, var(--color-ink) 100%);
+    pointer-events: none;
   }
   .spk-front.no-photo {
     background: var(--color-signal-deep);
