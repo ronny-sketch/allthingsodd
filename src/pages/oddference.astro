@@ -803,19 +803,33 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
     overflow: hidden;
     transform: rotateY(0deg);
     pointer-events: auto;
+    z-index: 1;
+    visibility: visible;
   }
   .spk-card:hover .spk-front,
   .spk-card:focus-within .spk-front {
     transform: rotateY(-180deg);
     pointer-events: none;
+    z-index: 0;
+    visibility: hidden;
+    transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s 0.35s;
   }
   .spk-card:hover .spk-back,
   .spk-card:focus-within .spk-back {
     transform: rotateY(0deg);
     pointer-events: auto;
+    z-index: 2;
+  }
+  /* WebKit can hit a composited image on the reverse of a rotated face.
+     Decorative photo layers must never receive pointer events. */
+  .spk-photo,
+  .spk-photo :global(img) {
+    pointer-events: none;
   }
   @media (prefers-reduced-motion: reduce) {
-    .spk-face {
+    .spk-face,
+    .spk-card:hover .spk-front,
+    .spk-card:focus-within .spk-front {
       transition: none;
     }
   }
@@ -977,6 +991,7 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
       -webkit-backface-visibility: visible;
       transform: none;
       pointer-events: auto;
+      visibility: visible;
       transition: none;
     }
     .spk-front {

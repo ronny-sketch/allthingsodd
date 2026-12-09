@@ -337,10 +337,21 @@ test('ODDference speaker website links open their destinations on desktop and mo
     // Intercept the external request, not the click. A real user click must
     // open a new tab at the configured destination without relying on third-party uptime.
     await context.route(destination, (route) => route.fulfill({ contentType: 'text/html', body: '<title>Speaker website</title>' }));
+    const link = card.locator('.spk-link');
+    await card.scrollIntoViewIfNeeded();
     await card.hover();
+    await expect
+      .poll(async () => {
+        return link.evaluate((element) => {
+          const rect = element.getBoundingClientRect();
+          const hit = document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2);
+          return hit === element || element.contains(hit);
+        });
+      }, { message: `${speakers[i].title}: visible speaker link receives pointer events` })
+      .toBe(true);
     const [popup] = await Promise.all([
       page.waitForEvent('popup'),
-      card.locator('.spk-link').click(),
+      link.click(),
     ]);
     await popup.waitForURL(destination);
     await popup.close();
