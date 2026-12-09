@@ -361,21 +361,73 @@ test('ODDference speaker website links open their destinations on desktop and mo
   await context.unroute(destination);
 });
 
-test('ODDference desktop speaker biographies and links fit without scrolling', async ({ page }) => {
-  for (const width of [1366, 1440, 1920]) {
+test('ODDference speaker biographies and links fit inside the actual card at every width', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const width of [320, 390, 834, 1200, 1366, 1440, 1920, 2560]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/oddference');
     await page.evaluate(async () => {
       await document.fonts.ready;
     });
-    const backs = page.locator('.spk-back');
-    await expect(backs).toHaveCount(speakers.length);
-    for (let i = 0; i < speakers.length; i++) {
-      const overflow = await backs.nth(i).evaluate((element) => {
-        return element.scrollHeight - element.clientHeight;
-      });
-      expect(overflow, `${speakers[i].title} at ${width}px`).toBeLessThanOrEqual(1);
-    }
+    const cards = page.locator('.spk-card');
+    await expect(cards).toHaveCount(speakers.length);
+    // Compare the rendered face AND each text line to the outer clipping
+    // boundary. A scrollHeight check alone misses a wider inner grid track.
+    const problems = await cards.evaluateAll((elements) => {
+      const issues: string[] = [];
+      const tolerance = 2;
+      for (const card of elements) {
+        const element = card as HTMLElement;
+        const back = element.querySelector<HTMLElement>('.spk-back')!;
+        const open = element.querySelector<HTMLButtonElement>('.spk-open')!;
+        const close = element.querySelector<HTMLButtonElement>('.spk-close')!;
+        const name = element.querySelector('.spk-name')?.textContent?.trim() ?? 'Speaker';
+        const stacked = getComputedStyle(open).display !== 'none';
+        if (stacked) open.click();
+        else element.focus({ preventScroll: true });
+
+        const outer = element.getBoundingClientRect();
+        const face = back.getBoundingClientRect();
+        const style = getComputedStyle(back);
+        const left = face.left + parseFloat(style.paddingLeft) + parseFloat(style.borderLeftWidth);
+        const right = face.right - parseFloat(style.paddingRight) - parseFloat(style.borderRightWidth);
+        const top = face.top + parseFloat(style.paddingTop) + parseFloat(style.borderTopWidth);
+        const bottom = face.bottom - parseFloat(style.paddingBottom) - parseFloat(style.borderBottomWidth);
+        if (
+          Math.abs(face.left - outer.left) > tolerance ||
+          Math.abs(face.right - outer.right) > tolerance ||
+          face.bottom > outer.bottom + tolerance ||
+          face.top < outer.top - tolerance ||
+          back.scrollWidth - back.clientWidth > tolerance ||
+          back.scrollHeight - back.clientHeight > tolerance
+        ) {
+          issues.push(`${name}: face or content overflows card`);
+        }
+        for (const part of back.querySelectorAll('.spk-back-name, .spk-hook, .spk-bio, .spk-link')) {
+          const range = document.createRange();
+          range.selectNodeContents(part);
+          const lines = Array.from(range.getClientRects());
+          if (
+            lines.length === 0 ||
+            lines.some(
+              (line) =>
+                line.left < left - tolerance ||
+                line.right > right + tolerance ||
+                line.top < top - tolerance ||
+                line.bottom > bottom + tolerance,
+            )
+          ) {
+            issues.push(`${name}: ${part.className} crosses the padded card boundary`);
+          }
+        }
+        if (stacked) close.click();
+        else element.blur();
+      }
+      return issues;
+    });
+    expect(problems, `Speaker cards at ${width}px`).toEqual([]);
   }
 });
 

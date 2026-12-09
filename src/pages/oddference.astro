@@ -758,6 +758,8 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
   }
   .spk-card {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    min-width: 0;
     container-type: inline-size;
     overflow: clip;
   }
@@ -768,19 +770,29 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
   .spk-flip {
     position: relative;
     display: grid;
+    /* An implicit auto column can grow to the biography's intrinsic width,
+       beyond the clipped outer card. Both faces must use the actual card width. */
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
     min-width: 0;
     perspective: 1600px;
   }
   .spk-flip::before {
     content: '';
     grid-area: 1 / 1;
+    align-self: start;
     width: 100%;
-    aspect-ratio: 3 / 4.5;
+    /* Reserve the portrait's minimum height from the column width, without
+       transferring an aspect-ratio minimum width back into the grid. */
+    padding-top: 150%;
     pointer-events: none;
   }
   .spk-face {
     grid-area: 1 / 1;
     position: relative;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
     min-width: 0;
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
@@ -839,6 +851,8 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
   .spk-front-text {
     position: relative;
     z-index: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
     padding: var(--space-6);
   }
   .spk-name {
@@ -883,6 +897,11 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
     padding: var(--space-6);
     background: var(--color-ink);
     border: 1px solid var(--color-paper-12);
+  }
+  .spk-back > * {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
   }
   .spk-back-name {
     margin: 0;
