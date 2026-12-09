@@ -1382,6 +1382,7 @@ const pages = defineCollection({
           headline: z.string(),
           items: z.array(z.object({ value: z.string(), label: z.string() })),
           note: z.string(),
+          flag: z.string().optional(),
         }),
         faq: z.object({
           eyebrow: z.string(),

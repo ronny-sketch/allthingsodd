@@ -6,30 +6,50 @@
     "ogImage": "/og/oddspace.jpg"
   },
   "railLeft": [
-    { "kind": "logo" },
-    { "kind": "word", "text": "School of ODD" },
-    { "kind": "meta", "text": "Twelve weeks" }
+    {
+      "kind": "logo"
+    },
+    {
+      "kind": "word",
+      "text": "School of ODD"
+    },
+    {
+      "kind": "meta",
+      "text": "Twelve weeks"
+    }
   ],
   "railRight": [
-    { "kind": "meta", "text": "Helsinki" },
-    { "kind": "word", "text": "Real customers" },
-    { "kind": "meta", "text": "2027" }
+    {
+      "kind": "meta",
+      "text": "Helsinki"
+    },
+    {
+      "kind": "word",
+      "text": "Real customers"
+    },
+    {
+      "kind": "meta",
+      "text": "2027"
+    }
   ],
   "hero": {
     "eyebrow": "School of ODD · Helsinki · 2027",
     "title": "School of ODD",
     "lede": "Twelve weeks to turn what you are good at into something a company can buy.",
     "sub": "You don't study selling here. You do it, with real customers, a small group and a room in Vallila.",
-    "meta": "Two groups of about 30 · ODDspace, Vallila",
+    "meta": "Two groups of about 30 at ODDspace, Vallila",
     "metaFlag": "⚑ Applications are planned to open in January 2027. The day is not set.",
     "primaryCta": {
-      "label": "Tell us you're in",
+      "label": "Send us three lines",
       "href": "mailto:hello@oddfest.co?subject=School%20of%20ODD"
     },
-    "secondaryCta": { "label": "See the twelve weeks", "href": "#weeks" },
+    "secondaryCta": {
+      "label": "See the twelve weeks",
+      "href": "#weeks"
+    },
     "image": "../../assets/oddspace/gallery-circle.jpg",
     "alt": "A large circle of people seated on sofas and chairs in the Gallery at ODDspace",
-    "caption": "ODDspace, Vallila, 2026. This is the room School of ODD meets in. The first group starts in 2027, so there is no photograph of it yet."
+    "caption": "ODDspace, Vallila, 2026. School of ODD's home. The first group starts in 2027, so there is no photograph of it yet."
   },
   "marquee": [
     "Twelve weeks",
@@ -44,13 +64,13 @@
   ],
   "what": {
     "eyebrow": "What this is",
-    "headline": "Good work, sold one gig at a time.",
+    "headline": "Good work gets sold one gig at a time.",
     "body": "The problem runs both ways. A creative professional often finds it hard to describe the work as a customer's problem and what solving it is worth. A company does not always know where creative skill would help. So creative work gets sold as one-off jobs, not as something that can be bought again and grow.\n\nSchool of ODD works on that in practice: customer conversations, price tests, offers and sales. You bring a skill and a rough idea of who might pay for it. For twelve weeks you work on it with the people who would buy it.",
     "nots": [
       {
         "number": "01",
         "title": "Not a course.",
-        "body": "Nobody lectures you on entrepreneurship. You pick up pricing, contracts and selling when your own offer needs them."
+        "body": "There is no syllabus to sit through. You pick up pricing, contracts and selling when your own offer needs them."
       },
       {
         "number": "02",
@@ -70,7 +90,7 @@
     "body": "Each week starts with one commercial goal and ends with something you can point at.",
     "unit": "Week",
     "items": [
-      "A guess at what you are worth to a customer.",
+      "A guess at the value you create for a customer.",
       "One customer group, and the problem it has.",
       "At least three customer conversations, written down.",
       "A sharper problem, customer and reason to pick you.",
@@ -79,7 +99,7 @@
       "A demo, prototype or other test a customer can judge.",
       "Live contacts and leads you are following up.",
       "A quote: the scope, the delivery and why it pays.",
-      "One customer taken towards a decision, a pilot or a deal.",
+      "A documented attempt to take one customer to a decision, a pilot or a deal.",
       "An honest look at whether it can be repeated or grown.",
       "Sales material and a clear next step."
     ]
@@ -97,12 +117,12 @@
       {
         "number": "02",
         "title": "Second check",
-        "body": "A clear offer for companies, and at least one price, demo or prototype test with a real customer."
+        "body": "A clear offer for companies, and at least one price, demo, prototype or other test with a real customer."
       },
       {
         "number": "03",
         "title": "To pass",
-        "body": "Six documented customer conversations, a defined offer, one test with someone outside the programme and a written next commercial step."
+        "body": "At least six documented customer conversations, a defined offer, one test with someone outside the programme and a written next commercial step."
       }
     ],
     "note": "Those who get furthest present at Demo Day, in front of companies. Places go on evidence from customers and sales, not on who tells the best story."
@@ -119,12 +139,12 @@
       {
         "number": "02",
         "title": "One session on what you need now",
-        "body": "A masterclass or an expert session, timed to where the group is: pricing before the price test, contracts before the pilot. Sales, money, IP, technology and AI when they are needed."
+        "body": "An expert or teaching session, timed to where the group is: pricing before the price test, contracts before the pilot. Sales, money, IP, technology and AI when they are needed."
       },
       {
         "number": "03",
         "title": "Your group of four to six",
-        "body": "The same small group for all twelve weeks. They know your offer almost as well as you do."
+        "body": "The same small group for all twelve weeks. You see each other's week, every week."
       },
       {
         "number": "04",
@@ -132,7 +152,7 @@
         "body": "Between sessions you talk to customers, contact buyers, send offers and test prices. The week ends with a short note: what you did, what you learned, what is next."
       }
     ],
-    "toolbox": "You also get the ODD Toolbox: templates for offers, pricing and customer interviews, software, time with experts, and the working and meeting rooms at ODDspace. It is there for your next concrete problem. It does not come with customers."
+    "toolbox": "The ODD Toolbox can include templates for offers, pricing and customer interviews, software, time with experts, and the working and meeting rooms at ODDspace. It is there for your next concrete problem. It does not come with customers."
   },
   "breakPhoto": {
     "image": "../../assets/oddspace/toivon-illat-tables.jpg",
@@ -141,7 +161,7 @@
   "who": {
     "eyebrow": "Who can apply",
     "headline": "You already know your craft.",
-    "body": "Solo professionals, pairs, small teams and micro-companies in culture and the creative fields: design, music, film, architecture, games, events, creative technology and the rest. You do not need a finished company, a degree or any history with ODD.\n\nWhat counts is real professional skill, a believable way it could be worth something to a company, and the will to go and talk to customers. A team names one person who commits to all twelve weeks.\n\nThe programme runs in Finnish and English. Most participants will come from Helsinki, Espoo, Vantaa and Kauniainen."
+    "body": "Solo professionals, pairs, small teams and micro-companies in culture and the creative fields. You do not need a finished company, a degree or any history with ODD.\n\nWhat counts is real professional skill, a believable way it could be worth something to a company, and the will to go and talk to customers. A team names one person who commits to all twelve weeks.\n\nThe programme runs in Finnish and English. Most participants will come from Helsinki, Espoo, Vantaa and Kauniainen."
   },
   "calendar": {
     "eyebrow": "2027",
@@ -150,7 +170,7 @@
       {
         "when": "Jan–Feb",
         "title": "Applications open.",
-        "body": "We read every application, pick about 30 people and gather the experts and tools.",
+        "body": "We pick about 30 people and gather the experts and tools.",
         "flag": "⚑ Opening and closing days not set"
       },
       {
@@ -167,7 +187,8 @@
       {
         "when": "Aug–Nov",
         "title": "The autumn group.",
-        "body": "Applications and the online pre-programme open in August. About 30 people, September to November. Demo Day in November."
+        "body": "Applications and the online pre-programme open in August. About 30 people, September to November. Demo Day in November.",
+        "flag": "⚑ The form of the November Demo Day is not confirmed"
       },
       {
         "when": "Dec",
@@ -179,27 +200,43 @@
   "companies": {
     "eyebrow": "For companies",
     "headline": "Meet them before you buy.",
-    "body": "Every participant needs people on the buying side: companies, agencies, institutions and public organisations. You can be an interview partner for half an hour, give feedback on an offer, test something, or come to Demo Day and see who got furthest.\n\nThere is no commitment to buy. If something fits, you take it to a pilot.",
+    "body": "Every participant needs people on the buying side: companies, agencies, institutions and public organisations. You can be an interview partner, give feedback on an offer, take part as an expert, test something, or come to Demo Day and see who got furthest.\n\nThere is no commitment to buy. If something fits, you take it to a pilot.",
     "cta": {
-      "label": "Offer half an hour",
+      "label": "Put your company forward",
       "href": "mailto:hello@oddfest.co?subject=School%20of%20ODD%2C%20from%20a%20company"
     }
   },
   "targets": {
     "eyebrow": "What we are aiming for",
-    "headline": "The first year, in numbers we will be held to.",
+    "headline": "Targets, not promises.",
     "items": [
-      { "value": "150–200", "label": "applications" },
-      { "value": "60", "label": "participants, in two groups of about 30" },
-      { "value": "300+", "label": "documented customer conversations" },
-      { "value": "20–25", "label": "tests with a customer outside the programme" },
+      {
+        "value": "150–200",
+        "label": "applications"
+      },
+      {
+        "value": "About 60",
+        "label": "participants, in two groups of about 30"
+      },
+      {
+        "value": "300+",
+        "label": "documented customer conversations"
+      },
+      {
+        "value": "20–25",
+        "label": "tests with a customer outside the programme"
+      },
       {
         "value": "10–15",
         "label": "verified paid results: a pilot, a commission, a signed contract or a first sale"
       },
-      { "value": "4–6", "label": "new companies" }
+      {
+        "value": "4–6",
+        "label": "new companies, in 2027 or the year after"
+      }
     ],
-    "note": "These are targets, not promises. After the first year we will know how many people get from a conversation to a test to paid work, where it usually stalls and what the results cost."
+    "note": "After the first year we will know how many people get from a conversation to a test to paid work, where it usually stalls and what the results cost.",
+    "flag": "⚑ The plan asks every finisher for one outside test, yet targets 20–25 tests for 45–50 finishers. The two need squaring."
   },
   "faq": {
     "eyebrow": "Questions",
@@ -207,7 +244,7 @@
     "items": [
       {
         "question": "What does it cost?",
-        "answer": "Not confirmed yet. It will be on this page before applications open."
+        "answer": "Not confirmed yet."
       },
       {
         "question": "Do I need a company?",
@@ -231,7 +268,15 @@
       },
       {
         "question": "What happens after the twelve weeks?",
-        "answer": "You leave with sales material and a written next commercial step. We check back after six and twelve months to see what was sold."
+        "answer": "You leave with sales material and a written next commercial step, and both are yours. We ask for your sales figures again after six and twelve months."
+      },
+      {
+        "question": "Does ODD take a share of my business?",
+        "answer": "No. New Nordic Way takes no stake in your business or your intellectual property. What you build in the programme stays yours."
+      },
+      {
+        "question": "What do I have to report?",
+        "answer": "A short note every week: what you did, what customers taught you and what is next. Paid results are verified with a contract, an order or an invoice."
       },
       {
         "question": "Will you publish my work?",
@@ -251,7 +296,7 @@
     "headline": "Tell us what you would sell.",
     "body": "Applications are planned for January 2027. Until then, write to us: who you are, what you are good at and who you think would pay for it. Three lines is enough. We will tell you the day applications open.",
     "cta": {
-      "label": "Tell us you're in",
+      "label": "Send us three lines",
       "href": "mailto:hello@oddfest.co?subject=School%20of%20ODD"
     }
   }

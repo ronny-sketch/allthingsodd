@@ -33,7 +33,7 @@ export function logoFor(slug: SubpageSlug): ImageMetadata {
   if (slug === 'oddference') return oddferenceWordmark;
   if (slug === 'oddspace') return oddspaceWordmark;
   // oddagency dropped SubpageFrame entirely and oddstudio's rail data carries
-  // no logo beat, so this fallback renders nowhere today — it exists so a new
-  // subpage can't crash for want of a mark.
+  // no logo beat. School of ODD (2026-12-09) is the first page to use this
+  // fallback: it has no wordmark of its own, so its rails carry the plain mark.
   return oddMark;
 }

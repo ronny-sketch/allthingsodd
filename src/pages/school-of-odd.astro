@@ -226,6 +226,7 @@ const credits = photographers(page.hero.image, page.breakPhoto.image).join(', ')
             }
           </ul>
           <p class="sod-note reveal">{page.targets.note}</p>
+          {page.targets.flag && <DraftNote align="start" text={page.targets.flag} />}
         </div>
       </section>
 
@@ -448,10 +449,12 @@ const credits = photographers(page.hero.image, page.breakPhoto.image).join(', ')
   }
 
   /* ---------- the pass mark: the page's one Paper band ---------- */
+  /* A block with its own ground pads a whole --space-section inside it
+     (layout.css). */
   .sod-paper {
     background: var(--color-bg);
     color: var(--color-paper);
-    padding-block: var(--space-group);
+    padding-block: var(--space-section);
   }
 
   /* ---------- the year ---------- */
@@ -505,8 +508,8 @@ const credits = photographers(page.hero.image, page.breakPhoto.image).join(', ')
     border-bottom: 1px solid var(--color-paper-12);
   }
   .sod-figure-value {
-    font: var(--text-hero);
-    letter-spacing: var(--tracking-hero);
+    font: var(--text-display);
+    letter-spacing: var(--tracking-display);
     color: var(--color-paper);
   }
 

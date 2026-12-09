@@ -106,6 +106,16 @@ high-level notes:
   what is coming to the page and
   the team's contacts. The hero video, the premise, the three questions and
   the 2026 speakers are read from `oddference.json`, so edit those there.
+- **School of ODD** (`school-of-odd.json`, added 2026-12-09) at
+  `/school-of-odd/`: the twelve-week programme, live but hidden (noindex, not
+  in the nav or sitemap), shared by link. Every fact is from the application
+  the City of Helsinki approved on 9.12.2026; change a number only when the
+  plan itself changes. Open questions carry "⚑" and show as a "Draft note",
+  as on ODDtheatre: delete the ⚑ and its words when the question is answered.
+  `weeks.items` is the timetable, one line a week, in order; `pass.checks`
+  are the three checkpoints; `calendar.items` is the year, each with an
+  optional `flag`; `targets.items` are the first-year targets. The ask is an
+  email link until there is an application form.
 - **ODDtheatre** (`oddtheatre.json`, added 2026-12-02) at `/oddtheatre/`:
   ODDfest 2027's closing night, live but hidden (noindex, not in the nav or
   sitemap), shared by link. The copy is a draft: every "⚑" in the JSON is
