@@ -354,6 +354,11 @@ test('ODDference speaker website links open their destinations on desktop and mo
     const link = card.locator('.spk-link');
     await card.scrollIntoViewIfNeeded();
     await card.hover();
+    // The full biography can exceed the viewport. Keep the reverse open
+    // while scrolling the native link into view, as keyboard focus does.
+    await card.focus();
+    await link.scrollIntoViewIfNeeded();
+    await link.hover();
     await expect
       .poll(async () => {
         return link.evaluate((element) => {
@@ -384,6 +389,41 @@ test('ODDference speaker website links open their destinations on desktop and mo
   await popup.waitForURL(destination);
   await popup.close();
   await context.unroute(destination);
+});
+
+test('ODDference speaker names keep every word intact inside the portrait', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const width of [320, 390, 641, 834, 1199, 1200, 1366, 1440, 1920, 2560]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/oddference');
+    await page.evaluate(async () => {
+      await document.fonts.ready;
+    });
+    const names = page.locator('.spk-name');
+    await expect(names).toHaveCount(speakers.length);
+    for (let index = 0; index < speakers.length; index++) {
+      const name = names.nth(index);
+      await expect(name).toHaveText(speakers[index].title);
+      const issues = await name.evaluate((element) => {
+        const bounds = element.getBoundingClientRect();
+        return Array.from(element.querySelectorAll('span'))
+          .filter((word) => {
+            const rect = word.getBoundingClientRect();
+            const range = document.createRange();
+            range.selectNodeContents(word);
+            const lines = Array.from(range.getClientRects());
+            return (
+              lines.length !== 1 ||
+              rect.left < bounds.left - 1 ||
+              rect.right > bounds.right + 1 ||
+              lines.some((line) => line.right > bounds.right + 1 || line.left < bounds.left - 1)
+            );
+          })
+          .map((word) => word.textContent);
+      });
+      expect(issues, `${speakers[index].title} at ${width}px`).toEqual([]);
+    }
+  }
 });
 
 test('ODDference speaker biographies and links fit inside the actual card at every width', async ({

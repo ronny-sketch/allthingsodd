@@ -232,7 +232,7 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
                         </div>
                       )}
                       <div class="spk-front-text">
-                        <h3 class="spk-name">{s.title}</h3>
+                        <h3 class="spk-name">{s.title.split(' ').map((word, index) => <>{index > 0 && ' '}<span>{word}</span></>)}</h3>
                         <p class="spk-tag">{s.tag}</p>
                       </div>
                       <button
@@ -884,22 +884,24 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
     position: relative;
     z-index: 1;
     min-width: 0;
-    overflow-wrap: anywhere;
-    padding: var(--space-6);
+    padding: min(var(--space-6), 7.5cqi);
   }
+  /* Names may wrap between words, never inside them. Scale against the
+     actual card width rather than the viewport (four columns on desktop). */
   .spk-name {
     margin: 0;
     font: var(--text-heading);
-    font-size: clamp(1.4rem, 2.2vw, 2.15rem);
+    font-size: min(2.15rem, 9cqi);
     letter-spacing: var(--tracking-heading);
     color: var(--color-paper);
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
     text-wrap: balance;
   }
-  /* Bigger than a photo card's name, but sized to the card: "FERDINANDO"
-     has to fit one line of the narrowest card. */
-  .spk-front.no-photo .spk-name {
-    font-size: clamp(1.75rem, 10cqi, 2.75rem);
-    overflow-wrap: break-word;
+  .spk-name > span {
+    display: inline-block;
+    white-space: nowrap;
   }
   /* Editorial question belongs on the back of the card, alongside the bio.
      The first impression remains a portrait, name and role only. */

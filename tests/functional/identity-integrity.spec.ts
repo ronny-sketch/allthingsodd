@@ -312,7 +312,7 @@ test('ODDference is positioned as where creative expertise meets business and so
   for (const meta of ['meta[name="description"]', 'meta[property="og:description"]']) {
     await expect(page.locator(meta)).toHaveAttribute(
       'content',
-      new RegExp(`^${POSITIONING.replace(/\./g, '\\.')}`),
+      content('oddference').seo.description,
     );
   }
   await page.goto('/');
