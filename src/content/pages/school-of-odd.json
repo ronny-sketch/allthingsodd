@@ -1,201 +1,386 @@
 {
   "_template": "school-of-odd",
   "seo": {
-    "title": "School of ODD — Twelve weeks to sell what you're good at | All Things ODD",
-    "description": "Twelve weeks in Helsinki for creative professionals who want companies to buy what they are good at. Real customers, a small group and a room at ODDspace. Two groups in 2027.",
+    "title": "School of ODD — the oddest school on earth | All Things ODD",
+    "description": "Twelve weeks in Helsinki for creative entrepreneurs who want companies to buy what they are good at. Real customers, a small group, a room at ODDspace, and AI for everything that isn't the creative work.",
     "ogImage": "/og/oddspace.jpg"
   },
   "hero": {
-    "eyebrow": "School of ODD",
-    "title": "Twelve weeks to finally sell what you're good at.",
-    "question": "You in?",
+    "eyebrow": "school of ODD. the oddest school on earth.",
+    "roleLabel": "Creative entrepreneurs",
+    "roles": [
+      "designer",
+      "sound designer",
+      "painter",
+      "filmmaker",
+      "game designer",
+      "musician",
+      "illus­trator",
+      "photo­grapher",
+      "architect",
+      "set designer",
+      "writer",
+      "choreo­grapher",
+      "audio engineer",
+      "light designer",
+      "animator",
+      "event producer",
+      "artist",
+      "dj"
+    ],
+    "title": "companies need you. they just don't know it yet.",
+    "sub": "twelve weeks to turn what you're good at into something a company buys. you in?",
     "facts": ["ODDspace, Helsinki", "twelve weeks", "about 30 people", "spring 2027"],
     "primaryCta": {
       "label": "Raise your hand",
       "href": "mailto:hello@oddfest.co?subject=School%20of%20ODD"
     },
     "secondaryCta": {
-      "label": "Read the letter",
-      "href": "#letter"
+      "label": "See what you're worth",
+      "href": "#flip"
     },
-    "status": "Applications open in January 2027. Raise your hand now and we write to you first.",
-    "backer": "Backed by the City of Helsinki"
+    "status": "applications open in january 2027. raise your hand now and we write to you first.",
+    "backer": "backed by the City of Helsinki"
   },
   "wall": [
     {
-      "wish": "I want a company to sound like itself.",
+      "wish": "i want a company to sound like itself.",
       "image": "../../assets/oddstudio/microphone-detail.jpg",
       "alt": "A pop filter and coiled cables on a microphone stand in ODDstudio"
     },
     {
-      "wish": "I want to know what to charge."
+      "wish": "i want to know what to charge."
     },
     {
-      "wish": "I want to stop quoting by the day.",
+      "wish": "i want to stop quoting by the day.",
       "image": "../../assets/oddspace/mona-reckless-shoot-crew.jpg",
       "alt": "A film crew with a camera and lights, seen from behind, in the Gallery at ODDspace"
     },
     {
-      "wish": "I want one client who comes back.",
+      "wish": "i want one client who comes back.",
       "image": "../../assets/oddstudio/resonator-guitar.jpg",
       "alt": "The steel body of a resonator guitar, in black and white"
     },
     {
-      "wish": "I want to say my price without apologising."
+      "wish": "i want to say my price without apologising."
     },
     {
-      "wish": "I want to be a supplier, not a favour.",
+      "wish": "i want to be a supplier, not a favour.",
       "image": "../../assets/oddspace/opening-mural-painting.jpg",
       "alt": "An artist in a hooded top painting a black-ink mural on a white wall"
     },
     {
-      "wish": "I want offices to feel like my installations.",
+      "wish": "i want offices to feel like my installations.",
       "image": "../../assets/oddspace/imagine-cables-candles.jpg",
       "alt": "A plant, candles and blue-lit cables on the Gallery floor"
     },
     {
-      "wish": "I want a bank to hire a game designer."
+      "wish": "i want a bank to hire a game designer."
     },
     {
-      "wish": "I want to sell rhythm to people in meetings.",
+      "wish": "i want to sell rhythm to people in meetings.",
       "image": "../../assets/oddstudio/electronic-drums.jpg",
       "alt": "An electronic drum kit in front of blue curtains in ODDstudio"
     },
     {
-      "wish": "I want my dinners to be a company's best meeting.",
+      "wish": "i want my dinners to be a company's best meeting.",
       "image": "../../assets/oddspace/shared-table-food.jpg",
       "alt": "A shared table of small bowls of food, hands reaching in"
     },
     {
-      "wish": "I want to stop explaining what I do."
+      "wish": "i want to stop explaining what i do."
     },
     {
-      "wish": "I want to design the room, not decorate it.",
+      "wish": "i want to design the room, not decorate it.",
       "image": "../../assets/oddspace/studio-desks.jpg",
       "alt": "Desks and a painted wall in a studio room at ODDspace"
     }
   ],
+  "era": {
+    "poster": "a new era.",
+    "heading": "the world flipped in the past two years.",
+    "before": {
+      "label": "before",
+      "text": "to sell creative work to a company you needed an agency in between. someone to write the offer, run the numbers and chase the invoice."
+    },
+    "now": {
+      "label": "now",
+      "text": "one person with a laptop can run the back office. the tools draft the offer, keep the books and remember who to call back."
+    },
+    "lines": [
+      "the walls between fields have collapsed. what's left is the part nobody can automate: taste, craft, the idea.",
+      "finland has always been a place where small teams make outsized culture. linux, max payne, angry birds. the next ones won't all be code."
+    ],
+    "loud": "creativity is not decoration. it's infra­structure."
+  },
+  "flip": {
+    "poster": "flip it.",
+    "heading": "you have a talent. here's what a company calls it.",
+    "hint": "tap a card.",
+    "frontLabel": "you're a",
+    "backLabel": "a company buys",
+    "cards": [
+      {
+        "role": "sound designer",
+        "value": "a brand you recognise with your eyes closed.",
+        "buyer": "marketing teams"
+      },
+      {
+        "role": "painter",
+        "value": "an office people come back to.",
+        "buyer": "employers and property owners"
+      },
+      {
+        "role": "game designer",
+        "value": "onboarding nobody skips.",
+        "buyer": "HR and learning teams"
+      },
+      {
+        "role": "filmmaker",
+        "value": "a recruiting film that brings real applicants.",
+        "buyer": "HR and employer brand"
+      },
+      {
+        "role": "illus­trator",
+        "value": "a manual nobody has to read twice.",
+        "buyer": "product and service teams"
+      },
+      {
+        "role": "musician",
+        "value": "a hold tune nobody hangs up on.",
+        "buyer": "customer service"
+      },
+      {
+        "role": "architect",
+        "value": "a shop people stay in.",
+        "buyer": "retail and hospitality"
+      },
+      {
+        "role": "photo­grapher",
+        "value": "an annual report people open.",
+        "buyer": "communications"
+      },
+      {
+        "role": "writer",
+        "value": "a company that sounds like one person.",
+        "buyer": "founders and brand teams"
+      },
+      {
+        "role": "choreo­grapher",
+        "value": "a leadership day people feel in their legs.",
+        "buyer": "management teams"
+      },
+      {
+        "role": "event producer",
+        "value": "a customer day people still mention in march.",
+        "buyer": "sales and marketing"
+      },
+      {
+        "role": "set designer",
+        "value": "a trade-fair stand people walk into.",
+        "buyer": "sales teams"
+      }
+    ],
+    "note": "these are examples, written by us. in the school you find your own, by asking real customers."
+  },
+  "proof": {
+    "poster": "the proof.",
+    "heading": "the money is on the company side.",
+    "stats": [
+      {
+        "value": "$1.4 trillion",
+        "label": "world exports of creative services in 2022, up 29 %. twice the value of creative goods.",
+        "source": "UNCTAD, Creative Economy Outlook 2024",
+        "href": "https://unctad.org/news/creative-economy-booms-services-leading-growth"
+      },
+      {
+        "value": "77 %",
+        "label": "of designers in the UK work inside other industries: finance, retail, construction.",
+        "source": "Design Council, Design Economy 2022",
+        "href": "https://www.designcouncil.org.uk/fileadmin/uploads/dc/Documents/Press_Releases/Press_Release_21_July_DE_Launch.pdf"
+      },
+      {
+        "value": "€62,049",
+        "label": "average yearly revenue of a finnish design service firm in 2024. for a firm in artistic creation it was €23,892.",
+        "source": "Ornamo and Statistics Finland",
+        "href": "https://www.ornamo.fi/app/uploads/2025/12/Muotoilun-toimiala-2025.pdf"
+      },
+      {
+        "value": "51 %",
+        "label": "of finnish architects, designers and visual artists earned under €20,000 in 2022.",
+        "source": "Cupore, Arts and Culture Barometer 2023",
+        "href": "https://www.cupore.fi/wp-content/uploads/2024/04/Cupore_Barometri23.pdf"
+      }
+    ],
+    "casesHeading": "three from finland.",
+    "cases": [
+      {
+        "who": "Marimekko",
+        "role": "print design",
+        "what": "€85.5 million of its €182.6 million net sales in 2024 came through wholesale. nearly half the money is other companies buying.",
+        "source": "Marimekko, financial statements bulletin",
+        "href": "https://company.marimekko.com/app/uploads/2026/02/Marimekko-Corporation-Financial-Statements-Bulletin-2025.pdf"
+      },
+      {
+        "who": "Moomin Characters",
+        "role": "an artist's characters",
+        "what": "€12.9 million in revenue in 2023, earned by licensing the characters to companies whose moomin products were forecast to sell for more than €790 million.",
+        "source": "Kauppalehti, via Verkkouutiset",
+        "href": "https://www.verkkouutiset.fi/a/kl-suomen-ikoninen-menestystarina-on-nyt-kaikkien-aikojen-iskussa/"
+      },
+      {
+        "who": "Remedy",
+        "role": "game studio",
+        "what": "revenue up 49 % to €50.7 million in 2024, driven by development fees from partners. another company pays for half of control 2, and remedy keeps the rights.",
+        "source": "Remedy, financial statements release 2024",
+        "href": "https://inderes.dk/releases/remedy-entertainment-plc-financial-statements-release-january-december-2024-alan-wake-2-sales-exceeded-2-million-units-and-the-game-started-to-accrue-royalties-updated-company-strategy-and-growth-objectives-announced"
+      }
+    ],
+    "note": "every figure is as its source published it. follow the links."
+  },
+  "ai": {
+    "poster": "the rest.",
+    "heading": "ai is not here to do your creative work.",
+    "lines": ["it does the rest, so you can do the one thing it can't: create."],
+    "does": {
+      "label": "ai does",
+      "items": [
+        "the background research",
+        "the meeting notes",
+        "the first draft of the offer",
+        "remembering who to call back",
+        "invoices and admin"
+      ]
+    },
+    "you": {
+      "label": "you do",
+      "items": [
+        "the idea",
+        "the taste",
+        "the craft",
+        "the conversation with the customer",
+        "the decision"
+      ]
+    },
+    "loud": "ai is not a threat. it's rocket fuel.",
+    "evidence": [
+      {
+        "text": "in a 2023 experiment published in Science, professionals using ChatGPT finished writing tasks about 40 % faster.",
+        "source": "MIT News on Noy and Zhang",
+        "href": "https://news.mit.edu/2023/study-finds-chatgpt-boosts-worker-productivity-writing-0714"
+      },
+      {
+        "text": "“to create a novel or a painting, an artist makes choices that are fundamentally alien to artificial intelligence.” ted chiang.",
+        "source": "The New Yorker, 31 August 2024",
+        "href": "https://www.newyorker.com/culture/the-weekend-essay/why-ai-isnt-going-to-make-art"
+      }
+    ]
+  },
   "letter": {
     "blocks": [
       {
-        "heading": "Hi.",
+        "heading": "how it works.",
         "lines": [
-          "We're ODD. We run a festival, a conference and a building in Vallila.",
-          "Now we're starting a school.",
-          "It might be the most useful thing we've done (yet)."
-        ]
-      },
-      {
-        "lines": [
-          "You're good at something. Sound, film, spaces, games, stories, nights people remember.",
-          "Companies need exactly that. Most of them don't know it yet, and you don't quite know how to tell them.",
-          "So good work gets sold one gig at a time, to people who already know you.",
-          "We'd like to fix that with you."
-        ]
-      },
-      {
-        "heading": "How it works.",
-        "lines": [
-          "It's pretty simple.",
-          "For twelve weeks you work on one thing: an offer a company can buy.",
-          "Each week has one job. Talk to three customers. Name a price. Test it on a real one. Send the quote.",
-          "Twice a week you meet. Once to work together at ODDspace, once with someone who knows the thing you're stuck on. Pricing before you name a price. Contracts before you sign one.",
-          "In between you do the real work: you call people.",
-          "You sit in a group of four to six. About thirty of you in all."
+          "it's pretty simple.",
+          "for twelve weeks you work on one thing: an offer a company can buy.",
+          "each week has one job. talk to three customers. name a price. test it on a real one. send the quote.",
+          "twice a week you meet. once to work together at ODDspace, once with someone who knows the thing you're stuck on. pricing before you name a price. contracts before you sign one.",
+          "in between you do the real work: you call people.",
+          "you sit in a group of four to six. about thirty of you in all."
         ],
-        "loud": "We're not promising you customers.",
+        "loud": "we're not promising you customers.",
         "more": [
-          "This isn't a course on entrepreneurship. You learn pricing when you have a price to name.",
-          "What we can promise: a room, a small group and people who know pricing and contracts when you need them.",
-          "We're asking companies to come and tell you the truth.",
-          "That's it. The selling is yours."
+          "this isn't a course on entrepreneurship. you learn pricing when you have a price to name.",
+          "what we can promise: a room, a small group and people who know pricing and contracts when you need them.",
+          "we're asking companies to come and tell you the truth.",
+          "that's it. the selling is yours."
         ]
       },
       {
-        "heading": "The goal.",
+        "heading": "the vibe.",
         "lines": [
-          "Maybe you design spaces. Ideally an employer pays you to fix how their office feels.",
-          "Maybe you make games. Ideally an HR team buys the way you teach.",
-          "Maybe you score films. Ideally a brand pays you to sound like itself, twice.",
-          "By week twelve you've talked to at least six customers, tested your offer on a real one and asked someone for a decision.",
-          "Some of you will have been paid. We're aiming for ten to fifteen paid results from the first sixty people, and we'd rather you knew that now."
+          "this is not school.",
+          "it's not slush.",
+          "it's not your boss's accelerator.",
+          "it's serious work, playful energy and a room full of people who can't turn off their ideas."
         ]
       },
       {
-        "heading": "Oh, and who's behind it.",
+        "heading": "oh, and who's behind it.",
         "lines": [
-          "The City of Helsinki is backing the first year.",
-          "We take no share of your business or your ideas. What you build is yours.",
-          "Two groups in 2027, spring and autumn, about thirty people each.",
-          "What it costs you isn't decided yet. You'll know before you apply."
+          "ODD. we run a festival, a conference and a building in vallila.",
+          "the City of Helsinki is backing the first year.",
+          "we take no share of your business or your ideas. what you build is yours.",
+          "two groups in 2027, spring and autumn, about thirty people each.",
+          "what it costs you isn't decided yet. you'll know before you apply."
         ]
       }
     ],
     "photo": {
       "image": "../../assets/oddspace/gallery-circle.jpg",
       "alt": "A large circle of people seated on sofas and chairs in the Gallery at ODDspace",
-      "caption": "ODDspace, 2026. The school's home. The first group starts in 2027, so there's no photograph of it yet."
+      "caption": "ODDspace, 2026. the school's home. the first group starts in 2027, so there's no photograph of it yet."
     },
-    "signoff": "Stay ODD.",
-    "signature": "The ODD team"
+    "signoff": "stop waiting. start selling.",
+    "signature": "oddly yours, the ODD team"
   },
   "weeks": {
-    "heading": "Twelve weeks. One job a week.",
-    "hint": "Swipe through them.",
+    "heading": "twelve weeks. one job a week.",
+    "hint": "swipe through them.",
     "unit": "Week",
     "items": [
-      "Guess what a customer gets out of you.",
-      "Pick one kind of customer. Name their problem.",
-      "Talk to three of them. Write it down.",
-      "Sharpen it: the problem, the customer, why you.",
-      "Make an offer someone can buy.",
-      "Name a price. Test it on a real customer.",
-      "Show a demo or a prototype they can judge.",
-      "Chase the leads that answered.",
-      "Write the quote: scope, delivery, margin.",
-      "Ask one customer for a decision.",
-      "Check whether it can be done twice.",
-      "Pack your sales material. Write the next step."
+      "guess what a customer gets out of you.",
+      "pick one kind of customer. name their problem.",
+      "talk to three of them. write it down.",
+      "sharpen it: the problem, the customer, why you.",
+      "make an offer someone can buy.",
+      "name a price. test it on a real customer.",
+      "show a demo or a prototype they can judge.",
+      "chase the leads that answered.",
+      "write the quote: scope, delivery, margin.",
+      "ask one customer for a decision.",
+      "check whether it can be done twice.",
+      "pack your sales material. write the next step."
     ]
   },
   "report": {
-    "heading": "What you leave with.",
+    "heading": "what you leave with.",
     "lines": [
-      "Turning up isn't enough. To pass you need all four.",
-      "The ones who get furthest present at Demo Day, in front of companies. Evidence gets you on stage, not charm."
+      "turning up isn't enough. to pass you need all four.",
+      "the ones who get furthest present at demo day, in front of companies. evidence gets you on stage, not charm."
     ],
     "card": {
-      "title": "School of ODD",
-      "term": "Spring 2027",
-      "nameLabel": "Name",
-      "name": "Yours, here",
+      "title": "school of ODD",
+      "term": "spring 2027",
+      "nameLabel": "name",
+      "name": "yours, here",
       "rows": [
         {
-          "label": "Customer conversations, written down",
+          "label": "customer conversations, written down",
           "value": "6+"
         },
         {
-          "label": "An offer a company can buy",
+          "label": "an offer a company can buy",
           "value": "1"
         },
         {
-          "label": "Tested on someone outside",
+          "label": "tested on someone outside",
           "value": "1"
         },
         {
-          "label": "Next commercial step",
-          "value": "Written"
+          "label": "next commercial step",
+          "value": "written"
         }
       ],
-      "stamp": "Passed"
+      "stamp": "passed"
     }
   },
   "companies": {
-    "heading": "Are you a company?",
+    "heading": "are you a company?",
     "lines": [
-      "You're the other half of the school.",
-      "Come and be the customer. Talk to someone building an offer, tell them what you'd need, test it if it fits.",
-      "No commitment to buy. If something's good, take it to a pilot."
+      "you're the other half of the school.",
+      "come and be the customer. talk to someone building an offer, tell them what you'd need, test it if it fits.",
+      "no commitment to buy. if something's good, take it to a pilot."
     ],
     "cta": {
       "label": "Be a customer",
@@ -203,54 +388,54 @@
     }
   },
   "faq": {
-    "heading": "Questions.",
+    "heading": "questions.",
     "items": [
       {
-        "question": "Is it free?",
-        "answer": "We haven't decided. You'll know before you apply."
+        "question": "is it free?",
+        "answer": "we haven't decided. you'll know before you apply."
       },
       {
-        "question": "Do I need a company?",
-        "answer": "No. One person, a pair, a small team or a micro-company. A team picks one person who's in for all twelve weeks."
+        "question": "do i need a company?",
+        "answer": "no. one person, a pair, a small team or a micro-company. a team picks one person who's in for all twelve weeks."
       },
       {
-        "question": "I only have an idea.",
-        "answer": "Then it's too early. A skill with a rough idea of who'd pay is enough. An idea with no craft behind it isn't."
+        "question": "i only have an idea.",
+        "answer": "then it's too early. a skill with a rough idea of who'd pay is enough. an idea with no craft behind it isn't."
       },
       {
-        "question": "How much time?",
-        "answer": "Two meetings a week, plus your own customer work in between. The days aren't set."
+        "question": "how much time?",
+        "answer": "two meetings a week, plus your own customer work in between. the days aren't set."
       },
       {
-        "question": "Where?",
+        "question": "where?",
         "answer": "ODDspace, Teollisuuskatu 9D, Vallila, Helsinki."
       },
       {
-        "question": "Which language?",
-        "answer": "Finnish and English."
+        "question": "which language?",
+        "answer": "finnish and english."
       },
       {
-        "question": "Do you take a share?",
-        "answer": "No. Nothing of your business, nothing of your ideas."
+        "question": "do you take a share?",
+        "answer": "no. nothing of your business, nothing of your ideas."
       },
       {
-        "question": "What do I have to hand in?",
-        "answer": "A short note every week: what you did, what customers taught you, what's next. Paid results are checked against a contract, an order or an invoice. We ask for your sales figures again after six and twelve months."
+        "question": "what do i have to hand in?",
+        "answer": "a short note every week: what you did, what customers taught you, what's next. paid results are checked against a contract, an order or an invoice. we ask for your sales figures again after six and twelve months."
       },
       {
-        "question": "Will you film me?",
-        "answer": "Only if you say yes. It never affects whether you pass or get to Demo Day."
+        "question": "will you film me?",
+        "answer": "only if you say yes. it never affects whether you pass or get to demo day."
       },
       {
-        "question": "Who runs it?",
+        "question": "who runs it?",
         "answer": "New Nordic Way rf, the non-profit behind ODDfest, ODDference and ODDspace."
       }
     ],
-    "closing": "That's all we know so far."
+    "closing": "that's all we know so far."
   },
   "ask": {
-    "title": "You in?",
-    "body": "Send us three lines: who you are, what you're good at and who you think would pay for it. We write to you first when applications open.",
+    "poster": "you in?",
+    "body": "send us three lines: who you are, what you're good at and who you think would pay for it. we write to you first when applications open.",
     "cta": {
       "label": "Raise your hand",
       "href": "mailto:hello@oddfest.co?subject=School%20of%20ODD"
@@ -261,9 +446,12 @@
     "⚑ Spring Demo Day: the plan says May at ODDference, but ODDference is 22–23 April 2027.",
     "⚑ The price for participants is not decided.",
     "⚑ The city's credit wording and logo rules are not checked.",
-    "⚑ The letter is signed by the team. Sign it with a name?",
-    "⚑ The wishes on the cards are written by us. They are not quotes.",
     "⚑ The plan asks every finisher for one outside test, yet targets 20–25 tests for 45–50 finishers.",
-    "⚑ \"We write to you first\" needs someone keeping the list of raised hands."
+    "⚑ \"We write to you first\" needs someone keeping the list of raised hands.",
+    "⚑ The wishes on the wall and the lines on the flip cards are written by us. They are not quotes.",
+    "⚑ The letter is signed by the team. The 2025 deck was signed by two names. Sign it with a name?",
+    "⚑ The big section words use the poster type that the design docs keep for ODDtheatre. Needs a yes.",
+    "⚑ Nude Project is not in the proof: it sells almost entirely straight to consumers (about €26 million in 2023, no wholesale, no investors). Its company side is co-branded capsules with no figures published.",
+    "⚑ The before and now lines in \"a new era\" are our argument, adapted from the 2025 deck. They are not sourced facts."
   ]
 }

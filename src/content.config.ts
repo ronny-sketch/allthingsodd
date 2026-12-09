@@ -1309,17 +1309,21 @@ const pages = defineCollection({
       }),
       // /school-of-odd/ — the twelve-week programme (2026-12-09), a hidden
       // draft page like /oddtheatre/: `noindex`, out of the nav and sitemap,
-      // shared by link. Facts come from the application the City of Helsinki
-      // approved on 9.12.2026 (HEL 2026-018391). v2: a one-screen offer and a
-      // letter, after buildspace's own pages. `notes` are the open questions
-      // ("⚑"), rendered by DraftNote at the foot of the page.
+      // shared by link. Programme facts come from the application the City of
+      // Helsinki approved on 9.12.2026 (HEL 2026-018391); the voice and the
+      // "new era" argument come from the 2025 School of the ODD deck. `notes`
+      // are the open questions ("⚑"), rendered by DraftNote at the foot.
       z.object({
         _template: z.literal('school-of-odd'),
         seo,
         hero: z.object({
           eyebrow: z.string(),
+          // What a screen reader hears in place of the flipping word.
+          roleLabel: z.string(),
+          // The creative roles the hero flips through, in order.
+          roles: z.array(z.string()),
           title: z.string(),
-          question: z.string(),
+          sub: z.string(),
           facts: z.array(z.string()),
           primaryCta: linkCta,
           secondaryCta: linkCta,
@@ -1335,6 +1339,60 @@ const pages = defineCollection({
             alt: z.string().optional(),
           }),
         ),
+        era: z.object({
+          poster: z.string(),
+          heading: z.string(),
+          before: z.object({ label: z.string(), text: z.string() }),
+          now: z.object({ label: z.string(), text: z.string() }),
+          lines: z.array(z.string()),
+          loud: z.string(),
+        }),
+        // A talent on the front, what a company buys on the back.
+        flip: z.object({
+          poster: z.string(),
+          heading: z.string(),
+          hint: z.string(),
+          frontLabel: z.string(),
+          backLabel: z.string(),
+          cards: z.array(z.object({ role: z.string(), value: z.string(), buyer: z.string() })),
+          note: z.string(),
+        }),
+        // Every figure and case carries its source. An empty list hides its
+        // half of the section; nothing here is ever a placeholder.
+        proof: z.object({
+          poster: z.string(),
+          heading: z.string(),
+          stats: z.array(
+            z.object({
+              value: z.string(),
+              label: z.string(),
+              source: z.string(),
+              href: z.string().url(),
+            }),
+          ),
+          casesHeading: z.string(),
+          cases: z.array(
+            z.object({
+              who: z.string(),
+              role: z.string(),
+              what: z.string(),
+              source: z.string(),
+              href: z.string().url(),
+            }),
+          ),
+          note: z.string(),
+        }),
+        ai: z.object({
+          poster: z.string(),
+          heading: z.string(),
+          lines: z.array(z.string()),
+          does: z.object({ label: z.string(), items: z.array(z.string()) }),
+          you: z.object({ label: z.string(), items: z.array(z.string()) }),
+          evidence: z.array(
+            z.object({ text: z.string(), source: z.string(), href: z.string().url() }),
+          ),
+          loud: z.string(),
+        }),
         letter: z.object({
           blocks: z.array(
             z.object({
@@ -1376,7 +1434,7 @@ const pages = defineCollection({
           items: z.array(faqItem),
           closing: z.string(),
         }),
-        ask: z.object({ title: z.string(), body: z.string(), cta: linkCta }),
+        ask: z.object({ poster: z.string(), body: z.string(), cta: linkCta }),
         notes: z.array(z.string()),
       }),
       // /oddtheatre/ — ODDfest 2027's closing night, a hidden draft page

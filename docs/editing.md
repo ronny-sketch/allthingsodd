@@ -108,19 +108,23 @@ high-level notes:
   the 2026 speakers are read from `oddference.json`, so edit those there.
 - **School of ODD** (`school-of-odd.json`, added 2026-12-09) at
   `/school-of-odd/`: the twelve-week programme, live but hidden (noindex, not
-  in the nav or sitemap), shared by link. Every fact is from the application
-  the City of Helsinki approved on 9.12.2026; change a number only when the
-  plan itself changes. The page is one screen and a letter: `hero.title` and
-  `hero.question` are the one sentence, `hero.facts` the four plain facts
-  under it. `wall` is the wish wall: one first-person line a card, with a
-  real ODD photograph or none (a card with no `image` is set in type alone);
-  the wishes are ours, never quotes, so do not put one on a photograph of a
-  recognisable person. `letter.blocks` are the letter: each line is its own
-  paragraph, `loud` is the one line set large, `more` follows it. `weeks.items`
-  is the row of twelve, in order; `report.card` is the report card and its
-  four pass requirements. `notes` are the open questions, each starting with
-  "⚑" and shown as a "Draft note": delete one when it is answered. The ask is
-  an email link until there is an application form.
+  in the nav or sitemap), shared by link. Programme facts are from the
+  application the City of Helsinki approved on 9.12.2026; change a number only
+  when the plan itself changes. The voice is the 2025 deck's: lowercase, short.
+  The page runs in the order of the pitch. `hero.roles` are the creative roles
+  the first word flips through; `wall` is the wish wall (one first-person line
+  a card, with a real ODD photograph or none). `era` is "why now". `flip.cards`
+  are the cards that turn over: a role on the front, what a company buys on
+  the back; a long role takes a soft hyphen where it may break. `proof.stats`
+  and `proof.cases` must each carry a `source` and an `href` to where the
+  figure was published: no source, no line. `ai` is what AI does and what you
+  do. `letter.blocks` are the letter (each line its own paragraph, `loud` the
+  one line set large). `weeks.items` is the row of twelve; `report.card` the
+  four pass requirements. The wishes and the card lines are ours, never
+  quotes, so none goes on a photograph of a recognisable person. `notes` are
+  the open questions, each starting with "⚑" and shown as a "Draft note":
+  delete one when it is answered. The ask is an email link until there is an
+  application form.
 - **ODDtheatre** (`oddtheatre.json`, added 2026-12-02) at `/oddtheatre/`:
   ODDfest 2027's closing night, live but hidden (noindex, not in the nav or
   sitemap), shared by link. The copy is a draft: every "⚑" in the JSON is

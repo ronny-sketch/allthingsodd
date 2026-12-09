@@ -3,23 +3,23 @@
 // (2026-12-09), the same way as /oddtheatre/: `noindex`, out of the nav and
 // footer, out of the sitemap (astro.config.mjs), shared by link.
 //
-// Every fact comes from the application the City of Helsinki approved on
+// Programme facts come from the application the City of Helsinki approved on
 // 9.12.2026 (HEL 2026-018391). Open questions are `notes` in the JSON ("⚑"),
 // rendered by DraftNote at the foot of the page.
 //
-// v2 (2026-12-09). v1 was the application laid out as a brochure: ten ruled
-// sections, grids and numbered cells. Measured against buildspace's own pages
-// (the 2023 homepage, "we built a school.", the s5 welcome pack), the
-// difference was not colour or type, it was form:
+// v3 (2026-12-09), after two references read properly:
 //
-//   - their whole pitch is one screen: one sentence that ends in a question,
-//     four plain facts, two buttons
-//   - the pictures are the visitor's own wish ("i want to publish a manga"),
-//     not the programme. Here: the wish wall, on real ODD photographs
-//   - the rest is a letter in the first person, one thought a line, with
-//     small headings and one loud line. No grids, no cards
-//   - they hand you an object: the acceptance letter. Here: the report card
-//   - who pays is said out loud, and so is how little is promised
+//   - buildspace's own pages gave the form: the whole offer on one screen, the
+//     visitor's wish as the picture, a first-person letter, an object to leave
+//     with, and saying out loud who pays and how little is promised
+//   - the 2025 School of the ODD deck gave the argument and the voice: "the
+//     world flipped in the past two years", lowercase, short, tall poster
+//     words, "not school, not slush, not your boss's accelerator"
+//
+// The page runs in the order of the pitch: who it is for (a role that keeps
+// flipping), why now (a new era), what a talent is worth to a company (cards
+// that turn over), the proof (sourced figures and cases), what AI is for (the
+// rest), then how the twelve weeks work.
 //
 // The look stays ODD's: Ink and Paper, Forta and Gabarito, pills for actions,
 // heat as the one accent, real photographs, square corners on content.
@@ -28,6 +28,7 @@ import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import FAQList from '../components/sections/FAQList.astro';
 import DraftNote from '../components/primitives/DraftNote.astro';
+import PosterWord from '../components/primitives/PosterWord.astro';
 import Pill from '../components/primitives/Pill.astro';
 import { photographers } from '../components/sections/photo-credits';
 
@@ -56,9 +57,15 @@ const credits = photographers(
       <div class="sow-hero-words">
         <span class="eyebrow">{page.hero.eyebrow}</span>
         <h1 class="sow-title">
-          {page.hero.title}
-          <span class="sow-question">{page.hero.question}</span>
+          <span class="sr-only">{page.hero.roleLabel}: </span>
+          <span class="sow-role" aria-hidden="true">
+            <span data-role-flip data-roles={JSON.stringify(page.hero.roles)}
+              >{page.hero.roles[0]}</span
+            >,
+          </span>
+          <span class="sow-title-rest">{page.hero.title}</span>
         </h1>
+        <p class="sow-sub">{page.hero.sub}</p>
         <ul class="sow-facts" role="list">
           {page.hero.facts.map((fact) => <li>{fact}</li>)}
         </ul>
@@ -105,6 +112,157 @@ const credits = photographers(
     </div>
   </header>
 
+  <!-- Why now. -->
+  <section class="sow-era">
+    <div class="wrap sow-stack">
+      <div class="sow-poster" style={`--pw-chars:${page.era.poster.length}`}>
+        <PosterWord text={page.era.poster} />
+      </div>
+      <h2 class="sow-big reveal">{page.era.heading}</h2>
+      <div class="sow-then-now">
+        {
+          [page.era.before, page.era.now].map((side) => (
+            <div class="reveal">
+              <span class="sow-label">{side.label}</span>
+              <p>{side.text}</p>
+            </div>
+          ))
+        }
+      </div>
+      <div class="sow-lines reveal">
+        {page.era.lines.map((line) => <p>{line}</p>)}
+      </div>
+      <p class="sow-big sow-heat reveal">{page.era.loud}</p>
+    </div>
+  </section>
+
+  <!-- What a talent is worth to a company. -->
+  <section id="flip">
+    <div class="wrap sow-stack">
+      <div class="sow-poster" style={`--pw-chars:${page.flip.poster.length}`}>
+        <PosterWord text={page.flip.poster} />
+      </div>
+      <div class="sow-head">
+        <h2 class="sow-big reveal">{page.flip.heading}</h2>
+        <p class="sow-quiet">{page.flip.hint}</p>
+      </div>
+      <ul class="sow-flips" role="list">
+        {
+          page.flip.cards.map((card) => (
+            <li>
+              <button class="sow-flip" type="button" aria-pressed="false" data-flip-card>
+                <span class="sow-flip-inner">
+                  <span class="sow-face">
+                    <span class="sow-label">{page.flip.frontLabel}</span>
+                    <span class="sow-face-role">{card.role}</span>
+                  </span>
+                  <span class="sow-face sow-face-back theme-light">
+                    <span class="sow-label">{page.flip.backLabel}</span>
+                    <span class="sow-face-value">{card.value}</span>
+                    <span class="sow-face-buyer">{card.buyer}</span>
+                  </span>
+                </span>
+              </button>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="sow-quiet">{page.flip.note}</p>
+    </div>
+  </section>
+
+  <!-- The proof. Hidden until it has sourced figures or cases. -->
+  {
+    (page.proof.stats.length > 0 || page.proof.cases.length > 0) && (
+      <section>
+        <div class="wrap sow-stack">
+          <div class="sow-poster" style={`--pw-chars:${page.proof.poster.length}`}>
+            <PosterWord text={page.proof.poster} />
+          </div>
+          <h2 class="sow-big reveal">{page.proof.heading}</h2>
+          {page.proof.stats.length > 0 && (
+            <ul class="sow-stats" role="list">
+              {page.proof.stats.map((stat) => (
+                <li class="reveal">
+                  <span class="sow-stat-value">{stat.value}</span>
+                  <span class="sow-stat-label">{stat.label}</span>
+                  <a class="sow-source" href={stat.href} target="_blank" rel="noreferrer">
+                    {stat.source}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+          {page.proof.cases.length > 0 && (
+            <>
+              <h3 class="sow-h reveal">{page.proof.casesHeading}</h3>
+              <ul class="sow-cases" role="list">
+                {page.proof.cases.map((item) => (
+                  <li class="reveal">
+                    <div class="sow-case-who">
+                      <span class="sow-case-name">{item.who}</span>
+                      <span class="sow-label">{item.role}</span>
+                    </div>
+                    <div class="sow-case-what">
+                      <p>{item.what}</p>
+                      <a class="sow-source" href={item.href} target="_blank" rel="noreferrer">
+                        {item.source}
+                      </a>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+          {page.proof.note && <p class="sow-quiet">{page.proof.note}</p>}
+        </div>
+      </section>
+    )
+  }
+
+  <!-- What AI is for. -->
+  <section>
+    <div class="wrap sow-stack">
+      <div class="sow-poster" style={`--pw-chars:${page.ai.poster.length}`}>
+        <PosterWord text={page.ai.poster} />
+      </div>
+      <div class="sow-head">
+        <h2 class="sow-big reveal">{page.ai.heading}</h2>
+        <div class="sow-lines">
+          {page.ai.lines.map((line) => <p>{line}</p>)}
+        </div>
+      </div>
+      <div class="sow-split">
+        <div class="reveal">
+          <span class="sow-label">{page.ai.does.label}</span>
+          <ul class="sow-does" role="list">
+            {page.ai.does.items.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+        <div class="reveal">
+          <span class="sow-label">{page.ai.you.label}</span>
+          <ul class="sow-you" role="list">
+            {page.ai.you.items.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+      </div>
+      <ul class="sow-evidence" role="list">
+        {
+          page.ai.evidence.map((item) => (
+            <li class="reveal">
+              <p>{item.text}</p>
+              <a class="sow-source" href={item.href} target="_blank" rel="noreferrer">
+                {item.source}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="sow-big sow-heat reveal">{page.ai.loud}</p>
+    </div>
+  </section>
+
+  <!-- The letter. -->
   <section id="letter">
     <div class="wrap">
       <div class="sow-letter">
@@ -121,7 +279,7 @@ const credits = photographers(
                   <p>{line}</p>
                 ))}
               </div>
-              {i === 1 && (
+              {i === 0 && (
                 <figure class="sow-photo reveal">
                   <Image
                     src={page.letter.photo.image}
@@ -220,13 +378,13 @@ const credits = photographers(
   </section>
 
   <section>
-    <div class="wrap">
-      <div class="sow-letter sow-ask reveal">
-        <h2 class="sow-ask-title">{page.ask.title}</h2>
-        <p>{page.ask.body}</p>
-        <div class="sow-cta">
-          <Pill href={page.ask.cta.href} variant="solid" magnetic>{page.ask.cta.label}</Pill>
-        </div>
+    <div class="wrap sow-stack sow-ask">
+      <h2 class="sow-poster sow-heat" style={`--pw-chars:${page.ask.poster.length}`}>
+        <PosterWord text={page.ask.poster} label={page.ask.poster} />
+      </h2>
+      <p class="sow-ask-body">{page.ask.body}</p>
+      <div class="sow-cta">
+        <Pill href={page.ask.cta.href} variant="solid" magnetic>{page.ask.cta.label}</Pill>
       </div>
     </div>
   </section>
@@ -240,6 +398,8 @@ const credits = photographers(
     </div>
   </section>
 </Layout>
+
+<script src="../scripts/school-of-odd.ts"></script>
 
 <style>
   /* ---------- hero: the whole offer on one screen ---------- */
@@ -258,15 +418,49 @@ const credits = photographers(
     padding-block: var(--space-6);
   }
   .sow-title {
-    max-width: 12ch;
+    display: grid;
+    gap: var(--space-2);
     margin: 0;
-    font: var(--text-hero);
-    letter-spacing: var(--tracking-hero);
     color: var(--color-paper);
   }
-  .sow-question {
+  /* The role turns over like a board. Two lines are kept for it on a phone,
+     where "sound designer" needs both, so nothing below it moves. */
+  .sow-role {
     display: block;
+    min-height: 2lh;
+    font: var(--text-hero);
+    letter-spacing: var(--tracking-hero);
     color: var(--color-heat);
+    hyphens: manual;
+    perspective: 40rem;
+  }
+  .sow-role [data-role-flip] {
+    display: inline-block;
+    transform-origin: 50% 60%;
+    transition:
+      transform var(--duration-fast) ease-in,
+      opacity var(--duration-fast) ease-in;
+  }
+  .sow-role :global(.is-turning) {
+    transform: rotateX(90deg);
+    opacity: 0;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sow-role [data-role-flip] {
+      transition: none;
+    }
+  }
+  .sow-title-rest {
+    max-width: 18ch;
+    font: var(--text-display);
+    letter-spacing: var(--tracking-display);
+    text-wrap: balance;
+  }
+  .sow-sub {
+    max-width: 36ch;
+    margin: 0;
+    font: var(--text-body);
+    color: var(--color-paper-80);
   }
   .sow-facts {
     display: flex;
@@ -399,6 +593,308 @@ const credits = photographers(
     .sow-wish.has-photo figcaption {
       font: var(--text-body);
     }
+    .sow-role {
+      min-height: 1lh;
+      white-space: nowrap;
+    }
+  }
+
+  /* ---------- shared pieces of the pitch sections ---------- */
+  .sow-stack {
+    display: grid;
+    /* minmax(0, …): one long word must not widen the column past the screen. */
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-10);
+  }
+  /* A poster word, tall and narrow like the deck's: the box is as wide as its
+     letters need at this height, so short words do not stretch sideways. */
+  .sow-poster {
+    --pw-h: clamp(4.5rem, 16vw, 12rem);
+    width: min(100%, calc(var(--pw-chars) * 0.42 * var(--pw-h)));
+    margin: 0;
+    color: var(--color-paper);
+  }
+  .sow-heat {
+    color: var(--color-heat);
+  }
+  .sow-head {
+    display: grid;
+    gap: var(--space-3);
+  }
+  .sow-big {
+    max-width: 22ch;
+    margin: 0;
+    font: var(--text-display);
+    letter-spacing: var(--tracking-display);
+    color: var(--color-paper);
+    text-wrap: balance;
+    hyphens: manual;
+    overflow-wrap: break-word;
+  }
+  .sow-big.sow-heat {
+    color: var(--color-heat);
+  }
+  .sow-label {
+    font: var(--text-small);
+    font-weight: 600;
+    letter-spacing: var(--tracking-eyebrow);
+    text-transform: uppercase;
+    color: var(--color-heat);
+  }
+  .sow-lines {
+    display: grid;
+    gap: var(--space-3);
+    max-width: var(--measure-prose);
+  }
+  .sow-lines p,
+  .sow-then-now p {
+    margin: 0;
+    font: var(--text-body);
+    color: var(--color-paper-80);
+  }
+  .sow-quiet {
+    margin: 0;
+    font: var(--text-small);
+    color: var(--color-paper-60);
+  }
+  .sow-h {
+    margin: 0;
+    font: var(--text-heading);
+    letter-spacing: var(--tracking-heading);
+    color: var(--color-paper);
+  }
+
+  /* ---------- a new era ---------- */
+  /* Heat as a wash behind the argument, never a ground. */
+  .sow-era {
+    background: radial-gradient(
+      70% 60% at 85% 0%,
+      color-mix(in srgb, var(--color-heat) 22%, transparent),
+      transparent 70%
+    );
+  }
+  .sow-then-now {
+    display: grid;
+    border-top: 1px solid var(--color-paper-20);
+  }
+  .sow-then-now > div {
+    display: grid;
+    align-content: start;
+    gap: var(--space-3);
+    padding-block: var(--space-6);
+    border-bottom: 1px solid var(--color-paper-20);
+  }
+  .sow-then-now p {
+    max-width: 30ch;
+    font: var(--text-heading);
+    letter-spacing: var(--tracking-heading);
+    color: var(--color-paper);
+  }
+  @media (min-width: 900px) {
+    .sow-then-now {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .sow-then-now > div + div {
+      padding-inline-start: var(--space-10);
+      border-inline-start: 1px solid var(--color-paper-20);
+    }
+    .sow-then-now > div:first-child {
+      padding-inline-end: var(--space-10);
+    }
+  }
+
+  /* ---------- flip it: a talent on the front, its worth on the back ---------- */
+  .sow-flips {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .sow-flip {
+    display: block;
+    width: 100%;
+    aspect-ratio: 5 / 4;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+    perspective: 60rem;
+  }
+  .sow-flip-inner {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform var(--duration-slow) var(--ease-out-expo);
+  }
+  .sow-flip[aria-pressed='true'] .sow-flip-inner {
+    transform: rotateY(180deg);
+  }
+  @media (hover: hover) {
+    .sow-flip:hover .sow-flip-inner {
+      transform: rotateY(180deg);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sow-flip-inner {
+      transition: none;
+    }
+  }
+  .sow-face {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    align-content: space-between;
+    gap: var(--space-3);
+    padding: var(--space-5);
+    border: 1px solid var(--color-paper-20);
+    background: var(--color-bg);
+    color: var(--color-paper);
+    overflow: hidden;
+    backface-visibility: hidden;
+  }
+  .sow-face-back {
+    transform: rotateY(180deg);
+  }
+  .sow-face-role {
+    font: var(--text-heading);
+    letter-spacing: var(--tracking-heading);
+    /* Long roles carry a soft hyphen in the content, so they break where a
+       person would break them. */
+    hyphens: manual;
+  }
+  .sow-face-value {
+    font: var(--text-heading);
+    letter-spacing: var(--tracking-heading);
+    text-wrap: balance;
+  }
+  .sow-face-buyer {
+    font: var(--text-small);
+    color: var(--color-paper-60);
+  }
+
+  /* ---------- the proof ---------- */
+  .sow-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: 0 var(--space-10);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--color-paper-20);
+  }
+  .sow-stats li {
+    display: grid;
+    align-content: start;
+    gap: var(--space-2);
+    padding-block: var(--space-6);
+    border-bottom: 1px solid var(--color-paper-12);
+  }
+  .sow-stat-value {
+    font: var(--text-display);
+    letter-spacing: var(--tracking-display);
+    color: var(--color-heat);
+  }
+  .sow-stat-label,
+  .sow-case-what p {
+    margin: 0;
+    font: var(--text-body);
+    color: var(--color-paper-80);
+  }
+  .sow-source {
+    font: var(--text-small);
+    color: var(--color-paper-60);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .sow-cases {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--color-paper-20);
+  }
+  .sow-cases li {
+    display: grid;
+    gap: var(--space-2) var(--space-10);
+    padding-block: var(--space-5);
+    border-bottom: 1px solid var(--color-paper-12);
+  }
+  @media (min-width: 900px) {
+    .sow-cases li {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+      align-items: baseline;
+    }
+  }
+  .sow-case-who,
+  .sow-case-what {
+    display: grid;
+    gap: var(--space-2);
+  }
+  .sow-case-name {
+    font: var(--text-heading);
+    letter-spacing: var(--tracking-heading);
+    color: var(--color-paper);
+  }
+
+  /* ---------- the rest: what ai does, what you do ---------- */
+  .sow-split {
+    display: grid;
+    gap: var(--space-10);
+  }
+  @media (min-width: 900px) {
+    .sow-split {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .sow-split > div {
+    display: grid;
+    align-content: start;
+    gap: var(--space-4);
+  }
+  .sow-does,
+  .sow-you {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .sow-does li,
+  .sow-you li {
+    padding-block: var(--space-3);
+    border-bottom: 1px solid var(--color-paper-12);
+  }
+  .sow-does li {
+    font: var(--text-body);
+    color: var(--color-paper-60);
+  }
+  .sow-you li {
+    font: var(--text-heading);
+    letter-spacing: var(--tracking-heading);
+    color: var(--color-paper);
+  }
+
+  .sow-evidence {
+    display: grid;
+    gap: var(--space-6);
+    max-width: var(--measure-prose);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .sow-evidence li {
+    display: grid;
+    gap: var(--space-2);
+  }
+  .sow-evidence p {
+    margin: 0;
+    font: var(--text-body);
+    color: var(--color-paper-80);
   }
 
   /* ---------- the letter ---------- */
@@ -415,21 +911,18 @@ const credits = photographers(
     justify-items: start;
     gap: var(--space-3);
   }
-  .sow-block h2,
-  .sow-h {
+  .sow-block h2 {
     margin: 0;
     font: var(--text-heading);
     letter-spacing: var(--tracking-heading);
     color: var(--color-paper);
   }
-  .sow-block p,
-  .sow-ask p {
+  .sow-block p {
     margin: 0;
     font: var(--text-body);
     color: var(--color-paper-80);
   }
-  .sow-block .sow-loud,
-  .sow-ask-title {
+  .sow-block .sow-loud {
     margin: 0;
     padding-block: var(--space-6);
     font: var(--text-display);
@@ -449,8 +942,7 @@ const credits = photographers(
     aspect-ratio: 4 / 3;
     object-fit: cover;
   }
-  .sow-photo figcaption,
-  .sow-quiet {
+  .sow-photo figcaption {
     margin: 0;
     font: var(--text-small);
     color: var(--color-paper-60);
@@ -591,11 +1083,13 @@ const credits = photographers(
   /* ---------- the ask, the notes ---------- */
   .sow-ask {
     justify-items: start;
-    gap: var(--space-4);
+    gap: var(--space-6);
   }
-  .sow-ask-title {
-    padding-block: 0;
-    color: var(--color-heat);
+  .sow-ask-body {
+    max-width: var(--measure-prose);
+    margin: 0;
+    font: var(--text-body);
+    color: var(--color-paper-80);
   }
   .sow-notes {
     gap: var(--space-3);
