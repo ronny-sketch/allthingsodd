@@ -1354,7 +1354,17 @@ const pages = defineCollection({
           hint: z.string(),
           frontLabel: z.string(),
           backLabel: z.string(),
-          cards: z.array(z.object({ role: z.string(), value: z.string(), buyer: z.string() })),
+          // Every card is a real, published job: no source, no card.
+          cards: z.array(
+            z.object({
+              role: z.string(),
+              value: z.string(),
+              buyer: z.string(),
+              source: z.string(),
+              href: z.string().url(),
+            }),
+          ),
+          sourcesLabel: z.string(),
           note: z.string(),
         }),
         // Every figure and case carries its source. An empty list hides its

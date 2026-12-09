@@ -36,7 +36,7 @@
       "href": "mailto:hello@oddfest.co?subject=School%20of%20ODD"
     },
     "secondaryCta": {
-      "label": "See what you're worth",
+      "label": "See what companies bought",
       "href": "#flip"
     },
     "status": "applications open in january 2027. raise your hand now and we write to you first.",
@@ -115,73 +115,70 @@
   },
   "flip": {
     "poster": "flip it.",
-    "heading": "you have a talent. here's what a company calls it.",
-    "hint": "tap a card.",
+    "heading": "a talent on the front. what a company bought on the back.",
+    "hint": "tap a card. every one is a real job.",
     "frontLabel": "you're a",
-    "backLabel": "a company buys",
+    "backLabel": "a company bought",
     "cards": [
       {
-        "role": "sound designer",
-        "value": "a brand you recognise with your eyes closed.",
-        "buyer": "marketing teams"
+        "role": "designer",
+        "value": "a twelve-piece tableware range. meatball plate included.",
+        "buyer": "IKEA, from Gustaf Westman. 2025",
+        "source": "IKEA newsroom",
+        "href": "https://www.ikea.com/global/en/newsroom/collaborations/ikea-and-gustaf-westman-launch-new-collection-250909"
       },
       {
-        "role": "painter",
-        "value": "an office people come back to.",
-        "buyer": "employers and property owners"
+        "role": "3d artist",
+        "value": "a chair that began as one viral render.",
+        "buyer": "Moooi, from Andrés Reisinger. 2021",
+        "source": "Moooi press release",
+        "href": "https://www.moooi.com/en/press/have-you-ever-taken-a-seat-in-30-000-flower-petals"
       },
       {
-        "role": "game designer",
-        "value": "onboarding nobody skips.",
-        "buyer": "HR and learning teams"
+        "role": "streetwear label",
+        "value": "a runway collection made from its own used uniforms.",
+        "buyer": "McDonald's Finland, from VAIN. 2022",
+        "source": "D&AD awards archive",
+        "href": "https://www.dandad.org/work/d-ad-awards-archive/mcdrip"
       },
       {
-        "role": "filmmaker",
-        "value": "a recruiting film that brings real applicants.",
-        "buyer": "HR and employer brand"
+        "role": "illustrator",
+        "value": "two watches that look sketched by hand.",
+        "buyer": "Casio G-SHOCK, from Joshua Vides. 2026",
+        "source": "Hypebeast",
+        "href": "https://hypebeast.com/2026/3/casio-g-shock-joshua-vides-watch-dw5600-dw6900-collaboration-release-info"
       },
       {
-        "role": "illus­trator",
-        "value": "a manual nobody has to read twice.",
-        "buyer": "product and service teams"
+        "role": "spatial designer",
+        "value": "the interior of its helsinki flagship store.",
+        "buyer": "Kalevala, from Yatofu. 2025",
+        "source": "Dezeen",
+        "href": "https://www.dezeen.com/2025/03/28/kalevala-helsinki-yatofu-jewellery-store/"
       },
       {
-        "role": "musician",
-        "value": "a hold tune nobody hangs up on.",
-        "buyer": "customer service"
+        "role": "textile designer",
+        "value": "its first clothing line: eleven pieces of garden-wear.",
+        "buyer": "Fiskars, from Maria Korkeila. 2020",
+        "source": "Wallpaper",
+        "href": "https://www.wallpaper.com/fashion/fiskars-maria-korkeila-capsule-collection"
       },
       {
-        "role": "architect",
-        "value": "a shop people stay in.",
-        "buyer": "retail and hospitality"
+        "role": "ceramicist",
+        "value": "the plates its menu is served on.",
+        "buyer": "Restaurant Ask, Helsinki, from Studio Kaksikko",
+        "source": "Aalto University",
+        "href": "https://aalto.fi/en/news/high-end-restaurants-invest-in-tableware"
       },
       {
-        "role": "photo­grapher",
-        "value": "an annual report people open.",
-        "buyer": "communications"
-      },
-      {
-        "role": "writer",
-        "value": "a company that sounds like one person.",
-        "buyer": "founders and brand teams"
-      },
-      {
-        "role": "choreo­grapher",
-        "value": "a leadership day people feel in their legs.",
-        "buyer": "management teams"
-      },
-      {
-        "role": "event producer",
-        "value": "a customer day people still mention in march.",
-        "buyer": "sales and marketing"
-      },
-      {
-        "role": "set designer",
-        "value": "a trade-fair stand people walk into.",
-        "buyer": "sales teams"
+        "role": "artist",
+        "value": "a textile and wallcovering collection in his colours.",
+        "buyer": "Momentum, from Yinka Ilori. 2024",
+        "source": "STIRworld",
+        "href": "https://www.stirworld.com/see-lifestyle-yinka-ilori-x-momentums-textiles-collection-is-a-testament-to-the-power-of-happiness"
       }
     ],
-    "note": "these are examples, written by us. in the school you find your own, by asking real customers."
+    "sourcesLabel": "sources",
+    "note": "no card for your craft yet? that's what the twelve weeks are for."
   },
   "proof": {
     "poster": "the proof.",
@@ -212,7 +209,7 @@
         "href": "https://www.cupore.fi/wp-content/uploads/2024/04/Cupore_Barometri23.pdf"
       }
     ],
-    "casesHeading": "three from finland.",
+    "casesHeading": "and at scale, three from finland.",
     "cases": [
       {
         "who": "Marimekko",
@@ -448,10 +445,13 @@
     "⚑ The city's credit wording and logo rules are not checked.",
     "⚑ The plan asks every finisher for one outside test, yet targets 20–25 tests for 45–50 finishers.",
     "⚑ \"We write to you first\" needs someone keeping the list of raised hands.",
-    "⚑ The wishes on the wall and the lines on the flip cards are written by us. They are not quotes.",
     "⚑ The letter is signed by the team. The 2025 deck was signed by two names. Sign it with a name?",
     "⚑ The big section words use the poster type that the design docs keep for ODDtheatre. Needs a yes.",
     "⚑ Nude Project is not in the proof: it sells almost entirely straight to consumers (about €26 million in 2023, no wholesale, no investors). Its company side is co-branded capsules with no figures published.",
-    "⚑ The before and now lines in \"a new era\" are our argument, adapted from the 2025 deck. They are not sourced facts."
+    "⚑ The before and now lines in \"a new era\" are our argument, adapted from the 2025 deck. They are not sourced facts.",
+    "⚑ The wishes on the wall are written by us. They are not quotes.",
+    "⚑ The sound card is missing: Wolt's notification sounds by Tuomas Ahva (AP Sound) rest on his own site only. Confirm with Wolt, then add it.",
+    "⚑ No confirmed fresh case yet for a photographer, game designer, filmmaker, musician, writer or choreographer.",
+    "⚑ The cards name real people and companies from published sources. Nobody has been asked. Ask before the page is public."
   ]
 }
