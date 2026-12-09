@@ -1,303 +1,269 @@
 {
   "_template": "school-of-odd",
   "seo": {
-    "title": "School of ODD — Twelve weeks, real customers | All Things ODD",
-    "description": "A twelve-week programme in Helsinki where creative professionals turn what they are good at into something a company can buy. Two groups of about 30 in 2027.",
+    "title": "School of ODD — Twelve weeks to sell what you're good at | All Things ODD",
+    "description": "Twelve weeks in Helsinki for creative professionals who want companies to buy what they are good at. Real customers, a small group and a room at ODDspace. Two groups in 2027.",
     "ogImage": "/og/oddspace.jpg"
   },
-  "railLeft": [
-    {
-      "kind": "logo"
-    },
-    {
-      "kind": "word",
-      "text": "School of ODD"
-    },
-    {
-      "kind": "meta",
-      "text": "Twelve weeks"
-    }
-  ],
-  "railRight": [
-    {
-      "kind": "meta",
-      "text": "Helsinki"
-    },
-    {
-      "kind": "word",
-      "text": "Real customers"
-    },
-    {
-      "kind": "meta",
-      "text": "2027"
-    }
-  ],
   "hero": {
-    "eyebrow": "School of ODD · Helsinki · 2027",
-    "title": "School of ODD",
-    "lede": "Twelve weeks to turn what you are good at into something a company can buy.",
-    "sub": "You don't study selling here. You do it, with real customers, a small group and a room in Vallila.",
-    "meta": "Two groups of about 30 at ODDspace, Vallila",
-    "metaFlag": "⚑ Applications are planned to open in January 2027. The day is not set.",
+    "eyebrow": "School of ODD",
+    "title": "Twelve weeks to finally sell what you're good at.",
+    "question": "You in?",
+    "facts": ["ODDspace, Helsinki", "twelve weeks", "about 30 people", "spring 2027"],
     "primaryCta": {
-      "label": "Send us three lines",
+      "label": "Raise your hand",
       "href": "mailto:hello@oddfest.co?subject=School%20of%20ODD"
     },
     "secondaryCta": {
-      "label": "See the twelve weeks",
-      "href": "#weeks"
+      "label": "Read the letter",
+      "href": "#letter"
     },
-    "image": "../../assets/oddspace/gallery-circle.jpg",
-    "alt": "A large circle of people seated on sofas and chairs in the Gallery at ODDspace",
-    "caption": "ODDspace, Vallila, 2026. School of ODD's home. The first group starts in 2027, so there is no photograph of it yet."
+    "status": "Applications open in January 2027. Raise your hand now and we write to you first.",
+    "backer": "Backed by the City of Helsinki"
   },
-  "marquee": [
-    "Twelve weeks",
-    "One result a week",
-    "Real customers",
-    "Six customer conversations",
-    "One price test",
-    "An offer a company can buy",
-    "Groups of four to six",
-    "Demo Day",
-    "ODDspace, Vallila"
+  "wall": [
+    {
+      "wish": "I want a company to sound like itself.",
+      "image": "../../assets/oddstudio/microphone-detail.jpg",
+      "alt": "A pop filter and coiled cables on a microphone stand in ODDstudio"
+    },
+    {
+      "wish": "I want to know what to charge."
+    },
+    {
+      "wish": "I want to stop quoting by the day.",
+      "image": "../../assets/oddspace/mona-reckless-shoot-crew.jpg",
+      "alt": "A film crew with a camera and lights, seen from behind, in the Gallery at ODDspace"
+    },
+    {
+      "wish": "I want one client who comes back.",
+      "image": "../../assets/oddstudio/resonator-guitar.jpg",
+      "alt": "The steel body of a resonator guitar, in black and white"
+    },
+    {
+      "wish": "I want to say my price without apologising."
+    },
+    {
+      "wish": "I want to be a supplier, not a favour.",
+      "image": "../../assets/oddspace/opening-mural-painting.jpg",
+      "alt": "An artist in a hooded top painting a black-ink mural on a white wall"
+    },
+    {
+      "wish": "I want offices to feel like my installations.",
+      "image": "../../assets/oddspace/imagine-cables-candles.jpg",
+      "alt": "A plant, candles and blue-lit cables on the Gallery floor"
+    },
+    {
+      "wish": "I want a bank to hire a game designer."
+    },
+    {
+      "wish": "I want to sell rhythm to people in meetings.",
+      "image": "../../assets/oddstudio/electronic-drums.jpg",
+      "alt": "An electronic drum kit in front of blue curtains in ODDstudio"
+    },
+    {
+      "wish": "I want my dinners to be a company's best meeting.",
+      "image": "../../assets/oddspace/shared-table-food.jpg",
+      "alt": "A shared table of small bowls of food, hands reaching in"
+    },
+    {
+      "wish": "I want to stop explaining what I do."
+    },
+    {
+      "wish": "I want to design the room, not decorate it.",
+      "image": "../../assets/oddspace/studio-desks.jpg",
+      "alt": "Desks and a painted wall in a studio room at ODDspace"
+    }
   ],
-  "what": {
-    "eyebrow": "What this is",
-    "headline": "Good work gets sold one gig at a time.",
-    "body": "The problem runs both ways. A creative professional often finds it hard to describe the work as a customer's problem and what solving it is worth. A company does not always know where creative skill would help. So creative work gets sold as one-off jobs, not as something that can be bought again and grow.\n\nSchool of ODD works on that in practice: customer conversations, price tests, offers and sales. You bring a skill and a rough idea of who might pay for it. For twelve weeks you work on it with the people who would buy it.",
-    "nots": [
+  "letter": {
+    "blocks": [
       {
-        "number": "01",
-        "title": "Not a course.",
-        "body": "There is no syllabus to sit through. You pick up pricing, contracts and selling when your own offer needs them."
+        "heading": "Hi.",
+        "lines": [
+          "We're ODD. We run a festival, a conference and a building in Vallila.",
+          "Now we're starting a school.",
+          "It might be the most useful thing we've done (yet)."
+        ]
       },
       {
-        "number": "02",
-        "title": "Not an idea contest.",
-        "body": "An idea with no craft behind it is not enough. A craft with only a rough idea of the buyer is a fine place to start."
+        "lines": [
+          "You're good at something. Sound, film, spaces, games, stories, nights people remember.",
+          "Companies need exactly that. Most of them don't know it yet, and you don't quite know how to tell them.",
+          "So good work gets sold one gig at a time, to people who already know you.",
+          "We'd like to fix that with you."
+        ]
       },
       {
-        "number": "03",
-        "title": "Not a promise.",
-        "body": "Nobody can promise you customers. You get a method, a group, tools and people on the buying side to test with. The selling is yours."
+        "heading": "How it works.",
+        "lines": [
+          "It's pretty simple.",
+          "For twelve weeks you work on one thing: an offer a company can buy.",
+          "Each week has one job. Talk to three customers. Name a price. Test it on a real one. Send the quote.",
+          "Twice a week you meet. Once to work together at ODDspace, once with someone who knows the thing you're stuck on. Pricing before you name a price. Contracts before you sign one.",
+          "In between you do the real work: you call people.",
+          "You sit in a group of four to six. About thirty of you in all."
+        ],
+        "loud": "We're not promising you customers.",
+        "more": [
+          "This isn't a course on entrepreneurship. You learn pricing when you have a price to name.",
+          "What we can promise: a room, a small group and people who know pricing and contracts when you need them.",
+          "We're asking companies to come and tell you the truth.",
+          "That's it. The selling is yours."
+        ]
+      },
+      {
+        "heading": "The goal.",
+        "lines": [
+          "Maybe you design spaces. Ideally an employer pays you to fix how their office feels.",
+          "Maybe you make games. Ideally an HR team buys the way you teach.",
+          "Maybe you score films. Ideally a brand pays you to sound like itself, twice.",
+          "By week twelve you've talked to at least six customers, tested your offer on a real one and asked someone for a decision.",
+          "Some of you will have been paid. We're aiming for ten to fifteen paid results from the first sixty people, and we'd rather you knew that now."
+        ]
+      },
+      {
+        "heading": "Oh, and who's behind it.",
+        "lines": [
+          "The City of Helsinki is backing the first year.",
+          "We take no share of your business or your ideas. What you build is yours.",
+          "Two groups in 2027, spring and autumn, about thirty people each.",
+          "What it costs you isn't decided yet. You'll know before you apply."
+        ]
       }
-    ]
+    ],
+    "photo": {
+      "image": "../../assets/oddspace/gallery-circle.jpg",
+      "alt": "A large circle of people seated on sofas and chairs in the Gallery at ODDspace",
+      "caption": "ODDspace, 2026. The school's home. The first group starts in 2027, so there's no photograph of it yet."
+    },
+    "signoff": "Stay ODD.",
+    "signature": "The ODD team"
   },
   "weeks": {
-    "eyebrow": "The twelve weeks",
-    "headline": "One result a week.",
-    "body": "Each week starts with one commercial goal and ends with something you can point at.",
+    "heading": "Twelve weeks. One job a week.",
+    "hint": "Swipe through them.",
     "unit": "Week",
     "items": [
-      "A guess at the value you create for a customer.",
-      "One customer group, and the problem it has.",
-      "At least three customer conversations, written down.",
-      "A sharper problem, customer and reason to pick you.",
-      "An offer a customer can buy.",
-      "A price, tested with a real customer.",
-      "A demo, prototype or other test a customer can judge.",
-      "Live contacts and leads you are following up.",
-      "A quote: the scope, the delivery and why it pays.",
-      "A documented attempt to take one customer to a decision, a pilot or a deal.",
-      "An honest look at whether it can be repeated or grown.",
-      "Sales material and a clear next step."
+      "Guess what a customer gets out of you.",
+      "Pick one kind of customer. Name their problem.",
+      "Talk to three of them. Write it down.",
+      "Sharpen it: the problem, the customer, why you.",
+      "Make an offer someone can buy.",
+      "Name a price. Test it on a real customer.",
+      "Show a demo or a prototype they can judge.",
+      "Chase the leads that answered.",
+      "Write the quote: scope, delivery, margin.",
+      "Ask one customer for a decision.",
+      "Check whether it can be done twice.",
+      "Pack your sales material. Write the next step."
     ]
   },
-  "pass": {
-    "eyebrow": "The pass mark",
-    "headline": "Turning up is not enough.",
-    "body": "We look at where you are three times.",
-    "checks": [
-      {
-        "number": "01",
-        "title": "First check",
-        "body": "At least three customer conversations written down, and a problem or an offer that got sharper because of them."
-      },
-      {
-        "number": "02",
-        "title": "Second check",
-        "body": "A clear offer for companies, and at least one price, demo, prototype or other test with a real customer."
-      },
-      {
-        "number": "03",
-        "title": "To pass",
-        "body": "At least six documented customer conversations, a defined offer, one test with someone outside the programme and a written next commercial step."
-      }
+  "report": {
+    "heading": "What you leave with.",
+    "lines": [
+      "Turning up isn't enough. To pass you need all four.",
+      "The ones who get furthest present at Demo Day, in front of companies. Evidence gets you on stage, not charm."
     ],
-    "note": "Those who get furthest present at Demo Day, in front of companies. Places go on evidence from customers and sales, not on who tells the best story."
-  },
-  "week": {
-    "eyebrow": "A week",
-    "headline": "How a week goes.",
-    "cards": [
-      {
-        "number": "01",
-        "title": "Work together at ODDspace",
-        "body": "One shared working session a week in Vallila. What you agreed, what you did, what customers taught you and what changes next."
-      },
-      {
-        "number": "02",
-        "title": "One session on what you need now",
-        "body": "An expert or teaching session, timed to where the group is: pricing before the price test, contracts before the pilot. Sales, money, IP, technology and AI when they are needed."
-      },
-      {
-        "number": "03",
-        "title": "Your group of four to six",
-        "body": "The same small group for all twelve weeks. You see each other's week, every week."
-      },
-      {
-        "number": "04",
-        "title": "Your own customer work",
-        "body": "Between sessions you talk to customers, contact buyers, send offers and test prices. The week ends with a short note: what you did, what you learned, what is next."
-      }
-    ],
-    "toolbox": "The ODD Toolbox can include templates for offers, pricing and customer interviews, software, time with experts, and the working and meeting rooms at ODDspace. It is there for your next concrete problem. It does not come with customers."
-  },
-  "breakPhoto": {
-    "image": "../../assets/oddspace/toivon-illat-tables.jpg",
-    "alt": "People in conversation around low tables and sofas at ODDspace"
-  },
-  "who": {
-    "eyebrow": "Who can apply",
-    "headline": "You already know your craft.",
-    "body": "Solo professionals, pairs, small teams and micro-companies in culture and the creative fields. You do not need a finished company, a degree or any history with ODD.\n\nWhat counts is real professional skill, a believable way it could be worth something to a company, and the will to go and talk to customers. A team names one person who commits to all twelve weeks.\n\nThe programme runs in Finnish and English. Most participants will come from Helsinki, Espoo, Vantaa and Kauniainen."
-  },
-  "calendar": {
-    "eyebrow": "2027",
-    "headline": "The year, as planned.",
-    "items": [
-      {
-        "when": "Jan–Feb",
-        "title": "Applications open.",
-        "body": "We pick about 30 people and gather the experts and tools.",
-        "flag": "⚑ Opening and closing days not set"
-      },
-      {
-        "when": "Feb–May",
-        "title": "The spring group.",
-        "body": "About 30 people, twelve weeks. Demo Day in front of the companies at ODDference.",
-        "flag": "⚑ The plan says Demo Day in May. ODDference is 22–23 April 2027. One of them has to move."
-      },
-      {
-        "when": "Jun–Jul",
-        "title": "We fix what did not work.",
-        "body": "We go through what happened in spring and change the programme. A light online pre-programme gets built for autumn applicants."
-      },
-      {
-        "when": "Aug–Nov",
-        "title": "The autumn group.",
-        "body": "Applications and the online pre-programme open in August. About 30 people, September to November. Demo Day in November.",
-        "flag": "⚑ The form of the November Demo Day is not confirmed"
-      },
-      {
-        "when": "Dec",
-        "title": "We count.",
-        "body": "The results from both groups are put together and the paid ones are verified."
-      }
-    ]
+    "card": {
+      "title": "School of ODD",
+      "term": "Spring 2027",
+      "nameLabel": "Name",
+      "name": "Yours, here",
+      "rows": [
+        {
+          "label": "Customer conversations, written down",
+          "value": "6+"
+        },
+        {
+          "label": "An offer a company can buy",
+          "value": "1"
+        },
+        {
+          "label": "Tested on someone outside",
+          "value": "1"
+        },
+        {
+          "label": "Next commercial step",
+          "value": "Written"
+        }
+      ],
+      "stamp": "Passed"
+    }
   },
   "companies": {
-    "eyebrow": "For companies",
-    "headline": "Meet them before you buy.",
-    "body": "Every participant needs people on the buying side: companies, agencies, institutions and public organisations. You can be an interview partner, give feedback on an offer, take part as an expert, test something, or come to Demo Day and see who got furthest.\n\nThere is no commitment to buy. If something fits, you take it to a pilot.",
+    "heading": "Are you a company?",
+    "lines": [
+      "You're the other half of the school.",
+      "Come and be the customer. Talk to someone building an offer, tell them what you'd need, test it if it fits.",
+      "No commitment to buy. If something's good, take it to a pilot."
+    ],
     "cta": {
-      "label": "Put your company forward",
+      "label": "Be a customer",
       "href": "mailto:hello@oddfest.co?subject=School%20of%20ODD%2C%20from%20a%20company"
     }
   },
-  "targets": {
-    "eyebrow": "What we are aiming for",
-    "headline": "Targets, not promises.",
-    "items": [
-      {
-        "value": "150–200",
-        "label": "applications"
-      },
-      {
-        "value": "About 60",
-        "label": "participants, in two groups of about 30"
-      },
-      {
-        "value": "300+",
-        "label": "documented customer conversations"
-      },
-      {
-        "value": "20–25",
-        "label": "tests with a customer outside the programme"
-      },
-      {
-        "value": "10–15",
-        "label": "verified paid results: a pilot, a commission, a signed contract or a first sale"
-      },
-      {
-        "value": "4–6",
-        "label": "new companies, in 2027 or the year after"
-      }
-    ],
-    "note": "After the first year we will know how many people get from a conversation to a test to paid work, where it usually stalls and what the results cost.",
-    "flag": "⚑ The plan asks every finisher for one outside test, yet targets 20–25 tests for 45–50 finishers. The two need squaring."
-  },
   "faq": {
-    "eyebrow": "Questions",
-    "headline": "Before you write to us.",
+    "heading": "Questions.",
     "items": [
       {
-        "question": "What does it cost?",
-        "answer": "Not confirmed yet."
+        "question": "Is it free?",
+        "answer": "We haven't decided. You'll know before you apply."
       },
       {
         "question": "Do I need a company?",
-        "answer": "No. You can apply as one person, a pair, a small team or a micro-company. A team names one person who commits to the whole programme."
+        "answer": "No. One person, a pair, a small team or a micro-company. A team picks one person who's in for all twelve weeks."
       },
       {
-        "question": "I only have an idea. Is that enough?",
-        "answer": "No. An idea with no professional skill behind it is not enough. A skill with only a rough idea of the buyer is fine."
+        "question": "I only have an idea.",
+        "answer": "Then it's too early. A skill with a rough idea of who'd pay is enough. An idea with no craft behind it isn't."
       },
       {
-        "question": "How much time does it take?",
-        "answer": "Two sessions a week for twelve weeks, plus your own customer and sales work in between. The days are not set yet."
+        "question": "How much time?",
+        "answer": "Two meetings a week, plus your own customer work in between. The days aren't set."
       },
       {
-        "question": "Where is it?",
-        "answer": "At ODDspace, Teollisuuskatu 9D, Vallila, Helsinki."
+        "question": "Where?",
+        "answer": "ODDspace, Teollisuuskatu 9D, Vallila, Helsinki."
       },
       {
         "question": "Which language?",
         "answer": "Finnish and English."
       },
       {
-        "question": "What happens after the twelve weeks?",
-        "answer": "You leave with sales material and a written next commercial step, and both are yours. We ask for your sales figures again after six and twelve months."
+        "question": "Do you take a share?",
+        "answer": "No. Nothing of your business, nothing of your ideas."
       },
       {
-        "question": "Does ODD take a share of my business?",
-        "answer": "No. New Nordic Way takes no stake in your business or your intellectual property. What you build in the programme stays yours."
+        "question": "What do I have to hand in?",
+        "answer": "A short note every week: what you did, what customers taught you, what's next. Paid results are checked against a contract, an order or an invoice. We ask for your sales figures again after six and twelve months."
       },
       {
-        "question": "What do I have to report?",
-        "answer": "A short note every week: what you did, what customers taught you and what is next. Paid results are verified with a contract, an order or an invoice."
-      },
-      {
-        "question": "Will you publish my work?",
-        "answer": "Only if you say yes. Some participants' progress is documented in writing and on video. It is voluntary, it needs your customer's consent too, and it never affects whether you pass or get to Demo Day."
+        "question": "Will you film me?",
+        "answer": "Only if you say yes. It never affects whether you pass or get to Demo Day."
       },
       {
         "question": "Who runs it?",
-        "answer": "New Nordic Way rf, the Helsinki non-profit behind ODDfest, ODDference and ODDspace. A programme lead runs the weeks. Their name will be here when it is confirmed."
+        "answer": "New Nordic Way rf, the non-profit behind ODDfest, ODDference and ODDspace."
       }
-    ]
-  },
-  "funder": {
-    "text": "School of ODD is supported by the City of Helsinki.",
-    "flag": "⚑ The fund's English name and the city's credit and logo rules are not checked"
+    ],
+    "closing": "That's all we know so far."
   },
   "ask": {
-    "headline": "Tell us what you would sell.",
-    "body": "Applications are planned for January 2027. Until then, write to us: who you are, what you are good at and who you think would pay for it. Three lines is enough. We will tell you the day applications open.",
+    "title": "You in?",
+    "body": "Send us three lines: who you are, what you're good at and who you think would pay for it. We write to you first when applications open.",
     "cta": {
-      "label": "Send us three lines",
+      "label": "Raise your hand",
       "href": "mailto:hello@oddfest.co?subject=School%20of%20ODD"
     }
-  }
+  },
+  "notes": [
+    "⚑ The day applications open is not set. The plan says January 2027.",
+    "⚑ Spring Demo Day: the plan says May at ODDference, but ODDference is 22–23 April 2027.",
+    "⚑ The price for participants is not decided.",
+    "⚑ The city's credit wording and logo rules are not checked.",
+    "⚑ The letter is signed by the team. Sign it with a name?",
+    "⚑ The wishes on the cards are written by us. They are not quotes.",
+    "⚑ The plan asks every finisher for one outside test, yet targets 20–25 tests for 45–50 finishers.",
+    "⚑ \"We write to you first\" needs someone keeping the list of raised hands."
+  ]
 }
