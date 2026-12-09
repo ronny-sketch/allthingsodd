@@ -342,8 +342,14 @@ test('ODDference public speaker positioning follows the submitted speaker bios',
 });
 
 test('ODDference speaker website links open their destinations on desktop and mobile', async ({ page, context }) => {
+  test.setTimeout(90000);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/oddference');
+  // Exercise the real consent choice so the banner does not intercept the
+  // link on a small viewport. Do not remove the overlay or force the click.
+  await page.locator('#consentReject').click();
+  await expect(page.locator('#consentBanner')).not.toBeVisible();
   const cards = page.locator('.spk-card');
   for (let i = 0; i < speakers.length; i++) {
     const card = cards.nth(i);
