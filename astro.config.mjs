@@ -36,7 +36,8 @@ export default defineConfig({
       // link from any page, shared by URL only. /oddference/speakers/ the same
       // way (2026-11-25): the speakers' own page, shared with them by link.
       // /oddtheatre/ the same way (2026-12-02): ODDfest 2027's closing night, a
-      // live-but-hidden draft shared by link.
+      // live-but-hidden draft shared by link. /school-of-odd/ the same way
+      // (2026-12-09): the twelve-week programme, before applications open.
       // /membership/ is a redirect stub (src/pages/membership.astro), not a page.
       // Exact pathname match: endsWith('/membership/') would also drop
       // /oddspace/membership/.
@@ -49,6 +50,7 @@ export default defineConfig({
           '/membership/',
           '/oddference/speakers/',
           '/oddtheatre/',
+          '/school-of-odd/',
         ].includes(new URL(page).pathname),
     }),
   ],

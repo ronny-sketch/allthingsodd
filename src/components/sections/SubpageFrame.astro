@@ -18,13 +18,14 @@
 // harmless, not a broken state.
 import SubpageRail from './SubpageRail.astro';
 import SubpageTicker from './SubpageTicker.astro';
+import type { SubpageSlug } from './subpage-logo';
 
 interface RailItem {
   kind: 'logo' | 'word' | 'meta';
   text?: string;
 }
 interface Props {
-  slug: 'oddfest' | 'oddference' | 'oddagency' | 'oddspace' | 'oddstudio';
+  slug: SubpageSlug;
   railLeft: RailItem[];
   railRight: RailItem[];
 }

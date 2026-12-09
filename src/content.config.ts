@@ -1307,6 +1307,90 @@ const pages = defineCollection({
           general: z.object({ label: z.string(), email: z.string() }),
         }),
       }),
+      // /school-of-odd/ — the twelve-week programme (2026-12-09), a hidden
+      // draft page like /oddtheatre/: `noindex`, out of the nav and sitemap,
+      // shared by link. Facts come from the application the City of Helsinki
+      // approved on 9.12.2026 (HEL 2026-018391). "⚑" strings are open
+      // questions, rendered by DraftNote.
+      z.object({
+        _template: z.literal('school-of-odd'),
+        seo,
+        railLeft: z.array(railItem),
+        railRight: z.array(railItem),
+        hero: z.object({
+          eyebrow: z.string(),
+          title: z.string(),
+          lede: z.string(),
+          sub: z.string(),
+          meta: z.string(),
+          metaFlag: z.string(),
+          primaryCta: linkCta,
+          secondaryCta: linkCta,
+          image: image(),
+          alt: z.string(),
+          caption: z.string(),
+        }),
+        marquee: z.array(z.string()),
+        what: z.object({
+          eyebrow: z.string(),
+          headline: z.string(),
+          body: z.string(),
+          nots: z.array(featureCard),
+        }),
+        weeks: z.object({
+          eyebrow: z.string(),
+          headline: z.string(),
+          body: z.string(),
+          unit: z.string(),
+          items: z.array(z.string()),
+        }),
+        pass: z.object({
+          eyebrow: z.string(),
+          headline: z.string(),
+          body: z.string(),
+          checks: z.array(featureCard),
+          note: z.string(),
+        }),
+        week: z.object({
+          eyebrow: z.string(),
+          headline: z.string(),
+          cards: z.array(featureCard),
+          toolbox: z.string(),
+        }),
+        breakPhoto: z.object({ image: image(), alt: z.string() }),
+        who: z.object({ eyebrow: z.string(), headline: z.string(), body: z.string() }),
+        calendar: z.object({
+          eyebrow: z.string(),
+          headline: z.string(),
+          items: z.array(
+            z.object({
+              when: z.string(),
+              title: z.string(),
+              body: z.string(),
+              flag: z.string().optional(),
+            }),
+          ),
+        }),
+        companies: z.object({
+          eyebrow: z.string(),
+          headline: z.string(),
+          body: z.string(),
+          cta: linkCta,
+        }),
+        targets: z.object({
+          eyebrow: z.string(),
+          headline: z.string(),
+          items: z.array(z.object({ value: z.string(), label: z.string() })),
+          note: z.string(),
+        }),
+        faq: z.object({
+          eyebrow: z.string(),
+          headline: z.string(),
+          items: z.array(faqItem),
+        }),
+        funder: z.object({ text: z.string(), flag: z.string() }),
+        ask: z.object({ headline: z.string(), body: z.string(), cta: linkCta }),
+      }),
       // /oddtheatre/ — ODDfest 2027's closing night, a hidden draft page
       // (2026-12-02): `noindex`, out of the nav and out of the sitemap, shared
       // by link. Copy is the 2.12 brief verbatim; every "⚑" in it is a draft

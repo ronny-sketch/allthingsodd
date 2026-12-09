@@ -23,7 +23,8 @@ import oddferenceWordmark from '../../assets/logos/oddference-wordmark.svg';
 import oddspaceWordmark from '../../assets/logos/oddspace-wordmark.svg';
 import oddMark from '../../assets/logos/odd-mark.svg';
 
-export type SubpageSlug = 'oddfest' | 'oddference' | 'oddagency' | 'oddspace' | 'oddstudio';
+export type SubpageSlug =
+  'oddfest' | 'oddference' | 'oddagency' | 'oddspace' | 'oddstudio' | 'school-of-odd';
 
 export const LOGO_ASSET_WIDTH = 360;
 
