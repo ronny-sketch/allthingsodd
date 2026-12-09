@@ -298,6 +298,20 @@ test('ODDference speakers have public relevance hooks and mobile-readable biogra
   ).toBe('none');
 });
 
+test('ODDference restores the 2026 organisation logos directly after past speakers', async ({
+  page,
+}) => {
+  await page.goto('/oddference');
+  const wall = page.locator('.oddc-past-sub + .logo-strip-section');
+  await expect(wall).toHaveCount(1);
+  await expect(wall.getByRole('heading', { name: oddference.speakerOrganisations.title })).toBeVisible();
+  const logos = wall.locator('.logo-strip-row img');
+  await expect(logos).toHaveCount(oddference.speakerOrganisations.items.length);
+  for (const [index, item] of oddference.speakerOrganisations.items.entries()) {
+    await expect(logos.nth(index)).toHaveAttribute('alt', item.name);
+  }
+});
+
 test('ODDference archive photos are monochrome and outdated ticket copy is removed', async ({
   page,
 }) => {

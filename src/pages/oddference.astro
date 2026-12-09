@@ -52,6 +52,7 @@ import SectionIntro from '../components/sections/SectionIntro.astro';
 import FeatureGrid from '../components/sections/FeatureGrid.astro';
 import PricingGrid from '../components/sections/PricingGrid.astro';
 import FAQList from '../components/sections/FAQList.astro';
+import LogoStrip from '../components/sections/LogoStrip.astro';
 import Pill from '../components/primitives/Pill.astro';
 import oddferenceWordmark from '../assets/logos/oddference-wordmark.svg';
 import experienceDance from '../assets/oddfest-2026/aerial-duo.jpg';
@@ -335,6 +336,19 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
             </div>
           </div>
         </section>
+      )
+    }
+
+    {
+      /* Historical organisations represented by the 2026 speakers, not sponsors. */
+      page.speakerOrganisations && (
+        <LogoStrip
+          eyebrow={page.speakerOrganisations.eyebrow}
+          title={page.speakerOrganisations.title}
+          items={page.speakerOrganisations.items}
+          size="large"
+          compact
+        />
       )
     }
 
