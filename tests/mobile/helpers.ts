@@ -20,6 +20,8 @@ export const ROUTES = [
   '/impact-report-2026',
   '/oddtheatre',
   '/school-of-odd',
+  '/school-of-odd/companies',
+  '/school-of-odd/welcome',
   '/tickets',
   '/tickets/checkout',
 ];

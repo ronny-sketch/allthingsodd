@@ -429,6 +429,10 @@
     "cta": {
       "label": "Be a customer",
       "href": "mailto:hello@oddfest.co?subject=School%20of%20ODD%2C%20from%20a%20company"
+    },
+    "more": {
+      "label": "How it works for companies",
+      "href": "/school-of-odd/companies/"
     }
   },
   "faq": {

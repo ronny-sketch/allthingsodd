@@ -1448,6 +1448,7 @@ const pages = defineCollection({
           heading: z.string(),
           lines: z.array(z.string()),
           cta: linkCta,
+          more: linkCta,
         }),
         faq: z.object({
           heading: z.string(),
@@ -1455,6 +1456,37 @@ const pages = defineCollection({
           closing: z.string(),
         }),
         ask: z.object({ poster: z.string(), body: z.string(), cta: linkCta }),
+        notes: z.array(z.string()),
+      }),
+      // /school-of-odd/companies/ and /school-of-odd/welcome/ (2026-12-10):
+      // two hidden draft pages beside the school's own, on one shape
+      // (SchoolSubpage.astro): a poster word, a lead, an optional letter,
+      // then sections of lines, numbered steps or labelled rows.
+      z.object({
+        _template: z.literal('school-of-odd-sub'),
+        seo,
+        back: linkCta,
+        eyebrow: z.string(),
+        poster: z.string(),
+        lead: z.array(z.string()),
+        letter: z
+          .object({
+            title: z.string(),
+            date: z.string(),
+            lines: z.array(z.string()),
+            signature: z.string(),
+          })
+          .optional(),
+        sections: z.array(
+          z.object({
+            heading: z.string(),
+            lines: z.array(z.string()).optional(),
+            steps: z.array(z.object({ title: z.string(), body: z.string() })).optional(),
+            rows: z.array(z.object({ label: z.string(), text: z.string() })).optional(),
+            after: z.array(z.string()).optional(),
+          }),
+        ),
+        ask: z.object({ body: z.string(), cta: linkCta }),
         notes: z.array(z.string()),
       }),
       // /oddtheatre/ — ODDfest 2027's closing night, a hidden draft page

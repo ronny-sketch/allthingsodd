@@ -51,6 +51,8 @@ export default defineConfig({
           '/oddference/speakers/',
           '/oddtheatre/',
           '/school-of-odd/',
+          '/school-of-odd/companies/',
+          '/school-of-odd/welcome/',
         ].includes(new URL(page).pathname),
     }),
   ],

@@ -34,6 +34,8 @@ const ROUTES = [
   // ODDtheatre (2026-12-02): live but hidden, noindex, shared by link.
   '/oddtheatre',
   '/school-of-odd',
+  '/school-of-odd/companies',
+  '/school-of-odd/welcome',
 ];
 
 // Forces every loading="lazy" image to actually load before checking it —
