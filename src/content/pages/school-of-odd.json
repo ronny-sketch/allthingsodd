@@ -344,7 +344,7 @@
     "heading": "what you leave with.",
     "lines": [
       "turning up isn't enough. to pass you need all four.",
-      "the ones who get furthest present at demo day, in front of companies. evidence gets you on stage, not charm."
+      "the ones who get furthest present at demo day: a room of buyers, not a jury. evidence gets you in, not charm."
     ],
     "card": {
       "title": "school of ODD",
@@ -371,6 +371,53 @@
       ],
       "stamp": "passed"
     }
+  },
+  "scoreboard": {
+    "heading": "the scoreboard.",
+    "lines": [
+      "empty on purpose. nothing has happened yet.",
+      "after the spring group we fill in the second column, whatever it says."
+    ],
+    "targetLabel": "target for 2027",
+    "soFarLabel": "so far",
+    "rows": [
+      {
+        "label": "applications",
+        "target": "150–200",
+        "soFar": "–"
+      },
+      {
+        "label": "people in the two groups",
+        "target": "about 60",
+        "soFar": "–"
+      },
+      {
+        "label": "finish the work",
+        "target": "45–50",
+        "soFar": "–"
+      },
+      {
+        "label": "customer conversations, written down",
+        "target": "300+",
+        "soFar": "–"
+      },
+      {
+        "label": "tests with a customer outside",
+        "target": "20–25",
+        "soFar": "–"
+      },
+      {
+        "label": "paid results",
+        "target": "10–15",
+        "soFar": "–"
+      },
+      {
+        "label": "new companies",
+        "target": "4–6",
+        "soFar": "–"
+      }
+    ],
+    "note": "targets, not promises."
   },
   "companies": {
     "heading": "are you a company?",
@@ -452,6 +499,7 @@
     "⚑ The wishes on the wall are written by us. They are not quotes.",
     "⚑ The sound card is missing: Wolt's notification sounds by Tuomas Ahva (AP Sound) rest on his own site only. Confirm with Wolt, then add it.",
     "⚑ No confirmed fresh case yet for a photographer, game designer, filmmaker, musician, writer or choreographer.",
-    "⚑ The cards name real people and companies from published sources. Nobody has been asked. Ask before the page is public."
+    "⚑ The cards name real people and companies from published sources. Nobody has been asked. Ask before the page is public.",
+    "⚑ Filling in the scoreboard in public is a new promise. Needs a yes."
   ]
 }

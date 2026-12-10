@@ -364,6 +364,36 @@ const credits = photographers(
   </section>
 
   <section>
+    <div class="wrap sow-report-grid sow-score-grid">
+      <div class="sow-block reveal">
+        <h2>{page.scoreboard.heading}</h2>
+        {page.scoreboard.lines.map((line) => <p>{line}</p>)}
+        <p class="sow-quiet">{page.scoreboard.note}</p>
+      </div>
+      <table class="sow-score reveal">
+        <thead>
+          <tr>
+            <td></td>
+            <th scope="col">{page.scoreboard.targetLabel}</th>
+            <th scope="col">{page.scoreboard.soFarLabel}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            page.scoreboard.rows.map((row) => (
+              <tr>
+                <th scope="row">{row.label}</th>
+                <td>{row.target}</td>
+                <td class="sow-score-now">{row.soFar}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
     <div class="wrap">
       <div class="sow-letter sow-block reveal">
         <h2>{page.companies.heading}</h2>
@@ -1099,6 +1129,45 @@ const credits = photographers(
     text-transform: uppercase;
     color: var(--color-heat);
     transform: rotate(6deg);
+  }
+
+  /* ---------- the scoreboard: targets beside what has happened ---------- */
+  .sow-score-grid {
+    align-items: start;
+  }
+  .sow-score {
+    width: 100%;
+    border-collapse: collapse;
+    border-top: 1px solid var(--color-paper-20);
+  }
+  .sow-score th,
+  .sow-score td {
+    padding: var(--space-3) 0;
+    border-bottom: 1px solid var(--color-paper-12);
+    text-align: start;
+    vertical-align: baseline;
+  }
+  .sow-score thead th {
+    font: var(--text-small);
+    font-weight: 600;
+    letter-spacing: var(--tracking-eyebrow);
+    text-transform: uppercase;
+    color: var(--color-heat);
+  }
+  .sow-score tbody th {
+    padding-inline-end: var(--space-4);
+    font: var(--text-body);
+    font-weight: 400;
+    color: var(--color-paper-80);
+  }
+  .sow-score tbody td {
+    font: var(--text-heading);
+    letter-spacing: var(--tracking-heading);
+    color: var(--color-paper);
+    white-space: nowrap;
+  }
+  .sow-score .sow-score-now {
+    color: var(--color-paper-40);
   }
 
   /* ---------- the ask, the notes ---------- */

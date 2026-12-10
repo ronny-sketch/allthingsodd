@@ -1434,6 +1434,16 @@ const pages = defineCollection({
             stamp: z.string(),
           }),
         }),
+        // Targets beside results. The second column stays a dash until there
+        // is a verified number to put in it.
+        scoreboard: z.object({
+          heading: z.string(),
+          lines: z.array(z.string()),
+          targetLabel: z.string(),
+          soFarLabel: z.string(),
+          rows: z.array(z.object({ label: z.string(), target: z.string(), soFar: z.string() })),
+          note: z.string(),
+        }),
         companies: z.object({
           heading: z.string(),
           lines: z.array(z.string()),
