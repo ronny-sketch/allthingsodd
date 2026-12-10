@@ -1,0 +1,28 @@
+name: Retrieve approved Tim portrait
+on:
+  push:
+    branches: ['asset-import/tim-portrait-20261210']
+permissions:
+  contents: read
+jobs:
+  retrieve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Fetch and verify public image
+        run: |
+          curl --fail --location --retry 2 --max-time 30 --output /tmp/tim-original.jpg 'https://redner-agentur.com/img/speakers/redneragentur-leberecht-tim-bild5-1920x1200.jpg'
+          file /tmp/tim-original.jpg
+          python3 -m pip install --quiet Pillow
+          python3 - <<'PY'
+          from PIL import Image, ImageOps
+          import base64
+          im = ImageOps.exif_transpose(Image.open('/tmp/tim-original.jpg')).convert('RGB')
+          print('ORIGINAL_DIMENSIONS', im.size)
+          im.thumbnail((1440, 1440))
+          im.save('/tmp/tim-portrait.jpg', quality=88, optimize=True)
+          data = base64.b64encode(open('/tmp/tim-portrait.jpg', 'rb').read()).decode()
+          print('PORTRAIT_LENGTH', len(data))
+          for i in range(0, len(data), 2000):
+              print('PORTRAIT_CHUNK_' + str(i//2000).zfill(5) + ':' + data[i:i+2000])
+          PY
