@@ -77,8 +77,9 @@ const lineup = hub.data.lineup.speakers;
 // images and should be rechecked whenever a speaker supplies a new portrait.
 const speakerPortraits: Record<string, { focus: string; zoom: number }> = {
   // Art direction based on the actual source portraits, not a shared centre crop.
-  // Henry and Tim have no extra headroom in the originals: never zoom them.
-  'Henry De Sio': { focus: '50% 0%', zoom: 1 },
+  // Henry uses the wider supplied original, with a little extra headroom.
+  'Henry De Sio': { focus: '55% 0%', zoom: 1 },
+  // Tim's original has no extra headroom: never zoom it.
   'Tim Leberecht': { focus: '42% 0%', zoom: 1 },
   'Ada Parris': { focus: '49% 0%', zoom: 1 },
   'Petteri Masalin': { focus: '56% 20%', zoom: 1.10 },
@@ -225,7 +226,7 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
                     <div class={`spk-face spk-front ${s.image ? 'has-photo' : 'no-photo'}`}>
                       {s.image && (
                         <div
-                          class="spk-photo"
+                          class:list={['spk-photo', { 'spk-photo--henry': s.title === 'Henry De Sio' }]}
                           style={`--speaker-focus: ${speakerPortraits[s.title]?.focus ?? '50% 50%'}; --speaker-zoom: ${speakerPortraits[s.title]?.zoom ?? 1};`}
                         >
                           <Image src={s.image} alt="" width={720} />
@@ -868,6 +869,19 @@ const structuredData = [oddference2027(siteUrl, page.seo.description, page.seo.o
     transform: scale(var(--speaker-zoom, 1));
     transform-origin: var(--speaker-focus, 50% 50%);
     filter: contrast(1.05) saturate(1.05);
+  }
+  /* Henry's wider original keeps the whole head and shoulders. The
+     additional 4% uses a neutral backdrop matching the source's top edge;
+     no pixels of the portrait itself are retouched or enlarged. */
+  .spk-photo--henry {
+    background: linear-gradient(90deg, #565656, #5f5f5f 48%, #4b4b4b);
+  }
+  .spk-photo--henry :global(img) {
+    position: absolute;
+    top: 4%;
+    left: 0;
+    height: 96%;
+    mask-image: linear-gradient(to bottom, transparent, black 1.5%);
   }
   .spk-photo::after {
     content: '';
