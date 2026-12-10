@@ -78,8 +78,8 @@ const speakerPortraits: Record<string, { focus: string; zoom: number }> = {
   // Art direction based on the actual source portraits, not a shared centre crop.
   // Henry uses the wider supplied original, with a little extra headroom.
   'Henry De Sio': { focus: '55% 0%', zoom: 1 },
-  // Tim's original has no extra headroom: never zoom it.
-  'Tim Leberecht': { focus: '42% 0%', zoom: 1 },
+  // Wider stage portrait: centre Tim's face, preserving space above his head.
+  'Tim Leberecht': { focus: '37% 35%', zoom: 1.08 },
   'Ada Parris': { focus: '49% 0%', zoom: 1 },
   'Petteri Masalin': { focus: '56% 20%', zoom: 1.10 },
   // Keep the little figure beside Ferdinando's head in the composition.
