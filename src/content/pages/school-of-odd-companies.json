@@ -5,8 +5,6 @@
     "description": "About thirty creative professionals are each building something a company could buy. Give half an hour, get an early look, and stop at any step. No commitment to buy.",
     "ogImage": "/og/oddspace.jpg"
   },
-  "back": { "label": "school of ODD", "href": "/school-of-odd/" },
-  "eyebrow": "school of ODD. for companies.",
   "poster": "be a customer.",
   "lead": [
     "about thirty creative professionals are each building something a company could buy.",
@@ -21,8 +19,14 @@
           "title": "a 30-minute interview.",
           "body": "costs you half an hour. you get a first look at an offer being built, and they hear what you'd really need."
         },
-        { "title": "feedback on an offer or a price.", "body": "you react. they change it." },
-        { "title": "a test: a price, a demo or a taster.", "body": "you try it with them." },
+        {
+          "title": "feedback on an offer or a price.",
+          "body": "you react. they change it."
+        },
+        {
+          "title": "a test: a price, a demo or a taster.",
+          "body": "you try it with them."
+        },
         {
           "title": "a seat at demo day.",
           "body": "about three hours, with buyer tables booked ahead. you meet the ones who finished with evidence."
@@ -81,5 +85,6 @@
     "⚑ Time needed for feedback, a test and a pilot is not set. Pilot terms are not set.",
     "⚑ The three companies named here have not been asked.",
     "⚑ Who answers a company, and how fast, is undecided. The buying side has no named owner yet."
-  ]
+  ],
+  "notesLabel": "draft notes"
 }

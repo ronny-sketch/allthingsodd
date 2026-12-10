@@ -5,8 +5,24 @@
     "description": "Twelve weeks in Helsinki for creative entrepreneurs who want companies to buy what they are good at. Real customers, a small group, a room at ODDspace, and AI for everything that isn't the creative work.",
     "ogImage": "/og/oddspace.jpg"
   },
+  "nav": {
+    "name": "school of ODD",
+    "links": [
+      {
+        "label": "how it works",
+        "href": "/school-of-odd/#how"
+      },
+      {
+        "label": "for companies",
+        "href": "/school-of-odd/companies/"
+      },
+      {
+        "label": "questions",
+        "href": "/school-of-odd/#questions"
+      }
+    ]
+  },
   "hero": {
-    "eyebrow": "school of ODD. the oddest school on earth.",
     "roleLabel": "Creative entrepreneurs",
     "roles": [
       "designer",
@@ -30,7 +46,7 @@
     ],
     "title": "companies need you. they just don't know it yet.",
     "sub": "twelve weeks to turn what you're good at into something a company buys. you in?",
-    "facts": ["ODDspace, Helsinki", "twelve weeks", "about 30 people", "spring 2027"],
+    "facts": ["ODDspace, Helsinki", "about 30 people", "spring 2027"],
     "primaryCta": {
       "label": "Raise your hand",
       "href": "mailto:hello@oddfest.co?subject=School%20of%20ODD"
@@ -96,23 +112,6 @@
       "alt": "Desks and a painted wall in a studio room at ODDspace"
     }
   ],
-  "era": {
-    "poster": "a new era.",
-    "heading": "the world flipped in the past two years.",
-    "before": {
-      "label": "before",
-      "text": "to sell creative work to a company you needed an agency in between. someone to write the offer, run the numbers and chase the invoice."
-    },
-    "now": {
-      "label": "now",
-      "text": "one person with a laptop can run the back office. the tools draft the offer, keep the books and remember who to call back."
-    },
-    "lines": [
-      "the walls between fields have collapsed. what's left is the part nobody can automate: taste, craft, the idea.",
-      "finland has always been a place where small teams make outsized culture. linux, max payne, angry birds. the next ones won't all be code."
-    ],
-    "loud": "creativity is not decoration. it's infra­structure."
-  },
   "flip": {
     "poster": "flip it.",
     "heading": "a talent on the front. what a company bought on the back.",
@@ -135,14 +134,14 @@
         "href": "https://www.moooi.com/en/press/have-you-ever-taken-a-seat-in-30-000-flower-petals"
       },
       {
-        "role": "streetwear label",
+        "role": "street­wear label",
         "value": "a runway collection made from its own used uniforms.",
         "buyer": "McDonald's Finland, from VAIN. 2022",
         "source": "D&AD awards archive",
         "href": "https://www.dandad.org/work/d-ad-awards-archive/mcdrip"
       },
       {
-        "role": "illustrator",
+        "role": "illus­trator",
         "value": "two watches that look sketched by hand.",
         "buyer": "Casio G-SHOCK, from Joshua Vides. 2026",
         "source": "Hypebeast",
@@ -163,7 +162,7 @@
         "href": "https://www.wallpaper.com/fashion/fiskars-maria-korkeila-capsule-collection"
       },
       {
-        "role": "ceramicist",
+        "role": "ceram­icist",
         "value": "the plates its menu is served on.",
         "buyer": "Restaurant Ask, Helsinki, from Studio Kaksikko",
         "source": "Aalto University",
@@ -178,67 +177,31 @@
       }
     ],
     "sourcesLabel": "sources",
-    "note": "no card for your craft yet? that's what the twelve weeks are for."
-  },
-  "proof": {
-    "poster": "the proof.",
-    "heading": "the money is on the company side.",
-    "stats": [
+    "money": [
       {
-        "value": "$1.4 trillion",
-        "label": "world exports of creative services in 2022, up 29 %. twice the value of creative goods.",
-        "source": "UNCTAD, Creative Economy Outlook 2024",
+        "text": "creative services are a $1.4 trillion export business, twice the size of creative goods.",
+        "source": "UNCTAD, 2022 figures",
         "href": "https://unctad.org/news/creative-economy-booms-services-leading-growth"
       },
       {
-        "value": "77 %",
-        "label": "of designers in the UK work inside other industries: finance, retail, construction.",
-        "source": "Design Council, Design Economy 2022",
-        "href": "https://www.designcouncil.org.uk/fileadmin/uploads/dc/Documents/Press_Releases/Press_Release_21_July_DE_Launch.pdf"
-      },
-      {
-        "value": "€62,049",
-        "label": "average yearly revenue of a finnish design service firm in 2024. for a firm in artistic creation it was €23,892.",
-        "source": "Ornamo and Statistics Finland",
+        "text": "a finnish design service firm turns over €62,049 a year on average. a firm in artistic creation, €23,892.",
+        "source": "Ornamo and Statistics Finland, 2024",
         "href": "https://www.ornamo.fi/app/uploads/2025/12/Muotoilun-toimiala-2025.pdf"
       },
       {
-        "value": "51 %",
-        "label": "of finnish architects, designers and visual artists earned under €20,000 in 2022.",
-        "source": "Cupore, Arts and Culture Barometer 2023",
+        "text": "half of finland's architects, designers and visual artists earned under €20,000 in 2022.",
+        "source": "Cupore, barometer 2023",
         "href": "https://www.cupore.fi/wp-content/uploads/2024/04/Cupore_Barometri23.pdf"
       }
-    ],
-    "casesHeading": "and at scale, three from finland.",
-    "cases": [
-      {
-        "who": "Marimekko",
-        "role": "print design",
-        "what": "€85.5 million of its €182.6 million net sales in 2024 came through wholesale. nearly half the money is other companies buying.",
-        "source": "Marimekko, financial statements bulletin",
-        "href": "https://company.marimekko.com/app/uploads/2026/02/Marimekko-Corporation-Financial-Statements-Bulletin-2025.pdf"
-      },
-      {
-        "who": "Moomin Characters",
-        "role": "an artist's characters",
-        "what": "€12.9 million in revenue in 2023, earned by licensing the characters to companies whose moomin products were forecast to sell for more than €790 million.",
-        "source": "Kauppalehti, via Verkkouutiset",
-        "href": "https://www.verkkouutiset.fi/a/kl-suomen-ikoninen-menestystarina-on-nyt-kaikkien-aikojen-iskussa/"
-      },
-      {
-        "who": "Remedy",
-        "role": "game studio",
-        "what": "revenue up 49 % to €50.7 million in 2024, driven by development fees from partners. another company pays for half of control 2, and remedy keeps the rights.",
-        "source": "Remedy, financial statements release 2024",
-        "href": "https://inderes.dk/releases/remedy-entertainment-plc-financial-statements-release-january-december-2024-alan-wake-2-sales-exceeded-2-million-units-and-the-game-started-to-accrue-royalties-updated-company-strategy-and-growth-objectives-announced"
-      }
-    ],
-    "note": "every figure is as its source published it. follow the links."
+    ]
   },
-  "ai": {
-    "poster": "the rest.",
-    "heading": "ai is not here to do your creative work.",
-    "lines": ["it does the rest, so you can do the one thing it can't: create."],
+  "era": {
+    "poster": "a new era.",
+    "heading": "the world flipped in the past two years.",
+    "lines": [
+      "one person with a laptop can now run the back office. the tools draft the offer, keep the books and remember who to call back.",
+      "ai is not here to do your creative work. it does the rest, so you can do the one thing it can't."
+    ],
     "does": {
       "label": "ai does",
       "items": [
@@ -259,71 +222,30 @@
         "the decision"
       ]
     },
-    "loud": "ai is not a threat. it's rocket fuel.",
-    "evidence": [
-      {
-        "text": "in a 2023 experiment published in Science, professionals using ChatGPT finished writing tasks about 40 % faster.",
-        "source": "MIT News on Noy and Zhang",
-        "href": "https://news.mit.edu/2023/study-finds-chatgpt-boosts-worker-productivity-writing-0714"
-      },
-      {
-        "text": "“to create a novel or a painting, an artist makes choices that are fundamentally alien to artificial intelligence.” ted chiang.",
-        "source": "The New Yorker, 31 August 2024",
-        "href": "https://www.newyorker.com/culture/the-weekend-essay/why-ai-isnt-going-to-make-art"
-      }
-    ]
+    "loud": "creativity is not decoration. it's infra­structure."
   },
-  "letter": {
-    "blocks": [
-      {
-        "heading": "how it works.",
-        "lines": [
-          "it's pretty simple.",
-          "for twelve weeks you work on one thing: an offer a company can buy.",
-          "each week has one job. talk to three customers. name a price. test it on a real one. send the quote.",
-          "twice a week you meet. once to work together at ODDspace, once with someone who knows the thing you're stuck on. pricing before you name a price. contracts before you sign one.",
-          "in between you do the real work: you call people.",
-          "you sit in a group of four to six. about thirty of you in all."
-        ],
-        "loud": "we're not promising you customers.",
-        "more": [
-          "this isn't a course on entrepreneurship. you learn pricing when you have a price to name.",
-          "what we can promise: a room, a small group and people who know pricing and contracts when you need them.",
-          "we're asking companies to come and tell you the truth.",
-          "that's it. the selling is yours."
-        ]
-      },
-      {
-        "heading": "the vibe.",
-        "lines": [
-          "this is not school.",
-          "it's not slush.",
-          "it's not your boss's accelerator.",
-          "it's serious work, playful energy and a room full of people who can't turn off their ideas."
-        ]
-      },
-      {
-        "heading": "oh, and who's behind it.",
-        "lines": [
-          "ODD. we run a festival, a conference and a building in vallila.",
-          "the City of Helsinki is backing the first year.",
-          "we take no share of your business or your ideas. what you build is yours.",
-          "two groups in 2027, spring and autumn, about thirty people each.",
-          "what it costs you isn't decided yet. you'll know before you apply."
-        ]
-      }
+  "how": {
+    "heading": "how it works.",
+    "lines": [
+      "for twelve weeks you work on one thing: an offer a company can buy.",
+      "each week has one job. talk to three customers. name a price. test it on a real one. send the quote.",
+      "twice a week you meet. once to work together at ODDspace, once with someone who knows the thing you're stuck on. pricing before you name a price. contracts before you sign one.",
+      "in between you do the real work: you call people.",
+      "you sit in a group of four to six. about thirty of you in all."
+    ],
+    "loud": "we're not promising you customers.",
+    "more": [
+      "what we can promise: a room, a small group and people who know pricing and contracts when you need them.",
+      "that's it. the selling is yours."
     ],
     "photo": {
       "image": "../../assets/oddspace/gallery-circle.jpg",
       "alt": "A large circle of people seated on sofas and chairs in the Gallery at ODDspace",
       "caption": "ODDspace, 2026. the school's home. the first group starts in 2027, so there's no photograph of it yet."
-    },
-    "signoff": "stop waiting. start selling.",
-    "signature": "oddly yours, the ODD team"
+    }
   },
   "weeks": {
     "heading": "twelve weeks. one job a week.",
-    "hint": "swipe through them.",
     "unit": "Week",
     "items": [
       "guess what a customer gets out of you.",
@@ -372,66 +294,10 @@
       "stamp": "passed"
     }
   },
-  "scoreboard": {
-    "heading": "the scoreboard.",
-    "lines": [
-      "empty on purpose. nothing has happened yet.",
-      "after the spring group we fill in the second column, whatever it says."
-    ],
-    "targetLabel": "target for 2027",
-    "soFarLabel": "so far",
-    "rows": [
-      {
-        "label": "applications",
-        "target": "150–200",
-        "soFar": "–"
-      },
-      {
-        "label": "people in the two groups",
-        "target": "about 60",
-        "soFar": "–"
-      },
-      {
-        "label": "finish the work",
-        "target": "45–50",
-        "soFar": "–"
-      },
-      {
-        "label": "customer conversations, written down",
-        "target": "300+",
-        "soFar": "–"
-      },
-      {
-        "label": "tests with a customer outside",
-        "target": "20–25",
-        "soFar": "–"
-      },
-      {
-        "label": "paid results",
-        "target": "10–15",
-        "soFar": "–"
-      },
-      {
-        "label": "new companies",
-        "target": "4–6",
-        "soFar": "–"
-      }
-    ],
-    "note": "targets, not promises."
-  },
   "companies": {
-    "heading": "are you a company?",
-    "lines": [
-      "you're the other half of the school.",
-      "come and be the customer. talk to someone building an offer, tell them what you'd need, test it if it fits.",
-      "no commitment to buy. if something's good, take it to a pilot."
-    ],
+    "line": "are you a company? you're the other half of the school.",
     "cta": {
-      "label": "Be a customer",
-      "href": "mailto:hello@oddfest.co?subject=School%20of%20ODD%2C%20from%20a%20company"
-    },
-    "more": {
-      "label": "How it works for companies",
+      "label": "See how it works for you",
       "href": "/school-of-odd/companies/"
     }
   },
@@ -455,31 +321,14 @@
         "answer": "two meetings a week, plus your own customer work in between. the days aren't set."
       },
       {
-        "question": "where?",
-        "answer": "ODDspace, Teollisuuskatu 9D, Vallila, Helsinki."
-      },
-      {
-        "question": "which language?",
-        "answer": "finnish and english."
-      },
-      {
         "question": "do you take a share?",
         "answer": "no. nothing of your business, nothing of your ideas."
       },
       {
-        "question": "what do i have to hand in?",
-        "answer": "a short note every week: what you did, what customers taught you, what's next. paid results are checked against a contract, an order or an invoice. we ask for your sales figures again after six and twelve months."
-      },
-      {
-        "question": "will you film me?",
-        "answer": "only if you say yes. it never affects whether you pass or get to demo day."
-      },
-      {
         "question": "who runs it?",
-        "answer": "New Nordic Way rf, the non-profit behind ODDfest, ODDference and ODDspace."
+        "answer": "New Nordic Way rf, the non-profit behind ODDfest, ODDference and ODDspace. the City of Helsinki backs the first year."
       }
-    ],
-    "closing": "that's all we know so far."
+    ]
   },
   "ask": {
     "poster": "you in?",
@@ -489,6 +338,7 @@
       "href": "mailto:hello@oddfest.co?subject=School%20of%20ODD"
     }
   },
+  "notesLabel": "draft notes",
   "notes": [
     "⚑ The day applications open is not set. The plan says January 2027.",
     "⚑ Spring Demo Day: the plan says May at ODDference, but ODDference is 22–23 April 2027.",
@@ -499,11 +349,10 @@
     "⚑ The letter is signed by the team. The 2025 deck was signed by two names. Sign it with a name?",
     "⚑ The big section words use the poster type that the design docs keep for ODDtheatre. Needs a yes.",
     "⚑ Nude Project is not in the proof: it sells almost entirely straight to consumers (about €26 million in 2023, no wholesale, no investors). Its company side is co-branded capsules with no figures published.",
-    "⚑ The before and now lines in \"a new era\" are our argument, adapted from the 2025 deck. They are not sourced facts.",
     "⚑ The wishes on the wall are written by us. They are not quotes.",
     "⚑ The sound card is missing: Wolt's notification sounds by Tuomas Ahva (AP Sound) rest on his own site only. Confirm with Wolt, then add it.",
     "⚑ No confirmed fresh case yet for a photographer, game designer, filmmaker, musician, writer or choreographer.",
     "⚑ The cards name real people and companies from published sources. Nobody has been asked. Ask before the page is public.",
-    "⚑ Filling in the scoreboard in public is a new promise. Needs a yes."
+    "⚑ The lines about what AI does and the back office are our argument, adapted from the 2025 deck. They are not sourced facts."
   ]
 }

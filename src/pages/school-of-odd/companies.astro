@@ -10,6 +10,10 @@ const entry = await getEntry('pages', 'school-of-odd-companies');
 if (!entry || entry.data._template !== 'school-of-odd-sub')
   throw new Error('school-of-odd-companies.json content entry missing or malformed');
 const page = entry.data;
+
+const school = await getEntry('pages', 'school-of-odd');
+if (!school || school.data._template !== 'school-of-odd')
+  throw new Error('school-of-odd.json content entry missing or malformed');
 ---
 
 <Layout
@@ -18,5 +22,5 @@ const page = entry.data;
   ogImage={page.seo.ogImage}
   noindex
 >
-  <SchoolSubpage page={page} />
+  <SchoolSubpage nav={school.data.nav} current="/school-of-odd/companies/" page={page} />
 </Layout>

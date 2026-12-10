@@ -5,6 +5,7 @@
 // card), then sections of lines, numbered steps or labelled rows, the one ask
 // and the open questions as draft notes. Same voice and same narrow column as
 // the letter on the school's own page.
+import SchoolNav from '../navigation/SchoolNav.astro';
 import PosterWord from '../primitives/PosterWord.astro';
 import DraftNote from '../primitives/DraftNote.astro';
 import Pill from '../primitives/Pill.astro';
@@ -14,9 +15,10 @@ interface Link {
   href: string;
 }
 interface Props {
+  // The school's own navigation, read from the school page's content.
+  nav: { name: string; links: Link[] };
+  current: string;
   page: {
-    back: Link;
-    eyebrow: string;
     poster: string;
     lead: string[];
     letter?: { title: string; date: string; lines: string[]; signature: string };
@@ -28,17 +30,18 @@ interface Props {
       after?: string[];
     }[];
     ask: { body: string; cta: Link };
+    notesLabel: string;
     notes: string[];
   };
 }
-const { page } = Astro.props;
+const { nav, current, page } = Astro.props;
 const two = (n: number) => String(n).padStart(2, '0');
 ---
 
+<SchoolNav nav={nav} current={current} />
+
 <header class="ssp-hero">
   <div class="wrap ssp-stack">
-    <a class="ssp-back" href={page.back.href}>{page.back.label}</a>
-    <span class="eyebrow">{page.eyebrow}</span>
     <h1 class="ssp-poster" style={`--pw-chars:${page.poster.length}`}>
       <PosterWord text={page.poster} label={page.poster} />
     </h1>
@@ -52,7 +55,7 @@ const two = (n: number) => String(n).padStart(2, '0');
   page.letter && (
     <section>
       <div class="wrap">
-        <div class="ssp-letter theme-light reveal">
+        <div class="ssp-letter theme-light">
           <div class="ssp-letter-top">
             <span class="ssp-letter-title">{page.letter.title}</span>
             <span class="ssp-letter-date">{page.letter.date}</span>
@@ -72,14 +75,14 @@ const two = (n: number) => String(n).padStart(2, '0');
     <section>
       <div class="wrap">
         <div class="ssp-column">
-          <h2 class="reveal">{section.heading}</h2>
+          <h2>{section.heading}</h2>
           {section.lines?.map((line) => (
-            <p class="reveal">{line}</p>
+            <p>{line}</p>
           ))}
           {section.steps && (
             <ol class="ssp-steps" role="list">
               {section.steps.map((step, i) => (
-                <li class="reveal">
+                <li>
                   <span class="ssp-step-n" aria-hidden="true">
                     {two(i + 1)}
                   </span>
@@ -94,7 +97,7 @@ const two = (n: number) => String(n).padStart(2, '0');
           {section.rows && (
             <dl class="ssp-rows">
               {section.rows.map((row) => (
-                <div class="reveal">
+                <div>
                   <dt>{row.label}</dt>
                   <dd>{row.text}</dd>
                 </div>
@@ -102,7 +105,7 @@ const two = (n: number) => String(n).padStart(2, '0');
             </dl>
           )}
           {section.after?.map((line) => (
-            <p class="reveal">{line}</p>
+            <p>{line}</p>
           ))}
         </div>
       </div>
@@ -123,9 +126,12 @@ const two = (n: number) => String(n).padStart(2, '0');
 
 <section>
   <div class="wrap">
-    <div class="ssp-column ssp-notes">
-      {page.notes.map((note) => <DraftNote align="start" text={note} />)}
-    </div>
+    <details class="ssp-notes">
+      <summary>{page.notesLabel} ({page.notes.length})</summary>
+      <div class="ssp-column">
+        {page.notes.map((note) => <DraftNote align="start" text={note} />)}
+      </div>
+    </details>
   </div>
 </section>
 
@@ -138,12 +144,6 @@ const two = (n: number) => String(n).padStart(2, '0');
     grid-template-columns: minmax(0, 1fr);
     justify-items: start;
     gap: var(--space-5);
-  }
-  .ssp-back {
-    font: var(--text-small);
-    color: var(--color-paper-60);
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
   }
   /* The poster word, tall and narrow as on the school's own page. */
   .ssp-poster {
@@ -276,7 +276,17 @@ const two = (n: number) => String(n).padStart(2, '0');
     padding-block-start: var(--space-3);
   }
   .ssp-notes {
-    padding-block-start: var(--space-8);
+    max-width: 36rem;
+    margin-inline: auto;
+    padding-block-start: var(--space-6);
     border-top: 1px solid var(--color-paper-12);
+  }
+  .ssp-notes summary {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font: var(--text-small);
+    color: var(--color-paper-60);
+    cursor: pointer;
   }
 </style>

@@ -1313,14 +1313,17 @@ const pages = defineCollection({
       // Helsinki approved on 9.12.2026 (HEL 2026-018391); the voice and the
       // "new era" argument come from the 2025 School of the ODD deck. `notes`
       // are the open questions ("⚑"), rendered by DraftNote at the foot.
+      // Distilled 2026-12-10: eight blocks, one action.
       z.object({
         _template: z.literal('school-of-odd'),
         seo,
+        // The school's own navigation, shared by its three pages (SchoolNav).
+        nav: z.object({ name: z.string(), links: z.array(linkCta) }),
         hero: z.object({
-          eyebrow: z.string(),
           // What a screen reader hears in place of the flipping word.
           roleLabel: z.string(),
-          // The creative roles the hero flips through, in order.
+          // The creative roles the hero flips through, in order. A long role
+          // takes a soft hyphen where it may break.
           roles: z.array(z.string()),
           title: z.string(),
           sub: z.string(),
@@ -1339,22 +1342,14 @@ const pages = defineCollection({
             alt: z.string().optional(),
           }),
         ),
-        era: z.object({
-          poster: z.string(),
-          heading: z.string(),
-          before: z.object({ label: z.string(), text: z.string() }),
-          now: z.object({ label: z.string(), text: z.string() }),
-          lines: z.array(z.string()),
-          loud: z.string(),
-        }),
-        // A talent on the front, what a company buys on the back.
+        // A talent on the front, what a company bought on the back. Every card
+        // and every money line is a real, published fact: no source, no line.
         flip: z.object({
           poster: z.string(),
           heading: z.string(),
           hint: z.string(),
           frontLabel: z.string(),
           backLabel: z.string(),
-          // Every card is a real, published job: no source, no card.
           cards: z.array(
             z.object({
               role: z.string(),
@@ -1365,60 +1360,27 @@ const pages = defineCollection({
             }),
           ),
           sourcesLabel: z.string(),
-          note: z.string(),
-        }),
-        // Every figure and case carries its source. An empty list hides its
-        // half of the section; nothing here is ever a placeholder.
-        proof: z.object({
-          poster: z.string(),
-          heading: z.string(),
-          stats: z.array(
-            z.object({
-              value: z.string(),
-              label: z.string(),
-              source: z.string(),
-              href: z.string().url(),
-            }),
+          money: z.array(
+            z.object({ text: z.string(), source: z.string(), href: z.string().url() }),
           ),
-          casesHeading: z.string(),
-          cases: z.array(
-            z.object({
-              who: z.string(),
-              role: z.string(),
-              what: z.string(),
-              source: z.string(),
-              href: z.string().url(),
-            }),
-          ),
-          note: z.string(),
         }),
-        ai: z.object({
+        era: z.object({
           poster: z.string(),
           heading: z.string(),
           lines: z.array(z.string()),
           does: z.object({ label: z.string(), items: z.array(z.string()) }),
           you: z.object({ label: z.string(), items: z.array(z.string()) }),
-          evidence: z.array(
-            z.object({ text: z.string(), source: z.string(), href: z.string().url() }),
-          ),
           loud: z.string(),
         }),
-        letter: z.object({
-          blocks: z.array(
-            z.object({
-              heading: z.string().optional(),
-              lines: z.array(z.string()),
-              loud: z.string().optional(),
-              more: z.array(z.string()).optional(),
-            }),
-          ),
+        how: z.object({
+          heading: z.string(),
+          lines: z.array(z.string()),
+          loud: z.string(),
+          more: z.array(z.string()),
           photo: z.object({ image: image(), alt: z.string(), caption: z.string() }),
-          signoff: z.string(),
-          signature: z.string(),
         }),
         weeks: z.object({
           heading: z.string(),
-          hint: z.string(),
           unit: z.string(),
           items: z.array(z.string()),
         }),
@@ -1434,28 +1396,10 @@ const pages = defineCollection({
             stamp: z.string(),
           }),
         }),
-        // Targets beside results. The second column stays a dash until there
-        // is a verified number to put in it.
-        scoreboard: z.object({
-          heading: z.string(),
-          lines: z.array(z.string()),
-          targetLabel: z.string(),
-          soFarLabel: z.string(),
-          rows: z.array(z.object({ label: z.string(), target: z.string(), soFar: z.string() })),
-          note: z.string(),
-        }),
-        companies: z.object({
-          heading: z.string(),
-          lines: z.array(z.string()),
-          cta: linkCta,
-          more: linkCta,
-        }),
-        faq: z.object({
-          heading: z.string(),
-          items: z.array(faqItem),
-          closing: z.string(),
-        }),
+        companies: z.object({ line: z.string(), cta: linkCta }),
+        faq: z.object({ heading: z.string(), items: z.array(faqItem) }),
         ask: z.object({ poster: z.string(), body: z.string(), cta: linkCta }),
+        notesLabel: z.string(),
         notes: z.array(z.string()),
       }),
       // /school-of-odd/companies/ and /school-of-odd/welcome/ (2026-12-10):
@@ -1465,8 +1409,6 @@ const pages = defineCollection({
       z.object({
         _template: z.literal('school-of-odd-sub'),
         seo,
-        back: linkCta,
-        eyebrow: z.string(),
         poster: z.string(),
         lead: z.array(z.string()),
         letter: z
@@ -1487,6 +1429,7 @@ const pages = defineCollection({
           }),
         ),
         ask: z.object({ body: z.string(), cta: linkCta }),
+        notesLabel: z.string(),
         notes: z.array(z.string()),
       }),
       // /oddtheatre/ — ODDfest 2027's closing night, a hidden draft page

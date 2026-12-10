@@ -7,25 +7,27 @@
 // 9.12.2026 (HEL 2026-018391). Open questions are `notes` in the JSON ("⚑"),
 // rendered by DraftNote at the foot of the page.
 //
-// v3 (2026-12-09), after two references read properly:
+// v4 (2026-12-10), distilled. v3 had thirteen sections and ran 14,000 px.
+// This one has one job, a creative raising their hand, and eight blocks on
+// one left edge:
 //
-//   - buildspace's own pages gave the form: the whole offer on one screen, the
-//     visitor's wish as the picture, a first-person letter, an object to leave
-//     with, and saying out loud who pays and how little is promised
-//   - the 2025 School of the ODD deck gave the argument and the voice: "the
-//     world flipped in the past two years", lowercase, short, tall poster
-//     words, "not school, not slush, not your boss's accelerator"
+//   the offer (a role that keeps flipping, the wish wall)
+//   flip it (eight real jobs, three money facts)
+//   a new era (why now, and what AI is for)
+//   how it works (the letter, one loud line)
+//   the twelve weeks
+//   what you leave with (the report card)
+//   questions
+//   you in?
 //
-// The page runs in the order of the pitch: who it is for (a role that keeps
-// flipping), why now (a new era), what a talent is worth to a company (cards
-// that turn over), the proof (sourced figures and cases), what AI is for (the
-// rest), then how the twelve weeks work.
-//
-// The look stays ODD's: Ink and Paper, Forta and Gabarito, pills for actions,
-// heat as the one accent, real photographs, square corners on content.
+// Form after buildspace's own pages, voice after the 2025 School of the ODD
+// deck. The look stays ODD's: Ink and Paper, Forta and Gabarito, pills for
+// actions, heat as the one accent, real photographs, square corners on content.
+// The school's pages share SchoolNav, which carries the name.
 import { getEntry } from 'astro:content';
 import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
+import SchoolNav from '../components/navigation/SchoolNav.astro';
 import FAQList from '../components/sections/FAQList.astro';
 import DraftNote from '../components/primitives/DraftNote.astro';
 import PosterWord from '../components/primitives/PosterWord.astro';
@@ -42,7 +44,7 @@ const two = (n: number) => String(n).padStart(2, '0');
 const columns = [0, 1].map((c) => page.wall.filter((_, i) => i % 2 === c));
 const credits = photographers(
   page.wall.map((w) => w.image),
-  page.letter.photo.image,
+  page.how.photo.image,
 ).join(', ');
 ---
 
@@ -52,10 +54,11 @@ const credits = photographers(
   ogImage={page.seo.ogImage}
   noindex
 >
+  <SchoolNav nav={page.nav} current="/school-of-odd/" />
+
   <header class="sow-hero">
     <div class="wrap sow-hero-grid">
       <div class="sow-hero-words">
-        <span class="eyebrow">{page.hero.eyebrow}</span>
         <h1 class="sow-title">
           <span class="sr-only">{page.hero.roleLabel}: </span>
           <span class="sow-role" aria-hidden="true">
@@ -77,7 +80,7 @@ const credits = photographers(
             {page.hero.secondaryCta.label}
           </Pill>
         </div>
-        <p class="sow-status">{page.hero.status}</p>
+        <p class="sow-quiet sow-status">{page.hero.status}</p>
         <p class="sow-backer">{page.hero.backer}</p>
       </div>
 
@@ -112,38 +115,14 @@ const credits = photographers(
     </div>
   </header>
 
-  <!-- Why now. -->
-  <section class="sow-era">
-    <div class="wrap sow-stack">
-      <div class="sow-poster" style={`--pw-chars:${page.era.poster.length}`}>
-        <PosterWord text={page.era.poster} />
-      </div>
-      <h2 class="sow-big reveal">{page.era.heading}</h2>
-      <div class="sow-then-now">
-        {
-          [page.era.before, page.era.now].map((side) => (
-            <div class="reveal">
-              <span class="sow-label">{side.label}</span>
-              <p>{side.text}</p>
-            </div>
-          ))
-        }
-      </div>
-      <div class="sow-lines reveal">
-        {page.era.lines.map((line) => <p>{line}</p>)}
-      </div>
-      <p class="sow-big sow-heat reveal">{page.era.loud}</p>
-    </div>
-  </section>
-
-  <!-- What a talent is worth to a company. -->
+  <!-- Flip it: eight real jobs, then where the money is. -->
   <section id="flip">
     <div class="wrap sow-stack">
       <div class="sow-poster" style={`--pw-chars:${page.flip.poster.length}`}>
         <PosterWord text={page.flip.poster} />
       </div>
       <div class="sow-head">
-        <h2 class="sow-big reveal">{page.flip.heading}</h2>
+        <h2 class="sow-h">{page.flip.heading}</h2>
         <p class="sow-quiet">{page.flip.hint}</p>
       </div>
       <ul class="sow-flips" role="list">
@@ -177,89 +156,10 @@ const credits = photographers(
           ))
         }
       </p>
-      <p class="sow-lines"><span>{page.flip.note}</span></p>
-    </div>
-  </section>
-
-  <!-- The proof. Hidden until it has sourced figures or cases. -->
-  {
-    (page.proof.stats.length > 0 || page.proof.cases.length > 0) && (
-      <section>
-        <div class="wrap sow-stack">
-          <div class="sow-poster" style={`--pw-chars:${page.proof.poster.length}`}>
-            <PosterWord text={page.proof.poster} />
-          </div>
-          <h2 class="sow-big reveal">{page.proof.heading}</h2>
-          {page.proof.stats.length > 0 && (
-            <ul class="sow-stats" role="list">
-              {page.proof.stats.map((stat) => (
-                <li class="reveal">
-                  <span class="sow-stat-value">{stat.value}</span>
-                  <span class="sow-stat-label">{stat.label}</span>
-                  <a class="sow-source" href={stat.href} target="_blank" rel="noreferrer">
-                    {stat.source}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          )}
-          {page.proof.cases.length > 0 && (
-            <>
-              <h3 class="sow-h reveal">{page.proof.casesHeading}</h3>
-              <ul class="sow-cases" role="list">
-                {page.proof.cases.map((item) => (
-                  <li class="reveal">
-                    <div class="sow-case-who">
-                      <span class="sow-case-name">{item.who}</span>
-                      <span class="sow-label">{item.role}</span>
-                    </div>
-                    <div class="sow-case-what">
-                      <p>{item.what}</p>
-                      <a class="sow-source" href={item.href} target="_blank" rel="noreferrer">
-                        {item.source}
-                      </a>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </>
-          )}
-          {page.proof.note && <p class="sow-quiet">{page.proof.note}</p>}
-        </div>
-      </section>
-    )
-  }
-
-  <!-- What AI is for. -->
-  <section>
-    <div class="wrap sow-stack">
-      <div class="sow-poster" style={`--pw-chars:${page.ai.poster.length}`}>
-        <PosterWord text={page.ai.poster} />
-      </div>
-      <div class="sow-head">
-        <h2 class="sow-big reveal">{page.ai.heading}</h2>
-        <div class="sow-lines">
-          {page.ai.lines.map((line) => <p>{line}</p>)}
-        </div>
-      </div>
-      <div class="sow-split">
-        <div class="reveal">
-          <span class="sow-label">{page.ai.does.label}</span>
-          <ul class="sow-does" role="list">
-            {page.ai.does.items.map((item) => <li>{item}</li>)}
-          </ul>
-        </div>
-        <div class="reveal">
-          <span class="sow-label">{page.ai.you.label}</span>
-          <ul class="sow-you" role="list">
-            {page.ai.you.items.map((item) => <li>{item}</li>)}
-          </ul>
-        </div>
-      </div>
-      <ul class="sow-evidence" role="list">
+      <ul class="sow-money" role="list">
         {
-          page.ai.evidence.map((item) => (
-            <li class="reveal">
+          page.flip.money.map((item) => (
+            <li>
               <p>{item.text}</p>
               <a class="sow-source" href={item.href} target="_blank" rel="noreferrer">
                 {item.source}
@@ -268,84 +168,92 @@ const credits = photographers(
           ))
         }
       </ul>
-      <p class="sow-big sow-heat reveal">{page.ai.loud}</p>
     </div>
   </section>
 
-  <!-- The letter. -->
-  <section id="letter">
-    <div class="wrap">
-      <div class="sow-letter">
+  <!-- A new era: why now, and what AI is for. -->
+  <section class="sow-era">
+    <div class="wrap sow-stack">
+      <div class="sow-poster" style={`--pw-chars:${page.era.poster.length}`}>
+        <PosterWord text={page.era.poster} />
+      </div>
+      <div class="sow-two">
+        <div class="sow-block">
+          <h2 class="sow-h">{page.era.heading}</h2>
+          {page.era.lines.map((line) => <p>{line}</p>)}
+          <p class="sow-loud">{page.era.loud}</p>
+        </div>
+        <div class="sow-split">
+          <div>
+            <span class="sow-label">{page.era.does.label}</span>
+            <ul class="sow-does" role="list">
+              {page.era.does.items.map((item) => <li>{item}</li>)}
+            </ul>
+          </div>
+          <div>
+            <span class="sow-label">{page.era.you.label}</span>
+            <ul class="sow-you" role="list">
+              {page.era.you.items.map((item) => <li>{item}</li>)}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works: the letter. -->
+  <section id="how">
+    <div class="wrap sow-two">
+      <div class="sow-block">
+        <h2 class="sow-h">{page.how.heading}</h2>
+        {page.how.lines.map((line) => <p>{line}</p>)}
+        <p class="sow-loud">{page.how.loud}</p>
+        {page.how.more.map((line) => <p>{line}</p>)}
+      </div>
+      <figure class="sow-photo">
+        <Image
+          src={page.how.photo.image}
+          alt={page.how.photo.alt}
+          widths={[640, 960, 1280]}
+          sizes="(max-width: 899px) 100vw, 45vw"
+        />
+        <figcaption class="sow-quiet">{page.how.photo.caption}</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap sow-stack">
+      <h2 class="sow-h">{page.weeks.heading}</h2>
+      <ol class="sow-weeks" role="list" tabindex="0" aria-label={page.weeks.heading}>
         {
-          page.letter.blocks.map((block, i) => (
-            <>
-              <div class="sow-block reveal">
-                {block.heading && <h2>{block.heading}</h2>}
-                {block.lines.map((line) => (
-                  <p>{line}</p>
-                ))}
-                {block.loud && <p class="sow-loud">{block.loud}</p>}
-                {block.more?.map((line) => (
-                  <p>{line}</p>
-                ))}
-              </div>
-              {i === 0 && (
-                <figure class="sow-photo reveal">
-                  <Image
-                    src={page.letter.photo.image}
-                    alt={page.letter.photo.alt}
-                    widths={[640, 960, 1280]}
-                    sizes="(max-width: 720px) 100vw, 40rem"
-                  />
-                  <figcaption>{page.letter.photo.caption}</figcaption>
-                </figure>
-              )}
-            </>
+          page.weeks.items.map((item, i) => (
+            <li class="sow-week">
+              <span class="sow-week-n">
+                <span class="sr-only">{page.weeks.unit} </span>
+                {two(i + 1)}
+              </span>
+              <p>{item}</p>
+            </li>
           ))
         }
-        <p class="sow-sign reveal">
-          <span class="sow-signoff">{page.letter.signoff}</span>
-          <span>{page.letter.signature}</span>
-        </p>
-      </div>
+      </ol>
     </div>
   </section>
 
   <section>
-    <div class="wrap">
-      <div class="sow-letter sow-block">
-        <h2>{page.weeks.heading}</h2>
-        <p>{page.weeks.hint}</p>
-      </div>
-    </div>
-    <ol class="sow-weeks" role="list" tabindex="0" aria-label={page.weeks.heading}>
-      {
-        page.weeks.items.map((item, i) => (
-          <li class="sow-week">
-            <span class="sow-week-n">
-              <span class="sr-only">{page.weeks.unit} </span>
-              {two(i + 1)}
-            </span>
-            <p>{item}</p>
-          </li>
-        ))
-      }
-    </ol>
-  </section>
-
-  <section>
-    <div class="wrap sow-report-grid">
-      <div class="sow-block reveal">
-        <h2>{page.report.heading}</h2>
+    <div class="wrap sow-two sow-two-center">
+      <div class="sow-block">
+        <h2 class="sow-h">{page.report.heading}</h2>
         {page.report.lines.map((line) => <p>{line}</p>)}
       </div>
-      <div class="sow-report theme-light reveal">
+      <div class="sow-report theme-light">
         <div class="sow-report-top">
           <span class="sow-report-title">{page.report.card.title}</span>
           <span class="sow-report-term">{page.report.card.term}</span>
         </div>
         <p class="sow-report-name">
-          <span class="eyebrow">{page.report.card.nameLabel}</span>
+          <span class="sow-report-label">{page.report.card.nameLabel}</span>
           <span>{page.report.card.name}</span>
         </p>
         <dl class="sow-report-rows">
@@ -364,58 +272,21 @@ const credits = photographers(
   </section>
 
   <section>
-    <div class="wrap sow-report-grid sow-score-grid">
-      <div class="sow-block reveal">
-        <h2>{page.scoreboard.heading}</h2>
-        {page.scoreboard.lines.map((line) => <p>{line}</p>)}
-        <p class="sow-quiet">{page.scoreboard.note}</p>
-      </div>
-      <table class="sow-score reveal">
-        <thead>
-          <tr>
-            <td></td>
-            <th scope="col">{page.scoreboard.targetLabel}</th>
-            <th scope="col">{page.scoreboard.soFarLabel}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {
-            page.scoreboard.rows.map((row) => (
-              <tr>
-                <th scope="row">{row.label}</th>
-                <td>{row.target}</td>
-                <td class="sow-score-now">{row.soFar}</td>
-              </tr>
-            ))
-          }
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <section>
     <div class="wrap">
-      <div class="sow-letter sow-block reveal">
-        <h2>{page.companies.heading}</h2>
-        {page.companies.lines.map((line) => <p>{line}</p>)}
-        <div class="sow-cta">
-          <Pill href={page.companies.cta.href} variant="outline" magnetic>
-            {page.companies.cta.label}
-          </Pill>
-          <Pill href={page.companies.more.href} variant="outline" magnetic>
-            {page.companies.more.label}
-          </Pill>
-        </div>
+      <div class="sow-band">
+        <p>{page.companies.line}</p>
+        <Pill href={page.companies.cta.href} variant="outline" magnetic>
+          {page.companies.cta.label}
+        </Pill>
       </div>
     </div>
   </section>
 
-  <section>
-    <div class="wrap">
-      <div class="sow-letter flow">
-        <h2 class="sow-h">{page.faq.heading}</h2>
+  <section id="questions">
+    <div class="wrap sow-stack">
+      <h2 class="sow-h">{page.faq.heading}</h2>
+      <div class="sow-faq">
         <FAQList items={page.faq.items} />
-        <p class="sow-quiet">{page.faq.closing}</p>
       </div>
     </div>
   </section>
@@ -434,10 +305,13 @@ const credits = photographers(
 
   <section>
     <div class="wrap">
-      <div class="sow-letter sow-notes">
-        {page.notes.map((note) => <DraftNote align="start" text={note} />)}
-        {credits && <p class="sow-quiet">Photography: {credits}.</p>}
-      </div>
+      <details class="sow-notes">
+        <summary>{page.notesLabel} ({page.notes.length})</summary>
+        <div class="sow-notes-list">
+          {page.notes.map((note) => <DraftNote align="start" text={note} />)}
+          {credits && <p class="sow-quiet">Photography: {credits}.</p>}
+        </div>
+      </details>
     </div>
   </section>
 </Layout>
@@ -458,7 +332,7 @@ const credits = photographers(
     align-content: center;
     justify-items: start;
     gap: var(--space-5);
-    padding-block: var(--space-6);
+    padding-block: var(--space-8);
   }
   .sow-title {
     display: grid;
@@ -466,13 +340,13 @@ const credits = photographers(
     margin: 0;
     color: var(--color-paper);
   }
-  /* The role turns over like a board. Two lines are kept for it on a phone,
-     where "sound designer" needs both, so nothing below it moves. */
+  /* The role turns over like a board, on one line, so nothing below it moves.
+     Only the narrowest phones need a second line for "sound designer". */
   .sow-role {
     display: block;
-    min-height: 2lh;
-    font: var(--text-hero);
-    letter-spacing: var(--tracking-hero);
+    min-height: 1lh;
+    font: var(--text-display);
+    letter-spacing: var(--tracking-display);
     color: var(--color-heat);
     hyphens: manual;
     perspective: 40rem;
@@ -491,6 +365,11 @@ const credits = photographers(
   @media (prefers-reduced-motion: reduce) {
     .sow-role [data-role-flip] {
       transition: none;
+    }
+  }
+  @media (max-width: 360px) {
+    .sow-role {
+      min-height: 2lh;
     }
   }
   .sow-title-rest {
@@ -520,11 +399,13 @@ const credits = photographers(
     flex-wrap: wrap;
     gap: var(--space-3);
   }
-  .sow-status {
-    max-width: 34ch;
+  .sow-quiet {
     margin: 0;
     font: var(--text-small);
     color: var(--color-paper-60);
+  }
+  .sow-status {
+    max-width: 34ch;
   }
   /* Who pays, said on the first screen. A label, so a pill. */
   .sow-backer {
@@ -628,26 +509,28 @@ const credits = photographers(
     .sow-hero-grid {
       grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
       gap: var(--space-12);
-      min-height: calc(100svh - var(--nav-h));
+      /* One screen, less the site nav and the school's own row. */
+      min-height: calc(100svh - var(--nav-h) - 2.75rem);
     }
     .sow-wall {
-      height: calc(100svh - var(--nav-h));
+      height: calc(100svh - var(--nav-h) - 2.75rem);
     }
     .sow-wish.has-photo figcaption {
       font: var(--text-body);
     }
     .sow-role {
-      min-height: 1lh;
+      font: var(--text-hero);
+      letter-spacing: var(--tracking-hero);
       white-space: nowrap;
     }
   }
 
-  /* ---------- shared pieces of the pitch sections ---------- */
+  /* ---------- shared pieces ---------- */
   .sow-stack {
     display: grid;
     /* minmax(0, …): one long word must not widen the column past the screen. */
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-10);
+    gap: var(--space-8);
   }
   /* A poster word, tall and narrow like the deck's: the box is as wide as its
      letters need at this height, so short words do not stretch sideways. */
@@ -657,25 +540,20 @@ const credits = photographers(
     margin: 0;
     color: var(--color-paper);
   }
-  .sow-heat {
+  .sow-poster.sow-heat {
     color: var(--color-heat);
   }
   .sow-head {
     display: grid;
-    gap: var(--space-3);
+    gap: var(--space-2);
   }
-  .sow-big {
-    max-width: 22ch;
+  .sow-h {
+    max-width: 28ch;
     margin: 0;
-    font: var(--text-display);
-    letter-spacing: var(--tracking-display);
+    font: var(--text-heading);
+    letter-spacing: var(--tracking-heading);
     color: var(--color-paper);
     text-wrap: balance;
-    hyphens: manual;
-    overflow-wrap: break-word;
-  }
-  .sow-big.sow-heat {
-    color: var(--color-heat);
   }
   .sow-label {
     font: var(--text-small);
@@ -684,81 +562,71 @@ const credits = photographers(
     text-transform: uppercase;
     color: var(--color-heat);
   }
-  .sow-lines {
+  /* Text beside its object: the letter and the room, the pass rule and the
+     card. One column on a phone. */
+  .sow-two {
     display: grid;
-    gap: var(--space-3);
-    max-width: var(--measure-prose);
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-10);
   }
-  .sow-lines p,
-  .sow-then-now p {
+  @media (min-width: 900px) {
+    .sow-two {
+      grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+      gap: var(--space-16);
+      align-items: start;
+    }
+    .sow-two-center {
+      align-items: center;
+    }
+  }
+  /* One thought a line. Lines sit close; the loud one takes room. */
+  .sow-block {
+    display: grid;
+    justify-items: start;
+    align-content: start;
+    gap: var(--space-3);
+    max-width: 36rem;
+  }
+  .sow-block p {
     margin: 0;
     font: var(--text-body);
     color: var(--color-paper-80);
   }
-  .sow-quiet {
-    margin: 0;
+  .sow-block .sow-loud {
+    padding-block: var(--space-5);
+    font: var(--text-display);
+    letter-spacing: var(--tracking-display);
+    color: var(--color-heat);
+    text-wrap: balance;
+    hyphens: manual;
+    overflow-wrap: break-word;
+  }
+  .sow-source {
     font: var(--text-small);
     color: var(--color-paper-60);
-  }
-  .sow-h {
-    margin: 0;
-    font: var(--text-heading);
-    letter-spacing: var(--tracking-heading);
-    color: var(--color-paper);
-  }
-
-  /* ---------- a new era ---------- */
-  /* Heat as a wash behind the argument, never a ground. */
-  .sow-era {
-    background: radial-gradient(
-      70% 60% at 85% 0%,
-      color-mix(in srgb, var(--color-heat) 22%, transparent),
-      transparent 70%
-    );
-  }
-  .sow-then-now {
-    display: grid;
-    border-top: 1px solid var(--color-paper-20);
-  }
-  .sow-then-now > div {
-    display: grid;
-    align-content: start;
-    gap: var(--space-3);
-    padding-block: var(--space-6);
-    border-bottom: 1px solid var(--color-paper-20);
-  }
-  .sow-then-now p {
-    max-width: 30ch;
-    font: var(--text-heading);
-    letter-spacing: var(--tracking-heading);
-    color: var(--color-paper);
-  }
-  @media (min-width: 900px) {
-    .sow-then-now {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    .sow-then-now > div + div {
-      padding-inline-start: var(--space-10);
-      border-inline-start: 1px solid var(--color-paper-20);
-    }
-    .sow-then-now > div:first-child {
-      padding-inline-end: var(--space-10);
-    }
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
 
   /* ---------- flip it: a talent on the front, its worth on the back ---------- */
   .sow-flips {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
-    gap: var(--space-4);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr));
+    gap: var(--space-3);
     margin: 0;
     padding: 0;
     list-style: none;
   }
+  @media (min-width: 700px) {
+    .sow-flips {
+      grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+      gap: var(--space-4);
+    }
+  }
   .sow-flip {
     display: block;
     width: 100%;
-    aspect-ratio: 5 / 4;
+    aspect-ratio: 1 / 1;
     padding: 0;
     border: 0;
     background: none;
@@ -794,8 +662,8 @@ const credits = photographers(
     inset: 0;
     display: grid;
     align-content: space-between;
-    gap: var(--space-3);
-    padding: var(--space-5);
+    gap: var(--space-2);
+    padding: var(--space-3);
     border: 1px solid var(--color-paper-20);
     background: var(--color-bg);
     color: var(--color-paper);
@@ -813,9 +681,21 @@ const credits = photographers(
     hyphens: manual;
   }
   .sow-face-value {
-    font: var(--text-heading);
-    letter-spacing: var(--tracking-heading);
+    font: var(--text-body);
     text-wrap: balance;
+  }
+  @media (min-width: 700px) {
+    .sow-flip {
+      aspect-ratio: 5 / 4;
+    }
+    .sow-face {
+      gap: var(--space-3);
+      padding: var(--space-5);
+    }
+    .sow-face-value {
+      font: var(--text-heading);
+      letter-spacing: var(--tracking-heading);
+    }
   }
   .sow-face-buyer {
     font: var(--text-small);
@@ -828,88 +708,58 @@ const credits = photographers(
     gap: var(--space-2) var(--space-5);
     margin: 0;
   }
-  .sow-lines span {
-    font: var(--text-body);
-    color: var(--color-paper-80);
-  }
-
-  /* ---------- the proof ---------- */
-  .sow-stats {
+  /* Where the money is: three sentences, each with its source. */
+  .sow-money {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
-    gap: 0 var(--space-10);
+    gap: var(--space-6) var(--space-10);
     margin: 0;
-    padding: 0;
+    padding: var(--space-8) 0 0;
     list-style: none;
     border-top: 1px solid var(--color-paper-20);
   }
-  .sow-stats li {
+  @media (min-width: 900px) {
+    .sow-money {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .sow-money li {
     display: grid;
     align-content: start;
     gap: var(--space-2);
-    padding-block: var(--space-6);
-    border-bottom: 1px solid var(--color-paper-12);
   }
-  .sow-stat-value {
-    font: var(--text-display);
-    letter-spacing: var(--tracking-display);
-    color: var(--color-heat);
-  }
-  .sow-stat-label,
-  .sow-case-what p {
+  .sow-money p {
     margin: 0;
-    font: var(--text-body);
-    color: var(--color-paper-80);
-  }
-  .sow-source {
-    font: var(--text-small);
-    color: var(--color-paper-60);
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-  }
-  .sow-cases {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    border-top: 1px solid var(--color-paper-20);
-  }
-  .sow-cases li {
-    display: grid;
-    gap: var(--space-2) var(--space-10);
-    padding-block: var(--space-5);
-    border-bottom: 1px solid var(--color-paper-12);
-  }
-  @media (min-width: 900px) {
-    .sow-cases li {
-      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-      align-items: baseline;
-    }
-  }
-  .sow-case-who,
-  .sow-case-what {
-    display: grid;
-    gap: var(--space-2);
-  }
-  .sow-case-name {
     font: var(--text-heading);
     letter-spacing: var(--tracking-heading);
     color: var(--color-paper);
+    text-wrap: pretty;
   }
 
-  /* ---------- the rest: what ai does, what you do ---------- */
+  /* ---------- a new era ---------- */
+  /* Heat as a wash behind the argument, never a ground. */
+  .sow-era {
+    background: radial-gradient(
+      70% 60% at 85% 0%,
+      color-mix(in srgb, var(--color-heat) 22%, transparent),
+      transparent 70%
+    );
+  }
   .sow-split {
     display: grid;
-    gap: var(--space-10);
+    gap: var(--space-8);
   }
   @media (min-width: 900px) {
     .sow-split {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
+  .sow-era .sow-loud {
+    color: var(--color-paper);
+  }
   .sow-split > div {
     display: grid;
     align-content: start;
-    gap: var(--space-4);
+    gap: var(--space-3);
   }
   .sow-does,
   .sow-you {
@@ -933,57 +783,7 @@ const credits = photographers(
     color: var(--color-paper);
   }
 
-  .sow-evidence {
-    display: grid;
-    gap: var(--space-6);
-    max-width: var(--measure-prose);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .sow-evidence li {
-    display: grid;
-    gap: var(--space-2);
-  }
-  .sow-evidence p {
-    margin: 0;
-    font: var(--text-body);
-    color: var(--color-paper-80);
-  }
-
-  /* ---------- the letter ---------- */
-  /* One narrow column, one thought a line. Lines in a block sit close; blocks
-     sit apart. */
-  .sow-letter {
-    display: grid;
-    gap: var(--space-12);
-    max-width: 36rem;
-    margin-inline: auto;
-  }
-  .sow-block {
-    display: grid;
-    justify-items: start;
-    gap: var(--space-3);
-  }
-  .sow-block h2 {
-    margin: 0;
-    font: var(--text-heading);
-    letter-spacing: var(--tracking-heading);
-    color: var(--color-paper);
-  }
-  .sow-block p {
-    margin: 0;
-    font: var(--text-body);
-    color: var(--color-paper-80);
-  }
-  .sow-block .sow-loud {
-    margin: 0;
-    padding-block: var(--space-6);
-    font: var(--text-display);
-    letter-spacing: var(--tracking-display);
-    color: var(--color-paper);
-    text-wrap: balance;
-  }
+  /* ---------- how it works: the room ---------- */
   .sow-photo {
     display: grid;
     gap: var(--space-3);
@@ -996,76 +796,54 @@ const credits = photographers(
     aspect-ratio: 4 / 3;
     object-fit: cover;
   }
-  .sow-photo figcaption {
-    margin: 0;
-    font: var(--text-small);
-    color: var(--color-paper-60);
-  }
-  .sow-sign {
-    display: grid;
-    gap: var(--space-1);
-    margin: 0;
-    font: var(--text-body);
-    color: var(--color-paper-80);
-  }
-  .sow-signoff {
-    font: var(--text-heading);
-    letter-spacing: var(--tracking-heading);
-    color: var(--color-paper);
-  }
 
-  /* ---------- the twelve weeks: a row you swipe ---------- */
+  /* ---------- the twelve weeks ---------- */
+  /* All twelve at a glance on a wide screen; a row to swipe on a phone. */
   .sow-weeks {
-    --sow-edge: max(var(--gutter), calc((100vw - var(--width-contained)) / 2 + var(--gutter)));
     /* The containing block for the .sr-only "Week" labels: without it they
        are placed against the page and widen it by the whole row. */
     position: relative;
     display: grid;
     grid-auto-flow: column;
-    grid-auto-columns: 16rem;
+    grid-auto-columns: 15rem;
     gap: var(--space-6);
-    margin-block: var(--space-10) 0;
-    padding: 0 var(--sow-edge) var(--space-6);
+    margin: 0;
+    padding: 0 0 var(--space-4);
     list-style: none;
     overflow-x: auto;
     scroll-snap-type: x proximity;
-    scroll-padding-inline: var(--sow-edge);
     scrollbar-width: thin;
     scrollbar-color: var(--color-paper-20) transparent;
+  }
+  @media (min-width: 900px) {
+    .sow-weeks {
+      grid-auto-flow: row;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-8) var(--space-6);
+      padding: 0;
+      overflow: visible;
+    }
   }
   .sow-week {
     display: grid;
     align-content: start;
-    gap: var(--space-4);
+    gap: var(--space-3);
     padding-block-start: var(--space-4);
     border-top: 1px solid var(--color-paper-20);
     scroll-snap-align: start;
   }
   .sow-week-n {
-    font: var(--text-display);
-    letter-spacing: var(--tracking-display);
+    font: var(--text-heading);
+    letter-spacing: var(--tracking-heading);
     color: var(--color-heat);
   }
   .sow-week p {
     margin: 0;
-    font: var(--text-heading);
-    letter-spacing: var(--tracking-heading);
+    font: var(--text-body);
     color: var(--color-paper);
   }
 
   /* ---------- the report card: the object you leave with ---------- */
-  .sow-report-grid {
-    display: grid;
-    gap: var(--space-10);
-    align-items: center;
-    max-width: 60rem;
-  }
-  @media (min-width: 900px) {
-    .sow-report-grid {
-      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-      gap: var(--space-16);
-    }
-  }
   .sow-report {
     position: relative;
     display: grid;
@@ -1089,7 +867,8 @@ const credits = photographers(
     font: var(--text-heading);
     letter-spacing: var(--tracking-heading);
   }
-  .sow-report-term {
+  .sow-report-term,
+  .sow-report-label {
     font: var(--text-small);
     color: var(--color-paper-60);
   }
@@ -1134,46 +913,32 @@ const credits = photographers(
     transform: rotate(6deg);
   }
 
-  /* ---------- the scoreboard: targets beside what has happened ---------- */
-  .sow-score-grid {
-    align-items: start;
+  /* ---------- companies: one line, one way in ---------- */
+  .sow-band {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4) var(--space-8);
+    padding-block: var(--space-8);
+    border-block: 1px solid var(--color-paper-20);
   }
-  .sow-score {
-    width: 100%;
-    border-collapse: collapse;
-    border-top: 1px solid var(--color-paper-20);
-  }
-  .sow-score th,
-  .sow-score td {
-    padding: var(--space-3) 0;
-    border-bottom: 1px solid var(--color-paper-12);
-    text-align: start;
-    vertical-align: baseline;
-  }
-  .sow-score thead th {
-    font: var(--text-small);
-    font-weight: 600;
-    letter-spacing: var(--tracking-eyebrow);
-    text-transform: uppercase;
-    color: var(--color-heat);
-  }
-  .sow-score tbody th {
-    padding-inline-end: var(--space-4);
-    font: var(--text-body);
-    font-weight: 400;
-    color: var(--color-paper-80);
-  }
-  .sow-score tbody td {
+  .sow-band p {
+    margin: 0;
     font: var(--text-heading);
     letter-spacing: var(--tracking-heading);
     color: var(--color-paper);
-    white-space: nowrap;
-  }
-  .sow-score .sow-score-now {
-    color: var(--color-paper-40);
   }
 
-  /* ---------- the ask, the notes ---------- */
+  /* ---------- questions, the ask, the notes ---------- */
+  /* FAQList centres itself; here it runs from the page's one left edge. */
+  .sow-faq {
+    max-width: 44rem;
+  }
+  .sow-faq :global(.faq-list) {
+    max-width: none;
+    margin-inline: 0;
+  }
   .sow-ask {
     justify-items: start;
     gap: var(--space-6);
@@ -1185,8 +950,21 @@ const credits = photographers(
     color: var(--color-paper-80);
   }
   .sow-notes {
-    gap: var(--space-3);
-    padding-block-start: var(--space-8);
+    padding-block-start: var(--space-6);
     border-top: 1px solid var(--color-paper-12);
+  }
+  .sow-notes summary {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font: var(--text-small);
+    color: var(--color-paper-60);
+    cursor: pointer;
+  }
+  .sow-notes-list {
+    display: grid;
+    gap: var(--space-3);
+    max-width: 36rem;
+    padding-block-start: var(--space-4);
   }
 </style>
