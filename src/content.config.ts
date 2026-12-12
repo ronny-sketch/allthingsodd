@@ -1307,6 +1307,131 @@ const pages = defineCollection({
           general: z.object({ label: z.string(), email: z.string() }),
         }),
       }),
+      // /school-of-odd/ — the twelve-week programme (2026-12-09), a hidden
+      // draft page like /oddtheatre/: `noindex`, out of the nav and sitemap,
+      // shared by link. Programme facts come from the application the City of
+      // Helsinki approved on 9.12.2026 (HEL 2026-018391); the voice and the
+      // "new era" argument come from the 2025 School of the ODD deck. `notes`
+      // are the open questions ("⚑"), rendered by DraftNote at the foot.
+      // Distilled 2026-12-10: eight blocks, one action.
+      z.object({
+        _template: z.literal('school-of-odd'),
+        seo,
+        // The school's own navigation, shared by its three pages (SchoolNav).
+        nav: z.object({ name: z.string(), links: z.array(linkCta) }),
+        hero: z.object({
+          // What a screen reader hears in place of the flipping word.
+          roleLabel: z.string(),
+          // The creative roles the hero flips through, in order. A long role
+          // takes a soft hyphen where it may break.
+          roles: z.array(z.string()),
+          title: z.string(),
+          sub: z.string(),
+          facts: z.array(z.string()),
+          primaryCta: linkCta,
+          secondaryCta: linkCta,
+          status: z.string(),
+          backer: z.string(),
+        }),
+        // The wish wall: one first-person line a card. A card with no image is
+        // set in type alone.
+        wall: z.array(
+          z.object({
+            wish: z.string(),
+            image: image().optional(),
+            alt: z.string().optional(),
+          }),
+        ),
+        // A talent on the front, what a company bought on the back. Every card
+        // and every money line is a real, published fact: no source, no line.
+        flip: z.object({
+          poster: z.string(),
+          heading: z.string(),
+          hint: z.string(),
+          frontLabel: z.string(),
+          backLabel: z.string(),
+          cards: z.array(
+            z.object({
+              role: z.string(),
+              value: z.string(),
+              buyer: z.string(),
+              source: z.string(),
+              href: z.string().url(),
+            }),
+          ),
+          sourcesLabel: z.string(),
+          money: z.array(
+            z.object({ text: z.string(), source: z.string(), href: z.string().url() }),
+          ),
+        }),
+        era: z.object({
+          poster: z.string(),
+          heading: z.string(),
+          lines: z.array(z.string()),
+          does: z.object({ label: z.string(), items: z.array(z.string()) }),
+          you: z.object({ label: z.string(), items: z.array(z.string()) }),
+          loud: z.string(),
+        }),
+        how: z.object({
+          heading: z.string(),
+          lines: z.array(z.string()),
+          loud: z.string(),
+          more: z.array(z.string()),
+          photo: z.object({ image: image(), alt: z.string(), caption: z.string() }),
+        }),
+        weeks: z.object({
+          heading: z.string(),
+          unit: z.string(),
+          items: z.array(z.string()),
+        }),
+        report: z.object({
+          heading: z.string(),
+          lines: z.array(z.string()),
+          card: z.object({
+            title: z.string(),
+            term: z.string(),
+            nameLabel: z.string(),
+            name: z.string(),
+            rows: z.array(z.object({ label: z.string(), value: z.string() })),
+            stamp: z.string(),
+          }),
+        }),
+        companies: z.object({ line: z.string(), cta: linkCta }),
+        faq: z.object({ heading: z.string(), items: z.array(faqItem) }),
+        ask: z.object({ poster: z.string(), body: z.string(), cta: linkCta }),
+        notesLabel: z.string(),
+        notes: z.array(z.string()),
+      }),
+      // /school-of-odd/companies/ and /school-of-odd/welcome/ (2026-12-10):
+      // two hidden draft pages beside the school's own, on one shape
+      // (SchoolSubpage.astro): a poster word, a lead, an optional letter,
+      // then sections of lines, numbered steps or labelled rows.
+      z.object({
+        _template: z.literal('school-of-odd-sub'),
+        seo,
+        poster: z.string(),
+        lead: z.array(z.string()),
+        letter: z
+          .object({
+            title: z.string(),
+            date: z.string(),
+            lines: z.array(z.string()),
+            signature: z.string(),
+          })
+          .optional(),
+        sections: z.array(
+          z.object({
+            heading: z.string(),
+            lines: z.array(z.string()).optional(),
+            steps: z.array(z.object({ title: z.string(), body: z.string() })).optional(),
+            rows: z.array(z.object({ label: z.string(), text: z.string() })).optional(),
+            after: z.array(z.string()).optional(),
+          }),
+        ),
+        ask: z.object({ body: z.string(), cta: linkCta }),
+        notesLabel: z.string(),
+        notes: z.array(z.string()),
+      }),
       // /oddtheatre/ — ODDfest 2027's closing night, a hidden draft page
       // (2026-12-02): `noindex`, out of the nav and out of the sitemap, shared
       // by link. Copy is the 2.12 brief verbatim; every "⚑" in it is a draft
