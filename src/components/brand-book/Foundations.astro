@@ -87,6 +87,48 @@ const tensions = [
     '“still taking shape”, “a pilot”',
   ],
 ];
+
+// What changed since 1.0, in order. The long version, with the reason for each,
+// is brand/CHANGELOG.md; a rule that lands there gets a row here.
+const changes = [
+  [
+    '20–21 Sep',
+    'ODD on Instagram: a signature for the profile grid, type as image, the mark as a window.',
+    'Chapters 07 and 16',
+  ],
+  [
+    '24 Sep',
+    'Forms that ask you to choose: choice pills, the enquiry dialog, “needs an answer” in heat.',
+    'Chapter 12',
+  ],
+  ['8 Oct', 'Video gets a bar it has to clear before anyone sees it.', 'Chapter 16'],
+  ['9 Oct', 'On a photograph, only Paper or Ink. No accent and no grey.', 'Chapters 04, 06 and 10'],
+  [
+    '9–12 Oct',
+    'Decks: every line in full Paper or full Ink, and a mark that keeps its 3.15 to 1.',
+    'Chapter 17',
+  ],
+  [
+    '9–15 Oct',
+    'Social carousels as news from ODD: one cover design, photographs with headings, text on Ink, a closing card.',
+    'Chapter 16',
+  ],
+  ['13 Oct', 'Never the bullet dot. A list takes the hairline dash.', 'Chapters 07, 11 and 14'],
+  ['16 Oct', 'In video, type sits straight on the picture. No solid box behind it.', 'Chapter 16'],
+  ['19 Oct', 'A venue visual starts from a real photograph of the real room.', 'Chapter 10'],
+  ['26 Oct', 'In video, type and marks sit on the frame’s own centre.', 'Chapter 16'],
+  ['3 Dec', 'Poster type: one word drawn wall to wall, on the ODDtheatre page only.', 'Chapter 07'],
+  [
+    '3 Dec',
+    'Roles and titles are written in plain English, not as words with dots between them.',
+    'Chapter 14',
+  ],
+  [
+    '4 Dec',
+    'This book catches up with all of the above. ODDstudio and ODDagency are live, and ODDtheatre is a name in use.',
+    'Chapter 05',
+  ],
+];
 ---
 
 <Chapter
@@ -127,12 +169,42 @@ const tensions = [
     </dd>
     <dt>For decks</dt>
     <dd>
-      <a class="bb-link" href="#decks">Chapter 17</a>: an editable PowerPoint template and an
-      example.
+      <a class="bb-link" href="#decks">Chapter 17</a>: the rules every ODD deck follows, an editable
+      PowerPoint template and an example.
+    </dd>
+    <dt>For social and video</dt>
+    <dd>
+      <a class="bb-link" href="#applications">Chapter 16</a>, with the full detail in <code
+        >brand/social/</code
+      > and <code>brand/VIDEO.md</code>.
     </dd>
     <dt>Version</dt>
-    <dd>1.0 · September 2026</dd>
+    <dd>1.10 · December 2026</dd>
   </dl>
+
+  <h3 class="bb-h3">What changed since 1.0</h3>
+  <div class="bb-prose">
+    <p>
+      Colour, type sizes, spacing and the mark are the same as in September. What changed are the
+      rules for using them, each written after something went wrong, or right.
+    </p>
+  </div>
+  <div class="bb-table-wrap">
+    <table class="bb-table">
+      <thead><tr><th>When, 2026</th><th>What</th><th>Where in this book</th></tr></thead>
+      <tbody>
+        {
+          changes.map(([when, what, where]) => (
+            <tr>
+              <td>{when}</td>
+              <td style="white-space: normal;">{what}</td>
+              <td>{where}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
 </Chapter>
 
 <Chapter
