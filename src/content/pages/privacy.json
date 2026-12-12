@@ -57,7 +57,8 @@
         "Notion Labs, Inc. — our internal record of ODDspace venue booking enquiries and bookings, and of ODDfest event ideas.",
         "Resend — delivering contact-form messages to our inbox, and emailing us a booking enquiry or event idea that could not be filed straight away.",
         "Google Workspace: our email, including the B2B outreach messages we send and receive.",
-        "Cloudflare, Inc.: hosts the website, runs the services behind our forms and ticketing, and holds our B2B outreach ledger (stored in the EU)."
+        "Cloudflare, Inc.: hosts the website, runs the services behind our forms and ticketing, and holds our B2B outreach ledger (stored in the EU).",
+        "Anthropic PBC: Claude, the AI assistant our team uses for B2B outreach. When a team member asks, it reads the contact details and message history in our outreach ledger to look people up and draft messages. A person on our team reviews and sends every message."
       ]
     },
     {
@@ -84,13 +85,13 @@
         "ODD's team writes to people at other organisations to offer ODD's events, tickets and partnerships (ODDfest, ODDference and ODDspace). This section is for you if we have written to you and you did not give us your details yourself."
       ],
       "items": [
-        "What we hold: your name, work email, job title, company and public LinkedIn profile URL, plus a record of our messages to and from you: the dates, the messages themselves and whether you replied.",
+        "What we hold: your name, work email, job title, company and public LinkedIn profile URL; our note on why your role fits what we offer and how we group contacts (sector, priority, language); plus a record of our messages to and from you: the dates, the messages themselves and whether you replied.",
         "Where it came from: company websites and press releases, public company registers, public LinkedIn profiles, events, and earlier contact with ODD.",
         "Why: to offer ODD's events, tickets and partnerships to people whose role is directly linked to them, for example in events, marketing, brand, HR, innovation or leadership.",
         "Legal basis: our legitimate interest (GDPR Article 6(1)(f)). For email, we write only to people whose role is essentially linked to what we offer, in line with section 200 of the Finnish Act on Electronic Communications Services (917/2014).",
         "How long: if you never reply, we delete your details 12 months after our last message. If a relationship develops, we keep your details while it lasts and for 24 months after. If you ask us to stop, we keep only your email address on a do-not-contact list, so we never write to you again.",
-        "Your choices: reply \"no thanks\" to any message, or write to hello@oddfest.co. We stop the same day. You can also ask what we hold about you, have it corrected or deleted, and complain to the Finnish Data Protection Ombudsman (tietosuoja.fi).",
-        "Who processes it for us: Google Workspace (email) and Cloudflare (our contact ledger, stored in the EU). Both are listed under \"Who else processes it\"."
+        "Your choices: you can object to our use of your details for direct marketing at any time. Reply \"no thanks\" to any message, or write to hello@oddfest.co. We stop the same day. You can also ask what we hold about you, have it corrected or deleted, and complain to the Finnish Data Protection Ombudsman (tietosuoja.fi).",
+        "Who processes it for us: Google Workspace (email), Cloudflare (our contact ledger, stored in the EU) and Anthropic (Claude, the AI assistant our team uses to draft messages). All three are listed under \"Who else processes it\"."
       ]
     },
     {
